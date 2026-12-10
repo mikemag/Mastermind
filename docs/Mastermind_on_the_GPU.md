@@ -27,13 +27,19 @@ The current algorithm executes in 14.2s.
 The core of most interesting Mastermind algorithms comes from the method described by Knuth in [1]. It involves scoring
 all codewords, $AC$, against a diminishing set of possible solutions, $PS$, which splits them into subsets based on
 their scores. The sizes of those subsets guide the selection of the next guess to play. For a game of $c$ colors and $p$
-pins, there are $n = c^p$ codewords and thus $\mathcal{O}( n^2)$ scores computed for each guess played in a game.
-Overall this is $\mathcal{O}(n^3)$ when playing all $n$ games, which is the focus of this paper.
+pins, there are $n = c^p$ codewords and thus up to $n^2$ scores computed for each guess played in a game.
+
+Playing all $n$ games is the focus of this paper, and doing that from scratch for each one would be $\mathcal{O}(n^3)$.
+But games which have seen the same guesses and scores share the same next guess, which need only be found once. At any
+turn each possible solution belongs to just one such group of games, so finding all the next guesses for that turn takes
+at most $n^2$ scores. Overall this is $\mathcal{O}(d n^2)$, where $d$ is the number of turns needed. E.g., Knuth's
+algorithm computes $4.8 n^2$ scores to play every 8 pin 8 color game.
 
 Algorithms which play a single game at a time will play the next guess, reduce $PS$ by removing any codewords which
 couldn't possibly be the solution anymore, select a new guess, and try again until the game is won. Memoization of
 intermediate results significantly accelerates later games as the initial paths through the solution space are shared by
-many games, and are the most expensive with large $PS$.[^4]
+many games, and are the most expensive with large $PS$.[^4] With everything memoized, such an algorithm computes the same
+scores as one which plays all games at once. The difference is in how well that work can be packed onto a GPU.
 
 A reasonable first approach to solving Mastermind on the GPU is to move the most expensive portion of the CPU-based
 algorithm into a GPU kernel, accelerating that portion, and then move more pieces as warranted. This can work quite
@@ -90,10 +96,15 @@ This algorithm has a few important properties:
 
 Note that any algorithm can be applied in step 4.iii.a, such as those from Knuth[^1], Ville[^2], etc.
 
+These algorithms rank guesses using only the sizes of the subsets they produce, so ties are common. All of the
+implementations here break them the same way: prefer a guess which is in $PS$, and so could be the solution, then take
+the lexically first. This is the same rule used by Knuth[^1] and Ville[^2]. It makes the results repeatable, and it's
+what lets the case equivalence optimization below skip codewords without changing which guess is played.
+
 ## Reference CPU Implementation
 
 A simple, serial, CPU-only, C++ implementation of this algorithm is given
-in [`solver_cpu_reference.in`l](https://github.com/mikemag/Mastermind/blob/178bebe5765c98d13e3053f8a9b5949a51c7fec3/solver_cpu_reference.inl#L37).
+in [`solver_cpu_reference.inl`](https://github.com/mikemag/Mastermind/blob/178bebe5765c98d13e3053f8a9b5949a51c7fec3/solver_cpu_reference.inl#L37).
 There are no optimizations, and it should be fairly readable and easily proved correct, if a little slow.
 
 # Translation to CUDA
@@ -180,7 +191,7 @@ The main kernel, `subsettingAlgosKernel`, is launched when no other optimization
 every codeword in $AC$ as a possible next guess. This is launched with maximum parallelism and is specialized for GPU
 occupancy based on the size of the region (and thus PS). See the discussion of subset sizes below for more details.
 
-Each thread considers a single codeword from $AC$ (or $AC_r) and does the work to score it against every codeword in
+Each thread considers a single codeword from $AC$ (or $AC_r$) and does the work to score it against every codeword in
 $PS$ (aka $R_i$) to accumulate
 subset sizes. The thread's codeword is given a rank based on the algorithm being run (Knuth, Most Parts, etc.), and that
 rank is used by each thread block to reduce a single best guess for the block. Each block deposits the per-block best
@@ -214,7 +225,7 @@ and maxes out at 45 for 8p games.
 
 That seemingly small number of counters quickly becomes large. Significant performance improvement comes from storing
 these counters in shared GPU memory, even though the counters don't need to be shared between threads. Such memory is
-typically limited to kilobytes per symmetric multiprocessor (SM), and on an NVidia RTX 3070 the default effective shared
+typically limited to kilobytes per streaming multiprocessor (SM), and on an NVidia RTX 3070 the default effective shared
 memory size per thread block is 47KiB. With 32-bit counters, 45 subsets yields an upper limit of 267 threads. Rounded
 down to the warp size of 32, it's a practical limit of 256 concurrent threads per SM, which is not enough to keep each
 processor busy each cycle, resulting in suboptimal occupancy and thus GPU utilization. The result is blocks which are
@@ -232,7 +243,7 @@ described in [Packed Indices for Mastermind Scores](Score_Ordinals.md). These sc
 compute, but it's very minor. And these strange score values never escape the GPU, only being used to index into the
 subset sizes, so it's okay that they're completely different from scores used elsewhere.
 
-The Most Parts algorithm[^2] doesn't even need to compute subset sizes, only record usage of a subset, and thus a single
+The Most Parts algorithm[^3] doesn't even need to compute subset sizes, only record usage of a subset, and thus a single
 bit will do for all sizes of $PS$. These can be packed into a single 64bit word with no shared memory use, again using the
 packed scores. The performance difference of this vs. 8-bit counters is insignificant, though, and the implementation
 has been left out.
@@ -313,8 +324,8 @@ many games they impact in terms of scoring operations or time.
 
 |   8p8c   | Time (s) |        Scores         |
 |:--------:|:--------:|:---------------------:|
-| Original |   955    | 1,346,760,512,102,540 |
-|  CE Opt  |  1,974   |  701,717,829,399,382  |
+| Original |  1,974   | 1,346,760,512,102,540 |
+|  CE Opt  |   955    |  701,717,829,399,382  |
 | Speedup  |  2.07x   |         1.92x         | 
 
 And here are log scale plots of the scores performed in all games to-date, with and without this optimization. 
