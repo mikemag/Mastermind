@@ -434,7 +434,7 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ allCodeword
   uint result = cuda::std::numeric_limits<uint>::max();
 
   for (uint idx = threadIdx.x; idx < regionLength; idx += blockDim.x) {
-    auto subsetSizes = &sharedMem.subsetSizes[idx * SolverConfig::TOTAL_PACKED_SCORES];
+    auto subsetSizes = &sharedMem.subsetSizes[threadIdx.x * SolverConfig::TOTAL_PACKED_SCORES];
     for (int i = 0; i < SolverConfig::TOTAL_PACKED_SCORES; i++) subsetSizes[i] = 0;
 
     computeSubsetSizes<SolverConfig>(subsetSizes, regionIDsAsCodeword[idx + regionStart].packedCodeword(),
