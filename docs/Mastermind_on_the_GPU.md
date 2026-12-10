@@ -403,10 +403,15 @@ The scoring function used is based on the hand-vectorized version in [codeword.i
 computing $b$ with the constant operations on a single 32 bit value was kept unchanged. Happily, GPUs
 provide `popcount`.
 
-The second part, computing all hits based on color counts, changed a bit. GPUs provide data types which pack 8-bit
-integers into vectors of 4 values, and automatically turn common operations on them like addition and minimum into
-vector ops. Minimums of the pair of 16 color counts are taken with four such vector ops, then the minimums are reduced
-with a series of a few vector additions.
+The second part, computing all hits based on color counts, changed a bit. GPUs can work on four 8-bit integers packed
+into a single 32-bit value. There are functions for many operations like this, e.g. `__vminu4` for the minimum, but only
+the sum of absolute differences, `__vsadu4`, is a single instruction on recent GPUs. The rest are emulated. Luckily,
+that one is enough. The smaller of two numbers $u$ and $v$ is $(u + v - \lvert u - v \rvert) / 2$. Let $x_j$ be the
+number of pins in codeword $x$ with color $j$. Those add up to $p$ for any codeword, so all hits $a$ for $x$ and $y$ are
+
+$$a = \sum_{j=1}^{c} \min(x_j, y_j) = p - \frac{1}{2} \sum_{j=1}^{c} \lvert x_j - y_j \rvert$$
+
+This takes one instruction for every four colors, plus a few to total them up.
 
 This ends up being very efficient and, like the CPU version, far faster than any attempts to memoize results for reuse
 later.

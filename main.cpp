@@ -79,7 +79,8 @@ static constexpr bool shouldTimestampResults = false;
 // changes which do affect play, bump the version of each affected strategy in algos.hpp instead.
 //   1: Strategy hash and versions recorded, CUDA 13.5
 //   2: No used-codeword check, and less GPU memory used
-static constexpr int systemVersion = 2;
+//   3: Faster scoring on the GPU via sum of differences with a real hardware SIMD instruction
+static constexpr int systemVersion = 3;
 
 static constexpr auto statsFilenamePrefix = "mastermind_run_stats";
 static constexpr auto pinCountTag = "Pin Count";

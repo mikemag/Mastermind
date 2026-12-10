@@ -63,7 +63,13 @@ struct Counters {
 // part ends with using the GPU's SIMD popcount() to count the zero nibbles.
 //
 // Next, color counts come pre-computed, and we can run over them and add up total hits, per Knuth[1], by aggregating
-// min color counts between the secret and guess.
+// min color counts between the secret and guess. There's no fast SIMD min on the GPU, though. Maxwell and later emulate
+// __vminu4 with several instructions. But they do have a sum of absolute differences, and since
+//
+//   min(s, g) = (s + g - |s - g|) / 2
+//
+// and the color counts for a codeword always sum to p, the sum of the mins is p - sum(|s - g|) / 2. The sum of absolute
+// differences is always even.
 //
 // Note this is specialized based on the number of colors in the game. Up to 8 colors are packed into an uint64_t and
 // require fewer ops to reduce.
@@ -79,23 +85,15 @@ __device__ uint scoreCodewords(const uint32_t secret, const uint4 secretColors, 
   uint r = ~((((v & 0x77777777u) + 0x77777777u) | v) | 0x77777777u);  // Yields 1 bit per matched pin
   uint b = __popc(r);
 
-  uint allHits;
-  if constexpr (SolverConfig::CodewordT::isSize2()) {
-    uint mins3 = __vminu4(secretColors.z, guessColors.z);
-    uint mins4 = __vminu4(secretColors.w, guessColors.w);
-    allHits = __vsadu4(mins3, 0);
-    allHits += __vsadu4(mins4, 0);
+  uint sad = __vsadu4(secretColors.z, guessColors.z);
+  sad += __vsadu4(secretColors.w, guessColors.w);
+  if constexpr (SolverConfig::CodewordT::isSize4()) {
+    sad += __vsadu4(secretColors.x, guessColors.x);
+    sad += __vsadu4(secretColors.y, guessColors.y);
   } else {
-    static_assert(SolverConfig::CodewordT::isSize4());
-    uint mins1 = __vminu4(secretColors.x, guessColors.x);
-    uint mins2 = __vminu4(secretColors.y, guessColors.y);
-    uint mins3 = __vminu4(secretColors.z, guessColors.z);
-    uint mins4 = __vminu4(secretColors.w, guessColors.w);
-    allHits = __vsadu4(mins1, 0);
-    allHits += __vsadu4(mins2, 0);
-    allHits += __vsadu4(mins3, 0);
-    allHits += __vsadu4(mins4, 0);
+    static_assert(SolverConfig::CodewordT::isSize2());
   }
+  uint allHits = SolverConfig::PIN_COUNT - sad / 2;
 
   return ((b * (2 * SolverConfig::PIN_COUNT + 1 - b)) / 2) + allHits;
 }
