@@ -78,7 +78,8 @@ static constexpr bool shouldTimestampResults = false;
 // games are played, but which make new runs better than old ones: new stats, performance work, or a CUDA upgrade. For
 // changes which do affect play, bump the version of each affected strategy in algos.hpp instead.
 //   1: Strategy hash and versions recorded, CUDA 13.5
-static constexpr int systemVersion = 1;
+//   2: No used-codeword check, and less GPU memory used
+static constexpr int systemVersion = 2;
 
 static constexpr auto statsFilenamePrefix = "mastermind_run_stats";
 static constexpr auto pinCountTag = "Pin Count";

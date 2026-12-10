@@ -69,12 +69,11 @@ class SolverCPUFaster : public Solver {
   vector<RegionIDT> regionIDs;
   vector<unsigned long long int> counters;
 
-  CodewordT nextGuess(const vector<CodewordT>& allCodewords, const vector<CodewordT>& possibleSolutions,
-                      const vector<CodewordT>& usedCodewords);
+  CodewordT nextGuess(const vector<CodewordT>& allCodewords, const vector<CodewordT>& possibleSolutions);
   bool shortcutSmallSets(const vector<CodewordT>& possibleSolutions, CodewordT& nextGuess);
   vector<typename SolverConfig::CodewordT> getReducedAC(const vector<CodewordT>& allCodewords,
                                                         const vector<CodewordT>& possibleSolutions,
-                                                        const vector<CodewordT>& usedCodewords, uint depth);
+                                                        const vector<CodewordT>& playedCodewords, uint depth);
 
   uint32_t getPackedCodewordForRegion(int level, uint32_t regionIndex) const override {
     return nextMovesList[level][regionIndex].packedCodeword();

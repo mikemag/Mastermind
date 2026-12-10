@@ -251,10 +251,8 @@ static_assert(testConfig::numBlocks(testConfig::CodewordT::TOTAL_CODEWORDS,
 // reduction space, etc.
 template <typename SubsettingAlgosKernelConfig, typename CodewordT>
 __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords,
-                                      const CodewordT* __restrict__ regionIDsAsCodeword,
-                                      const uint32_t* __restrict__ regionIDsAsIndex, uint32_t regionStart,
-                                      uint32_t regionLength, uint32_t** __restrict__ nextMovesVecs,
-                                      uint32_t nextMovesVecsSize,
+                                      const CodewordT* __restrict__ regionIDsAsCodeword, uint32_t regionStart,
+                                      uint32_t regionLength,
                                       typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
                                           perBlockSolutions,
                                       const uint32_t* __restrict__ acr, uint32_t acrLength) {
@@ -263,7 +261,7 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
   const uint tidGrid = blockDim.x * blockIdx.x + threadIdx.x;
   bool isPossibleSolution = false;
   using ALGO = typename SubsettingAlgosKernelConfig::SolverConfig::ALGO;
-  typename ALGO::RankT rank = 0;  // A rank of 0 will prevent used or invalid codewords from being chosen.
+  typename ALGO::RankT rank = 0;  // A rank of 0 will prevent invalid codewords from being chosen.
 
   // Initially assume we're working on the full AC
   auto totalCodewords = SubsettingAlgosKernelConfig::CodewordT::TOTAL_CODEWORDS;
@@ -298,15 +296,6 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
     }
 
     rank = ALGO::computeRank(rankingAccumulator, possibleSolutionsCount);
-
-    // Use the list of next moves sets to discard used codewords. nb: -1 to skip the new set.
-    // TODO: I'd like to improve this. Ideally we wouldn't do this for low ranked guesses that won't be picked anyway.
-    for (int i = 0; i < nextMovesVecsSize - 1; i++) {
-      if (acIndex == nextMovesVecs[i][regionIDsAsIndex[regionStart]]) {
-        rank = 0;
-        break;
-      }
-    }
   }
 
   // Reduce to find the best solution we have in this block. This keeps the codeword index, rank, and possible solution
@@ -358,7 +347,6 @@ __device__ void launchSubsettingKernel(const CodewordT* __restrict__ allCodeword
                                        const CodewordT* __restrict__ regionIDsAsCodeword,
                                        const uint32_t* __restrict__ regionIDsAsIndex, uint32_t* __restrict__ nextMoves,
                                        const uint32_t regionStart, const uint32_t regionLength,
-                                       uint32_t** __restrict__ nextMovesVecs, uint32_t nextMovesVecsSize,
                                        typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
                                            perBlockSolutions,
                                        unsigned long long int* __restrict__ deviceCounters,
@@ -373,8 +361,7 @@ __device__ void launchSubsettingKernel(const CodewordT* __restrict__ allCodeword
   }
 
   subsettingAlgosKernel<SubsettingAlgosKernelConfig><<<numBlocks, SubsettingAlgosKernelConfig::THREADS_PER_BLOCK>>>(
-      allCodewords, regionIDsAsCodeword, regionIDsAsIndex, regionStart, regionLength, nextMovesVecs, nextMovesVecsSize,
-      perBlockSolutions, acr, acrLength);
+      allCodewords, regionIDsAsCodeword, regionStart, regionLength, perBlockSolutions, acr, acrLength);
   CubDebug(cudaGetLastError());
 
   // nb: block size on this one must be a power of 2
@@ -430,7 +417,6 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ allCodeword
                                        const CodewordT* __restrict__ regionIDsAsCodeword,
                                        const uint32_t* __restrict__ regionIDsAsIndex, uint32_t regionStart,
                                        uint32_t regionLength, uint32_t* __restrict__ nextMoves,
-                                       uint32_t** __restrict__ nextMovesVecs, uint32_t nextMovesVecsSize,
                                        typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
                                            perBlockSolutions,
                                        unsigned long long int* __restrict__ deviceCounters,
@@ -475,8 +461,8 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ allCodeword
     } else {
       // Fallback on the big kernel
       launchSubsettingKernel<SubsettingAlgosKernelConfig>(
-          allCodewords, regionIDsAsCodeword, regionIDsAsIndex, nextMoves, regionStart, regionLength, nextMovesVecs,
-          nextMovesVecsSize, perBlockSolutions, deviceCounters, acr, acrLength);
+          allCodewords, regionIDsAsCodeword, regionIDsAsIndex, nextMoves, regionStart, regionLength, perBlockSolutions,
+          deviceCounters, acr, acrLength);
     }
   }
 }
@@ -489,8 +475,7 @@ __global__ void nextGuessForRegions(const CodewordT* __restrict__ allCodewords,
                                     const uint32_t* __restrict__ regionIDsAsIndex, uint32_t* __restrict__ nextMoves,
                                     const uint32_t* __restrict__ regionStarts,
                                     const uint32_t* __restrict__ regionLengths, const uint32_t offset,
-                                    const uint32_t regionCount, uint32_t** __restrict__ nextMovesVecs,
-                                    uint32_t nextMovesVecsSize,
+                                    const uint32_t regionCount,
                                     IndexAndRank<typename SolverConfig::ALGO::RankT>* __restrict__
                                         perBlockSolutionsPool,
                                     unsigned long long int* __restrict__ deviceCounters,
@@ -523,21 +508,18 @@ __global__ void nextGuessForRegions(const CodewordT* __restrict__ allCodewords,
       if (regionLength < SolverConfig::TOTAL_PACKED_SCORES) {
         using configFDOpt = FDOptKernelConfig<SolverConfig>;
         fullyDiscriminatingOpt<configFDOpt, config8><<<1, configFDOpt::THREADS_PER_BLOCK>>>(
-            allCodewords, regionIDsAsCodeword, regionIDsAsIndex, regionStart, regionLength, nextMoves, nextMovesVecs,
-            nextMovesVecsSize, perBlockSolutions, deviceCounters, acr, acrLength);
+            allCodewords, regionIDsAsCodeword, regionIDsAsIndex, regionStart, regionLength, nextMoves,
+            perBlockSolutions, deviceCounters, acr, acrLength);
       } else {
         launchSubsettingKernel<config8>(allCodewords, regionIDsAsCodeword, regionIDsAsIndex, nextMoves, regionStart,
-                                        regionLength, nextMovesVecs, nextMovesVecsSize, perBlockSolutions,
-                                        deviceCounters, acr, acrLength);
+                                        regionLength, perBlockSolutions, deviceCounters, acr, acrLength);
       }
     } else if (config16::shouldUseType(regionLength)) {
       launchSubsettingKernel<config16>(allCodewords, regionIDsAsCodeword, regionIDsAsIndex, nextMoves, regionStart,
-                                       regionLength, nextMovesVecs, nextMovesVecsSize, perBlockSolutions,
-                                       deviceCounters, acr, acrLength);
+                                       regionLength, perBlockSolutions, deviceCounters, acr, acrLength);
     } else {
       launchSubsettingKernel<config32>(allCodewords, regionIDsAsCodeword, regionIDsAsIndex, nextMoves, regionStart,
-                                       regionLength, nextMovesVecs, nextMovesVecsSize, perBlockSolutions,
-                                       deviceCounters, acr, acrLength);
+                                       regionLength, perBlockSolutions, deviceCounters, acr, acrLength);
     }
   }
 }
@@ -580,27 +562,17 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   // All codewords go to the device once
   thrust::device_vector<CodewordT> dAllCodewords = CodewordT::getAllCodewords();
 
-  // Hold the next moves in a parallel vector to the all codewords vector. We need one such vector per turn played,
-  // so we can have a "used codewords" list, and so we can form the full output graphs of moves when done.
-  // TODO: This is a lot of memory. Could stream these out to the host while doing other work to have just one or two
-  //  on-device at a time, but that doesn't support the used codewords set. Feel like there's an alternative here.
+  // Hold the next moves in a parallel vector to the all codewords vector. Only the current turn's guesses are needed
+  // on-device, so there's a single vector which is reused every turn. At the end of each turn it is copied to the host
+  // and appended to nextMovesList, so we can form the full output graphs of moves when done. Played codewords never
+  // need to be excluded when picking a new guess, so older turns' guesses are not needed on-device.
   constexpr static int MAX_SUPPORTED_TURNS = 16;
-  // Use device vectors for the storage, and keep em in a host vector to get them all freed at the end.
-  thrust::host_vector<uint32_t*> hNextMovesDeviceVecs(MAX_SUPPORTED_TURNS);
-  thrust::host_vector<thrust::device_vector<uint32_t>> hNextMovesStorage(hNextMovesDeviceVecs.size());
-  for (int i = 0; i < MAX_SUPPORTED_TURNS; i++) {
-    hNextMovesStorage[i] = thrust::device_vector<uint32_t>(dAllCodewords.size());
-    hNextMovesDeviceVecs[i] = thrust::raw_pointer_cast(hNextMovesStorage[i].data());
-  }
-  thrust::device_vector<uint32_t*> dNextMovesVecs(hNextMovesDeviceVecs.size());
-  thrust::copy(hNextMovesDeviceVecs.begin(), hNextMovesDeviceVecs.end(), dNextMovesVecs.begin());
-  uint32_t** pdNextMovesVecs = thrust::raw_pointer_cast(dNextMovesVecs.data());
 
   // Starting case: all games playable, same initial guess.
-  int nextMovesVecsSize = 0;
-  auto dNextMoves = thrust::device_pointer_cast(hNextMovesDeviceVecs[nextMovesVecsSize++]);
-  thrust::fill(dNextMoves, dNextMoves + dAllCodewords.size(), CodewordT::computeOrdinal(packedInitialGuess));
-  auto pdNextMoves = thrust::raw_pointer_cast(dNextMoves);
+  const uint32_t initialGuessOrdinal = CodewordT::computeOrdinal(packedInitialGuess);
+  thrust::device_vector<uint32_t> dNextMoves(dAllCodewords.size(), initialGuessOrdinal);
+  auto pdNextMoves = thrust::raw_pointer_cast(dNextMoves.data());
+  nextMovesList.emplace_back(dAllCodewords.size(), initialGuessOrdinal);
 
   // All region ids start empty, with their index set to the sequence of all codewords
   thrust::host_vector<RegionID> hRegionIDs(dAllCodewords.size());
@@ -634,6 +606,9 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   thrust::device_vector<uint32_t> dACrStarts;
   thrust::device_vector<uint32_t> dACrLengths;
   thrust::device_vector<ZFColors> dZFColors(dRegionIDs.size());
+  // The colors each game has played so far, with bit `color` set if played. Starts empty.
+  thrust::device_vector<uint32_t> dPlayedColors(applySymOpt ? dRegionIDs.size() : 0);
+  auto pdPlayedColors = thrust::raw_pointer_cast(dPlayedColors.data());
 
   // A little space for some counters
   thrust::host_vector<unsigned long long int> hDeviceCounters(counters.size(), 0);
@@ -650,15 +625,26 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
     if (LOG) printf("\nDepth = %d\n", depth);
 
     // Score all games against their next guess, if any, which was given per-region. Append the score to the game's
-    // region id.
+    // region id, and note the colors played if we'll need them to find Free below.
     auto pdAllCodewords = thrust::raw_pointer_cast(dAllCodewords.data());
     thrust::for_each(
-        dRegionIDs.begin(), dRegionIDsEnd, [depth, pdAllCodewords, pdNextMoves] __device__(RegionID & regionID) {
+        dRegionIDs.begin(), dRegionIDsEnd,
+        [depth, pdAllCodewords, pdNextMoves, pdPlayedColors] __device__(RegionID & regionID) {
           auto cwi = regionID.index;
           uint8_t s = scoreCodewords<SolverConfig>(
               pdAllCodewords[cwi].packedCodeword(), pdAllCodewords[cwi].packedColorsCUDA(),
               pdAllCodewords[pdNextMoves[cwi]].packedCodeword(), pdAllCodewords[pdNextMoves[cwi]].packedColorsCUDA());
           regionID.append(s, depth);
+
+          if constexpr (applySymOpt) {
+            auto guessColors = pdAllCodewords[pdNextMoves[cwi]].packedColors();
+            for (uint8_t color = 1; color <= SolverConfig::COLOR_COUNT; color++) {
+              if ((guessColors & 0xFF) != 0) {
+                pdPlayedColors[cwi] |= (1 << color);
+              }
+              guessColors >>= 8;
+            }
+          }
         });
     counters[Counters<SolverConfig>::SCORES] += dRegionIDsEnd - dRegionIDs.begin();
 
@@ -693,8 +679,8 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
     // Adapted from Ville[2], section 5.4. See docs/Symmetry_and_Case_Equivalence.ipynb for full details.
     // The first step is to gather the Zero and Free info for each region.
     if constexpr (applySymOpt) {
-      buildZerosAndFrees(pdAllCodewords, dRegionIDs, dRegionIDsEnd, regionCount, dRegionStarts, pdNextMovesVecs,
-                         nextMovesVecsSize, dZFColors);
+      buildZerosAndFrees(pdAllCodewords, dRegionIDs, dRegionIDsEnd, regionCount, dRegionStarts, pdPlayedColors,
+                         dZFColors);
 
       // Sort the regions by length. Lets us batch up work for regions of different interesting sizes below. Include the
       // zero and free data, too.
@@ -741,11 +727,11 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
     auto pdRegionsAsIndex = thrust::raw_pointer_cast(dRegionIDsAsIndex.data());
     auto pdRegionsAsCodeword = thrust::raw_pointer_cast(dRegionIDsAsCodeword.data());
 
-    // Advance to a fresh next moves vector
-    pdNextMoves = thrust::raw_pointer_cast(hNextMovesDeviceVecs[nextMovesVecsSize++]);
-
     // Process "tiny" regions specially. They need virtually no work, but it all has to act on device memory, so we use
     // a single small kernel to take care of them all very, very quickly.
+    //
+    // nb: from here on, the kernels overwrite next moves in place with the guesses for the next turn. Scoring, above,
+    // is the only thing that reads the guesses just played.
     if (tinyRegionCount > 0) {
       nextGuessTiny<<<1, 128>>>(pdRegionsAsIndex, pdNextMoves, pdRegionStarts, pdRegionLengths, tinyRegionCount);
     }
@@ -781,8 +767,7 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
         auto pdPerBlockSolutions = thrust::raw_pointer_cast(dPerBlockSolutions.data());
         nextGuessForRegions<SolverConfig><<<(regionsToDo + threadsPerBlock - 1) / threadsPerBlock, threadsPerBlock>>>(
             pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, pdRegionStarts, pdRegionLengths, offset,
-            regionsToDo, pdNextMovesVecs, nextMovesVecsSize, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer,
-            pdACrStarts, pdACrLengths);
+            regionsToDo, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer, pdACrStarts, pdACrLengths);
       }
       offset = end;
     }
@@ -827,6 +812,10 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
       printf("\nMax depth reached, impl is broken!\n");
       break;
     }
+
+    // The kernels above have all finished, so next moves now holds the guesses for the next turn. Save them off.
+    nextMovesList.emplace_back(dNextMoves.size());
+    thrust::copy(dNextMoves.begin(), dNextMoves.end(), nextMovesList.back().begin());
   }
 
   auto overallEndTime = chrono::high_resolution_clock::now();
@@ -846,15 +835,9 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
     this->totalTurns += c;
   }
 
-  // Copy solution data off the GPU, so we can use it to dump strategy graphs and other stats
+  // Copy solution data off the GPU, so we can use it to dump strategy graphs and other stats. nextMovesList was filled
+  // in as we went.
   regionIDs = std::vector<RegionID>(hRegionIDs.begin(), hRegionIDs.end());
-
-  for (int i = 0; i < hNextMovesStorage.size(); i++) {
-    auto dNM = hNextMovesStorage[i];
-    auto nm = vector<uint32_t>(dNM.size());
-    thrust::copy(dNM.begin(), dNM.end(), nm.begin());
-    nextMovesList.push_back(nm);
-  }
 
   return overallEndTime - overallStartTime;
 }
@@ -879,7 +862,7 @@ void SolverCUDA<SolverConfig>::buildZerosAndFrees(const CodewordT* pdAllCodeword
                                                   thrust::device_vector<RegionID>& dRegionIDs,
                                                   thrust::device_vector<RegionID>::iterator& dRegionIDsEnd,
                                                   uint32_t regionCount, thrust::device_vector<uint32_t>& dRegionStarts,
-                                                  uint32_t** pdNextMovesVecs, uint32_t nextMovesVecsSize,
+                                                  const uint32_t* pdPlayedColors,
                                                   thrust::device_vector<ZFColors>& dZFColors) {
   thrust::device_vector<uint32_t> dZFZero(dRegionIDs.size());
   thrust::device_vector<uint32_t> dZFFree(dRegionIDs.size());
@@ -907,22 +890,14 @@ void SolverCUDA<SolverConfig>::buildZerosAndFrees(const CodewordT* pdAllCodeword
       [] __device__(const typename CodewordT::CT a, const typename CodewordT::CT b) { return a | b; });
   assert(zerosForRegions.second.base() - dZFZero.begin() == regionCount);
 
-  // Build Free for each region, ordered with the current regions. This is a loop over the used set for each region.
+  // Build Free for each region, ordered with the current regions. This is every color the region hasn't played yet. All
+  // games in a region have played the same guesses, so any of them will do.
   auto pdRegionIDs = thrust::raw_pointer_cast(dRegionIDs.data());
   thrust::transform(dRegionStarts.begin(), dRegionStarts.begin() + regionCount, dZFFree.begin(),
-                    [pdAllCodewords, pdNextMovesVecs, nextMovesVecsSize, pdRegionIDs] __device__(uint32_t regionStart) {
+                    [pdPlayedColors, pdRegionIDs] __device__(uint32_t regionStart) {
+                      constexpr uint32_t allColors = ((1u << SolverConfig::COLOR_COUNT) - 1) << 1;
                       auto cwi = pdRegionIDs[regionStart].index;
-                      typename CodewordT::CT playedColors = 0;
-                      for (int i = 0; i < nextMovesVecsSize; i++) {
-                        playedColors |= pdAllCodewords[pdNextMovesVecs[i][cwi]].packedColors();
-                      }
-                      uint32_t isFree = 0;
-                      for (uint8_t color = 1; color <= SolverConfig::COLOR_COUNT; color++) {
-                        if ((playedColors & 0xFF) == 0) {
-                          isFree |= (1 << color);
-                        }
-                        playedColors >>= 8;
-                      }
+                      uint32_t isFree = allColors & ~pdPlayedColors[cwi];
                       if (__popc(isFree) == 1) isFree = 0;
                       return isFree;
                     });

@@ -127,8 +127,8 @@ class SolverCUDA : public Solver {
 
   void buildZerosAndFrees(const CodewordT* pdAllCodewords, thrust::device_vector<RegionID>& dRegionIDs,
                           thrust::device_vector<RegionID>::iterator& dRegionIDsEnd, uint32_t regionCount,
-                          thrust::device_vector<uint32_t>& dRegionStarts, uint32_t** pdNextMovesVecs,
-                          uint32_t nextMovesVecsSize, thrust::device_vector<ZFColors>& dZFColors);
+                          thrust::device_vector<uint32_t>& dRegionStarts, const uint32_t* pdPlayedColors,
+                          thrust::device_vector<ZFColors>& dZFColors);
 
   uint32_t buildSomeACr(uint32_t start, thrust::host_vector<ZFColors>& dZFColors,
                         thrust::device_vector<CodewordT>& dAllCodewords, uint32_t regionCount,

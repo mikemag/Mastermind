@@ -107,13 +107,7 @@ std::chrono::nanoseconds SolverReferenceImpl<SolverConfig>::playAllGames(uint32_
         for (int j = region.start; j < region.start + region.length; j++) {
           ps.push_back(allCodewords[regionIDs[j].index]);
         }
-        // TODO: I don't recall exactly which algos need these
-        vector<CodewordT> usedCodewords;
-        for (auto& previousMoves : nextMovesList) {
-          usedCodewords.push_back(previousMoves[region.regionID.index]);
-        }
-
-        CodewordT ng = nextGuess(ps, usedCodewords);
+        CodewordT ng = nextGuess(ps);
 
         for (int j = region.start; j < region.start + region.length; j++) {
           nextMoves[regionIDs[j].index] = ng;
@@ -143,6 +137,11 @@ std::chrono::nanoseconds SolverReferenceImpl<SolverConfig>::playAllGames(uint32_
 // Given these subset sizes, other algorithms can proceed to come up with a rank for each possible guess, and the guess
 // with the maximum rank will be used, favoring guesses which are still in the possible solution set on ties.
 //
+// There is no need to exclude codewords which have already been played. Every member of PS got the same score from any
+// guess already played, so a played guess puts all of PS into a single subset, which is the worst possible rank. Any
+// member of PS used as a guess, on the other hand, separates itself (the winning score) from the rest of PS, so it
+// always ranks strictly better than a played guess when |PS| >= 2.
+//
 // There's a decent summary of Knuth's overall algorithm on Wikipedia, too:
 // https://en.wikipedia.org/wiki/Mastermind_(board_game)
 //
@@ -158,7 +157,7 @@ std::chrono::nanoseconds SolverReferenceImpl<SolverConfig>::playAllGames(uint32_
 
 template <typename SolverConfig>
 typename SolverConfig::CodewordT SolverReferenceImpl<SolverConfig>::nextGuess(
-    const vector<CodewordT>& possibleSolutions, const vector<CodewordT>& usedCodewords) {
+    const vector<CodewordT>& possibleSolutions) {
   using ALGO = typename SolverConfig::ALGO;
 
   CodewordT bestGuess;
@@ -190,9 +189,6 @@ typename SolverConfig::CodewordT SolverReferenceImpl<SolverConfig>::nextGuess(
     typename ALGO::RankT rank = ALGO::computeRank(rankingAccumulator, possibleSolutions.size());
 
     if (rank > bestRank || (!bestIsPossibleSolution && isPossibleSolution && rank == bestRank)) {
-      if (find(usedCodewords.cbegin(), usedCodewords.cend(), g) != usedCodewords.end()) {
-        continue;  // Ignore codewords we've already used
-      }
       bestRank = rank;
       bestGuess = g;
       bestIsPossibleSolution = isPossibleSolution;

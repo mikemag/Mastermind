@@ -163,10 +163,14 @@ might have capabilities which would suggest different tuning.
 Every game gets a stable index, which is the same as the index for its winning secret in $\mathrm{AC}$. $\mathrm{AC}$ is
 held in a single device vector, and game indexes are used in a variety of places.
 
-There is a sequence of next moves per turn, $N_i$, to support a used codewords set, and for post-processing into per-game
-moves and strategy output. Space for these are pre-allocated as device vectors, each the same size as $\mathrm{AC}$, with
-the first one pre-filled with the initial guess appropriate for the game configuration. Each $N_i$ is a parallel vector to
-$\mathrm{AC}$.
+There is a single device vector of next moves, $N$, which is a parallel vector to $\mathrm{AC}$ and is pre-filled with the
+initial guess appropriate for the game configuration. I use $N_i$ to mean the contents of $N$ for turn $i$; each turn the
+new guesses $N_{i+1}$ overwrite $N_i$ in place, after $N_i$ has been scored. At the end of each turn $N$ is copied back to
+the host, which keeps the sequence of $N_i$ for post-processing into per-game moves and strategy output. We don't need a
+set of used codewords on the device: a codeword which has already been played can never be chosen again. Every possible
+solution got the same score from it, so it puts them all in a single subset, which is the worst possible rank, while any
+possible solution used as a guess separates itself from the rest and ranks strictly better whenever there is more than
+one possible solution left.
 
 There is a single device vector, `dRegionIDs`, which holds the region id $h(g)$ for each game, and the game's index in
 $\mathrm{AC}$. This allows us to reorder the regions after each turn and still reference quickly into $\mathrm{AC}$,

@@ -128,17 +128,17 @@ std::chrono::nanoseconds SolverCPUFaster<SolverConfig>::playAllGames(uint32_t pa
         }
 
         if (!fdoptSuccessful) {
-          vector<CodewordT> usedCodewords;
-          for (auto& previousMoves : nextMovesList) {
-            usedCodewords.push_back(previousMoves[region.regionID.index]);
-          }
-
           if constexpr (applySymOpt) {
-            auto reducedAC = getReducedAC(allCodewords, ps, usedCodewords, depth);
-            ng = nextGuess(reducedAC, ps, usedCodewords);
-            assert(ng == nextGuess(allCodewords, ps, usedCodewords));
+            // The Free colors are those never played by this region, so we need the guesses played so far.
+            vector<CodewordT> playedCodewords;
+            for (auto& previousMoves : nextMovesList) {
+              playedCodewords.push_back(previousMoves[region.regionID.index]);
+            }
+            auto reducedAC = getReducedAC(allCodewords, ps, playedCodewords, depth);
+            ng = nextGuess(reducedAC, ps);
+            assert(ng == nextGuess(allCodewords, ps));
           } else {
-            ng = nextGuess(allCodewords, ps, usedCodewords);
+            ng = nextGuess(allCodewords, ps);
           }
         }
       }
@@ -177,6 +177,9 @@ std::chrono::nanoseconds SolverCPUFaster<SolverConfig>::playAllGames(uint32_t pa
 // Given these subset sizes, other algorithms can proceed to come up with a rank for each possible guess, and the guess
 // with the maximum rank will be used, favoring guesses which are still in the possible solution set on ties.
 //
+// Already played codewords never need to be excluded: they put all of PS in one subset, the worst possible rank, while
+// any member of PS used as a guess ranks strictly better when |PS| >= 2. See the reference solver for details.
+//
 // There's a decent summary of Knuth's overall algorithm on Wikipedia, too:
 // https://en.wikipedia.org/wiki/Mastermind_(board_game)
 //
@@ -191,8 +194,7 @@ std::chrono::nanoseconds SolverCPUFaster<SolverConfig>::playAllGames(uint32_t pa
 // 28(1):13–20, 2005. https://www.researchgate.net/publication/30485793_Yet_another_Mastermind_strategy
 template <typename SolverConfig>
 typename SolverConfig::CodewordT SolverCPUFaster<SolverConfig>::nextGuess(const vector<CodewordT>& allCodewords,
-                                                                          const vector<CodewordT>& possibleSolutions,
-                                                                          const vector<CodewordT>& usedCodewords) {
+                                                                          const vector<CodewordT>& possibleSolutions) {
   using ALGO = typename SolverConfig::ALGO;
 
   CodewordT bestGuess;
@@ -230,9 +232,6 @@ typename SolverConfig::CodewordT SolverCPUFaster<SolverConfig>::nextGuess(const 
     typename ALGO::RankT rank = ALGO::computeRank(rankingAccumulator, possibleSolutions.size());
 
     if (rank > bestRank || (!bestIsPossibleSolution && isPossibleSolution && rank == bestRank)) {
-      if (find(usedCodewords.cbegin(), usedCodewords.cend(), g) != usedCodewords.end()) {
-        continue;  // Ignore codewords we've already used
-      }
       bestRank = rank;
       bestGuess = g;
       bestIsPossibleSolution = isPossibleSolution;
@@ -280,7 +279,7 @@ bool SolverCPUFaster<SolverConfig>::shortcutSmallSets(const vector<CodewordT>& p
 template <typename SolverConfig>
 vector<typename SolverConfig::CodewordT> SolverCPUFaster<SolverConfig>::getReducedAC(
     const vector<CodewordT>& allCodewords, const vector<CodewordT>& possibleSolutions,
-    const vector<CodewordT>& usedCodewords, uint depth) {
+    const vector<CodewordT>& playedCodewords, uint depth) {
   // We can form the Zeros set by looking at which colors are present in PS. PS represents all codewords which are
   // consistent with the guesses so far, and therefore contains the colors which could still be in the final solution.
   // If a color is absent, that color will not be part of the solution, and is therefore part of the Zeros set.
@@ -291,7 +290,7 @@ vector<typename SolverConfig::CodewordT> SolverCPUFaster<SolverConfig>::getReduc
 
   // We can form the Frees set by looking at all colors played to reach this PS.
   typename CodewordT::CT playedColors = 0;
-  for (const auto& cw : usedCodewords) {
+  for (const auto& cw : playedCodewords) {
     playedColors |= cw.packedColors();
   }
 

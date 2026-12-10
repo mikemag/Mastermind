@@ -51,7 +51,7 @@ class SolverReferenceImpl : public Solver {
   vector<RegionIDT> regionIDs;
   vector<unsigned long long int> counters;
 
-  CodewordT nextGuess(const vector<CodewordT>& possibleSolutions, const vector<CodewordT>& usedCodewords);
+  CodewordT nextGuess(const vector<CodewordT>& possibleSolutions);
 
   uint32_t getPackedCodewordForRegion(int level, uint32_t regionIndex) const override {
     return nextMovesList[level][regionIndex].packedCodeword();
