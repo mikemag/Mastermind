@@ -78,8 +78,10 @@ std::chrono::nanoseconds SolverCPUFaster<SolverConfig>::playAllGames(uint32_t pa
     // Advance to a fresh next moves vector
     ++nextMovesIter;
 
-    // Push won games to the end and focus on the remaining games
-    regionIDsEnd = std::partition(regionIDs.begin(), regionIDsEnd, [](const RegionIDT& r) { return !r.isGameOver(); });
+    // Push won games to the end and focus on the remaining games. This has to be stable, like the sort below, to keep
+    // each region's games in lexical order since we often pick the first suitable one for the next guess.
+    regionIDsEnd =
+        std::stable_partition(regionIDs.begin(), regionIDsEnd, [](const RegionIDT& r) { return !r.isGameOver(); });
 
     if (LOG) printf("Number of games left: %ld\n", regionIDsEnd - regionIDs.begin());
 
