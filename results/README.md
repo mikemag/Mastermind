@@ -6,7 +6,7 @@ All results obtained using SolverCUDA from one of the following systems:
 
 I only show results for games where I've determined the best starting guess which yields the lowest maximum turns, then the lowest average turns. This takes a long time for larger games, thus the tables are only partially filled.
 
-All runs have all gameplay optimizations enabled, like small fully discriminating sets, case equivalence, etc. See [Mastermind on the GPU](../docs/Mastermind_on_the_GPU.md) for details. Note: for the CUDA impl, the case equivalence opt applies when $c^p > 400000$.
+All runs have all gameplay optimizations enabled, like small fully discriminating sets, case equivalence, etc. See [Mastermind on the GPU](../docs/Mastermind_on_the_GPU.md) for details. Note: for the CUDA impl, the case equivalence opt applies when $c^p > 400{,}000$.
 
 *Times reported are from the first system unless otherwise marked.* *Raw data is in the .json files in subdirectories here.*
 

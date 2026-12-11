@@ -1,7 +1,7 @@
 # Efficient Scoring Functions
 
 This implementation has four variations on the scoring function. The original, somewhat obvious version (though still a bit optimized)
-consumes roughly 4.4948s for all scores necessary to apply Knuth's algorithm to a $4p6c$ game. The most optimized version
+consumes roughly 4.4948s for all scores necessary to apply Knuth's algorithm to a 4p6c game. The most optimized version
 here requires just 0.9237s.
 
 I'm not going to describe the details of each variation. There are comments above each one in [codeword.inl](../codeword.inl).
@@ -14,6 +14,17 @@ Black hits are awarded for every correct color in the correct position, and whit
 color in the wrong position. Each colored pin in the secret can be used only once. Scores are typically represented
 by the two numbers $b$ and $w$, either as separate values or packed together into a single value.
 Games have a number of pins $p$ and colors $c$.
+
+To be precise, for two codewords $x$ and $y$, let $x_j$ be the number of pins in $x$ with color $j$, and likewise for
+$y_j$. Then the black hits, all hits, and white hits are:
+
+$$b = \text{the number of pins where } x \text{ and } y \text{ match}$$
+
+$$a = \sum_{j=1}^{c} \min(x_j, y_j)$$
+
+$$w = a - b$$
+
+In other docs, $\mathrm{score}(x, y)$ is the pair $(b, w)$.
 
 This can be a little tricky to understand and get right the first time. Knuth describes the scoring function well in [1].
 
@@ -87,9 +98,8 @@ or immediates. Each op is quite fast, and they schedule well with other work.
   
 ## Hand Vectorization FTW
 
-Computing $w$ in constant time starts with computing the total of all hits, $b$ and $w$, by using the color counts.
-Taking the min of each color count between the codewords, then summing them gives us all hits. We can then just subtract
-$b$ to get $w$.
+Computing $w$ in constant time starts with computing the total of all hits, $a$, by using the color counts. Taking the
+min of each color count between the codewords, then summing them gives us $a$. We can then just subtract $b$ to get $w$.
 
 This is done by loading the 128 bit groups of color counts into vector registers, then applying a parallel minimum 
 operation across all pairs of bytes with `_mm_min_epu8`.

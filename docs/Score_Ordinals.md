@@ -8,23 +8,25 @@ a number of pins $p$ and colors $c$.
 
 A reasonable human-readable packing for up to 9 pins is $10b + w$, so a score of $b = 2$, $w = 1$ would be 21.
 
-Packing the result into a single byte is reasonable for games with up to 15 pins with $(b \ll 4) | w$, so the same score
-would be `0x21`.
+Packing the result into a single byte is reasonable for games with up to 15 pins with $16b + w$, so the same score would
+be `0x21`.
 
 These are reasonable representations, but Mastermind scores are sparse. Here are the possible packed scores for a 4 pin
 game:
 
-$$[00, 01, 02, 03, 04]\ [10, 11, 12, 13]\ [20, 21, 22]\  [30]\ [40]$$
+```
+00 01 02 03 04    10 11 12 13    20 21 22    30    40
+```
 
 It is common for algorithms to want to record, say, the total number of guesses which produce each score. See, for
 example, Knuth's algorithm in [1]. One could use a 2D array and index with `[b][w]`, resulting in 25 cells for a 4 pin
 game, half of them wasted. One could instead use a 1D array and index with the packed decimal scores shown above,
 resulting in 41 cells and more waste, or use the packed hex score with 65 cells and even more waste. Even representing
-the scores as base- $p$ numbers results in 30% waste.
+the scores as base $p + 1$ numbers results in 33% waste.
 
 It's worth noting that the total number of distinct score values is given by[2]:
 
-$$t = {p(p + 3) \over 2}$$
+$$t = \frac{p(p + 3)}{2}$$
 
 Given the numbers involved are quite small, it's reasonable for most implementations to choose any of the methods above,
 even for larger games. In fact, the CPU implementations here do precisely this, trading the simplicity of a sparse array
@@ -46,47 +48,25 @@ At this point you may note that the score $b = p - 1$, $w = 1$, is not possible.
 guess are correct but only one of them is in the wrong place. That's clearly physically impossible, so there is a hole
 in the sequence suggested above. We will temporarily ignore that and assume that such a score is possible.
 
-Given that, the size of each successive group of scores $GS$ with a given black value $b$ is given by:
+Given that, there are $p + 1 - k$ scores with $k$ black hits. Put the scores in order of $b$, then $w$. The number which
+come before the first score with $b$ black hits is the sum of those for all smaller $k$, and then we just count up by
+$w$. That gives every score an ordinal:
 
-$$GS_b = p + 1 - b$$
+$$\mathrm{ord}(b, w) = \sum_{k=0}^{b-1} (p + 1 - k) + w = b(p + 1) - \frac{b(b - 1)}{2} + w$$
 
-To give all scores an ordinal $O_{b,w}$ we need to know the starting number $GB_b$ of each group, then simply add $w$.
+A scoring function computes the black hits $b$ and all hits $a = b + w$, both black and white, before it knows $w$.
+Using $a$ instead, it's simpler still:
 
-$O_{b,w}=GB_b+w$
-
-Observe that each subsequent group size $GS_i$ decreases by one until $GS_p = 1$, and that $GB_i$ is therefore the sum
-of all $GS_0$ to $GS_{i - 1}$.
-
-$$GB_b=\sum_{n=0}^{b-1}GS_n$$
-
-$$GB_b=\sum_{n=0}^{b-1}(p+1-n)$$
-
-$$GB_b=\sum_{n=0}^{b-1}(p+1) - \sum_{n=0}^{b-1}n$$
-
-$$GB_b=b(p+1) - \frac{(b-1)b}{2}$$
-
-In a scoring function which computes the black hits $b$ and all hits $a$, both black and white, the number of white hits
-is given by $w = a - b$. Thus,
-
-$$O_{b,w} = b(p + 1) - \frac{(b - 1)b}{2} + w$$
-
-$$O_{b,w} = bp + b - \frac{(b - 1)b}{2} + a - b$$
-
-$$O_{b,w} = \frac{2bp}{2} - \frac{(b - 1)b}{2} + a$$
-
-$$O_{b,w} = \frac{2bp + (1 - b)b}{2} + a$$
-
-$$O_{b,w} = \frac{2bp + b - b^2}{2} + a$$
-
-$$O_{b,w} = \frac{b(2p + 1 - b)}{2} + a$$
+$$\mathrm{ord}(b, w) = \frac{b(2p + 1 - b)}{2} + a$$
 
 It turns out that [isn't too bad to compute at all](https://godbolt.org/z/j7rse3axa), and it saves significant shared
 memory on the GPU, enabling much, much better occupancy and thus throughput. This has been factored to favor more work
 at compile time, and results in 4 ops: sub from a constant, multiply, divide, add.
 
 Note, however, that the packing is not perfect. The equations above leave room for the impossible score
-$b = p - 1$, $w = 1$. This can be adjusted for programmatically, by subtracting $1$ if $b = p$, but it's not worth it in
-this case. The extra word of memory is expendable vs. having the GPU execute an `if` statement.
+$b = p - 1$, $w = 1$, so there are $t + 1$ ordinals. This can be adjusted for programmatically, by subtracting $1$ if
+$b = p$, but it's not worth it in this case. The extra word of memory is expendable vs. having the GPU execute an `if`
+statement.
 
 A visual representation is helpful to understanding the above equations. For a 5 pin game:
 
@@ -97,7 +77,7 @@ Size vs. first:    0                   -1                -2             -3      
 Starting ordinal:                      1(p+1) - 0        2(p+1) - 1     3(p+1) - 3   4(p+1) - 6   5(p+1) - 10
 ```
 
-I.e., subtract the running sum of *'Size vs. first'* from $b(p+1)$.
+I.e., add the running sum of *'Size vs. first'* for the smaller values of $b$ to $b(p+1)$.
 
 ## References
 

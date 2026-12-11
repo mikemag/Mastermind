@@ -8,10 +8,12 @@ repo. Tables below give what most people want: the one that yields the lowest ma
 
 ## Patterns of initial guesses
 
-Using different digits for the same pattern isn't useful, nor are shuffled patterns. For example, for a $4p6c$ game 
+Using different digits for the same pattern isn't useful, nor are shuffled patterns. For example, for a 4p6c game 
 these are the unique initial guesses:
 
-$$[1111, 1112, 1122, 1123, 1234]$$
+```
+1111, 1112, 1122, 1123, 1234
+```
 
 Repetitions of the same pattern, such as 2222, 2111, 3456, 1223, etc. aren't useful as they yield the same information.
 It should be easy to see that for a first guess, all codewords with the same color (i.e., 1111, 2222, 3333, etc.) give
@@ -78,7 +80,7 @@ worth the clutter in the tables to list both.
 
 ## Unique initial guess patterns for various game sizes:
 
-The sets remain constant once $c = p$.
+The sets remain constant once $c \ge p$.
 
 ````
 2p2c: 11, 12
@@ -86,11 +88,11 @@ The sets remain constant once $c = p$.
 3p2c: 111, 112
 3p3c: 111, 112, 123
 
-4p2c: 1111, 1112
+4p2c: 1111, 1112, 1122
 4p3c: 1111, 1112, 1122, 1123
 4p4c: 1111, 1112, 1122, 1123, 1234
 
-5p2c: 11111, 11112
+5p2c: 11111, 11112, 11122
 5p3c: 11111, 11112, 11122, 11123, 11223
 5p4c: 11111, 11112, 11122, 11123, 11223, 11234
 5p5c: 11111, 11112, 11122, 11123, 11223, 11234, 12345

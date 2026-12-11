@@ -2,9 +2,9 @@
 
 *[*with apologies to Edsger Dijkstra](https://en.wikipedia.org/wiki/Considered_harmful) ;)*
 
-The number of codewords in a game of Mastermind with $p$ pins and $c$ colors is $c^p$. The more interesting
+The number of codewords in a game of Mastermind with $p$ pins and $c$ colors is $n = c^p$. The more interesting
 gameplay algorithms require, at some point, scoring every codeword against a subset of possible codewords, which is
-an inherently $\mathcal{O}(n^2)$ operation, repeated once for each turn in every game. For even a $4p6c$ game that's
+an inherently $\mathcal{O}(n^2)$ operation, repeated once for each turn in every game. For even a 4p6c game that's
 up to 1,679,616 comparisons.
 
 So it's reasonable to consider ways to speed up scoring, and a common first approach is to simply cache or memoize
@@ -36,13 +36,12 @@ immediately in favor of new scores.
 
 ## How much memory are we talking about here?
 
-Suppose we pack scores into a single byte with $s = (b \ll 4) | w$. The total number of codewords is $t = c^p$.
-Make the score cache a single dimension array of $t^2$ bytes.
-Give every codeword an ordinal starting at $0$, and use these ordinals as indices into the array.
-The score for two codewords `A` and `B` is `s = cache[A * t + B]`.
+Suppose we pack scores into a single byte with $16b + w$, and make the score cache a single dimension array of $n^2$
+bytes. Give every codeword an ordinal starting at $0$, and use these ordinals as indices into the array.
+The score for two codewords `A` and `B` is `s = cache[A * n + B]`.
 
-For even a relatively small game like $4p8c$ that's a 16MiB table, precisely the L3 cache size on my processor. And we need
-other things in that cache, too. Going larger than that greatly exceeds L3 instantly: $4p9c$ is a 41MiB table and $5p6c$ is 57MiB.
+For even a relatively small game like 4p8c that's a 16MiB table, precisely the L3 cache size on my processor. And we need
+other things in that cache, too. Going larger than that greatly exceeds L3 instantly: 4p9c is a 41MiB table and 5p6c is 57MiB.
 
 It's easy to want to play games with multi-GiB score tables. It becomes easy to see how every iteration of the inner loop above
 ends up going to main memory for every score.
@@ -59,19 +58,19 @@ Also include pre-computed color counts for each, called `cca` and `ccb` respecti
 
 ```
 all = 0
-for i = 0..c:
+for i = 0..c-1:
   all += min(cca[i], ccb[i])
 
 b = 0
-for i = 0..p:
+for i = 0..p-1:
   if A[i] == B[i]: b++
 
 s = (b << 4) | (all - b) 
 ```
 
-The pin values and color counts for each of the $t$ codewords can be reused over and over each iteration of the inner loop
+The pin values and color counts for each of the $n$ codewords can be reused over and over each iteration of the inner loop
 of the gameplay algorithm above, and these easily fit in cache for larger games. Assume a 32bit codeword and 64bit color count,
-that's just 91KiB for a $5p6c$ game instead of a 57MiB score table.
+that's just 91KiB for a 5p6c game instead of a 57MiB score table.
 
 Executing even a fairly literal translation of this pseudocode into Java or C++ will yield a surprisingly fast scoring function.
 In fact, you may find that a recent GCC or Clang compiler will auto-vectorize the loops and/or unroll them very effectively,
@@ -83,7 +82,7 @@ And it's very easy for this to end up faster, a lot faster, than going to memory
 
 ## Hard data
 
-Using the score cache described so far, with the addition of lazily populating it, running a $5p7c$ game using
+Using the score cache described so far, with the addition of lazily populating it, running a 5p7c game using
 Knuth's algorithm, CPU-only:
 
 - With score cache: ~22s
