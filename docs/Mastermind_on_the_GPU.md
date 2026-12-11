@@ -17,7 +17,8 @@ host-to-device overhead, and make poor use of GPU resources per-game.
 I've provided an optimized CUDA implementation, a simple reference CPU version, and a more optimized CPU version for
 comparison. [Results are provided](/results/README.md) for many games up to 8 pins or 15 colors.
 
-Multiple strategies are implemented: Knuth[^1], Expected Size[^2], Entropy[^2], and Most Parts[^3].
+Multiple strategies are implemented: Knuth[^1], Expected Size from Irving[^5], Entropy from Neuwirth[^6], and Most Parts
+from Kooi[^3]. All four are described and compared by Ville[^2].
 
 For a 7 pin 7 color game, using Knuth's algorithm, my previous best game-at-a-time CUDA algorithm executed in 24.3s.
 The current algorithm executes in 14.2s.
@@ -271,8 +272,8 @@ and each algorithm selects the guess with the best sizes, in its own way:
 |:------------------|:------------------------------------------------------------------------------------------------------------------------------------|
 | Knuth[^1]         | smallest $\max_s m_s$, the largest subset                                                                                           |
 | Most Parts[^3]    | most scores where $m_s > 0$, and thus the most subsets                                                                              |
-| Expected Size[^2] | smallest $\frac{1}{\lvert \mathrm{PS} \rvert} \sum_s m_s^2$, the average size of the subset the secret is in                        |
-| Entropy[^2]       | largest $-\sum_s \frac{m_s}{\lvert \mathrm{PS} \rvert} \log \frac{m_s}{\lvert \mathrm{PS} \rvert}$, over the scores where $m_s > 0$ |
+| Expected Size[^5] | smallest $\frac{1}{\lvert \mathrm{PS} \rvert} \sum_s m_s^2$, the average size of the subset the secret is in                        |
+| Entropy[^6]       | largest $-\sum_s \frac{m_s}{\lvert \mathrm{PS} \rvert} \log \frac{m_s}{\lvert \mathrm{PS} \rvert}$, over the scores where $m_s > 0$ |
 
 The number of different scores per Ville(2013)[^2] is $t = p(p + 3)/2$, plus 1 for inefficient packing (see below),
 which is 15 for 4p games, and maxes out at 45 for 8p games.
@@ -444,3 +445,8 @@ region counts at each level, etc. These are accumulated in device memory and ext
 
 [^4]: My previous implementation which played games serially can be found on
 the [`game_at_a_time` branch](https://github.com/mikemag/Mastermind/tree/game_at_a_time).
+
+[^5]: Robert W. Irving. Towards an optimum Mastermind strategy. Journal of Recreational Mathematics, 11(2):81–87,
+1978–79. Irving used it only for the first two guesses, and searched exhaustively after that.
+
+[^6]: E. Neuwirth. Some strategies for Mastermind. Zeitschrift für Operations Research, 26:B257–B278, 1982.
