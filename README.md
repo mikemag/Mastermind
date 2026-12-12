@@ -73,13 +73,24 @@ the [game_at_a_time](https://github.com/mikemag/Mastermind/tree/game_at_a_time) 
 Most recently built and tested on the following systems:
 
 * Ubuntu 22.04.2 LTS, g++ 11.4.0, CUDA Toolkit 12.2, w/ various Nvidia Ampere and Lovelace GPUs.
-* macOS Ventura 13.3.1, Apple clang version 14.0.3. (cmake build only.)
+* macOS Tahoe 26.6, Apple M4 Max, Apple clang version 21.0.0.
 
 If you build with CMake without the Nvidia CUDA Toolkit installed then the GPU support is turned off. 
 Building on Ubuntu w/ the CUDA toolkit installed turns on the GPU support automatically.
 
 There is a CLion workspace included in the repo, so if you use CLion you can just clone and go. This is the way I
-develop 95% of the code. Works with CLion 2023.2 and CMake 3.24.4.
+develop 95% of the code. Works with CLion 2025.3 and its bundled CMake 4.1.
+
+To build and run from the command line instead (CMake 3.25.2 or later; the build type defaults to Release):
+
+```bash
+cmake -S . -B build
+cmake --build build
+./build/mastermind
+```
+
+Run it from the repo root: it reads `valid_solutions.json` and `ACReduced.json` from the current directory and writes
+its stats file there.
 
 This isn't an easy-to-use program; there are no command line options.
 Basic config is done by editing settings at the top of main.cpp. Multiple runs over different algorithms are done by

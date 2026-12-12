@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.25.2)
 project(mastermind)
 
+# Plain command-line configures get no build type, which means no optimization. Default to Release.
+get_property(IS_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if (NOT IS_MULTI_CONFIG AND NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif ()
+
 execute_process(
         COMMAND git rev-parse --abbrev-ref HEAD
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
@@ -35,7 +41,7 @@ set(MASTERMIND_SOURCES_LIST
         )
 
 add_executable(mastermind ${MASTERMIND_SOURCES_LIST})
-target_include_directories(mastermind PUBLIC SYSTEM .)
+target_include_directories(mastermind PRIVATE ${PROJECT_SOURCE_DIR})
 set_target_properties(mastermind PROPERTIES
         CXX_STANDARD 20
         CXX_STANDARD_REQUIRED ON
@@ -47,25 +53,32 @@ target_compile_options(mastermind PRIVATE
 
 # https://github.com/anrieff/libcpuid to get CPU info like number of processors, L1 cache size, etc.
 # On Ubuntu: sudo apt install cpuidtool libcpuid15 libcpuid-dev
-find_library(LIBCPUID_LIBRARY NAMES libcpuid.so)
-find_path(LIBCPUID_INCLUDE_DIR NAMES libcpuid)
-include(FindPackageHandleStandardArgs)
-find_package_handle_standard_args(LIBCPUID
-        FOUND_VAR LIBCPUID_FOUND
-        REQUIRED_VARS LIBCPUID_LIBRARY LIBCPUID_INCLUDE_DIR
-        )
-if (LIBCPUID_FOUND AND NOT TARGET LIBCPUID)
-    add_library(LIBCPUID UNKNOWN IMPORTED)
-    set_target_properties(LIBCPUID PROPERTIES
-            IMPORTED_LOCATION "${LIBCPUID_LIBRARY}"
-            INTERFACE_INCLUDE_DIRECTORIES "${LIBCPUID_INCLUDE_DIR}/libcpuid"
+# Only used on Linux; macOS gets the same info from sysctl.
+if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_library(LIBCPUID_LIBRARY NAMES cpuid)
+    find_path(LIBCPUID_INCLUDE_DIR NAMES libcpuid)
+    include(FindPackageHandleStandardArgs)
+    find_package_handle_standard_args(LIBCPUID
+            FOUND_VAR LIBCPUID_FOUND
+            REQUIRED_VARS LIBCPUID_LIBRARY LIBCPUID_INCLUDE_DIR
             )
-    target_link_libraries(mastermind PUBLIC LIBCPUID)
+    if (LIBCPUID_FOUND AND NOT TARGET LIBCPUID)
+        add_library(LIBCPUID UNKNOWN IMPORTED)
+        set_target_properties(LIBCPUID PROPERTIES
+                IMPORTED_LOCATION "${LIBCPUID_LIBRARY}"
+                INTERFACE_INCLUDE_DIRECTORIES "${LIBCPUID_INCLUDE_DIR}/libcpuid"
+                )
+        target_link_libraries(mastermind PUBLIC LIBCPUID)
+    endif ()
 endif ()
 
 include(FetchContent)
 
-FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.10.5/json.tar.xz)
+# Older releases declare cmake_minimum_required(VERSION 3.1), which CMake 4 (bundled with CLion) rejects.
+FetchContent_Declare(json
+        URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+        URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
+        )
 FetchContent_MakeAvailable(json)
 target_link_libraries(mastermind PRIVATE nlohmann_json::nlohmann_json)
 
