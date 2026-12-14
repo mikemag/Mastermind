@@ -16,6 +16,7 @@
 #include <thrust/logical.h>
 #include <thrust/memory.h>
 #include <thrust/partition.h>
+#include <thrust/tuple.h>
 #include <thrust/unique.h>
 #include <thrust/zip_function.h>
 
@@ -453,8 +454,9 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ allCodeword
   }
 
   __syncthreads();
-  uint bestSolution =
-      typename FDOptKernelConfig::SmallOptsBlockReduce(sharedMem.smallOptsReducerTmpStorage).Reduce(result, cub::Min());
+  // A lambda rather than cub::Min, which CCCL 3 (CUDA 13) removed, so this builds on CUDA 12 and 13.
+  uint bestSolution = typename FDOptKernelConfig::SmallOptsBlockReduce(sharedMem.smallOptsReducerTmpStorage)
+                          .Reduce(result, [](uint a, uint b) { return min(a, b); });
 
   if (threadIdx.x == 0) {
     atomicAdd(&deviceCounters[Counters<SolverConfig>::SCORES], regionLength * regionLength);

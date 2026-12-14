@@ -238,6 +238,16 @@ inline int GPUInfo::_ConvertSMVer2Cores(int major, int minor) {
 #endif
 }
 
+#if defined(__CUDACC__)
+// CUDA 13 removed clockRate, memoryClockRate, kernelExecTimeoutEnabled and computeMode from cudaDeviceProp. Device
+// attributes still provide them, on CUDA 12 as well.
+static int deviceAttribute(cudaDeviceAttr attr, int dev) {
+  int value = 0;
+  cudaDeviceGetAttribute(&value, attr, dev);
+  return value;
+}
+#endif
+
 // Dumping device info from https://github.com/NVIDIA/cuda-samples/tree/master/Samples/1_Utilities/deviceQuery
 void GPUInfo::dumpDeviceInfo() {
 #if defined(__CUDACC__)
@@ -280,12 +290,14 @@ void GPUInfo::dumpDeviceInfo() {
          _ConvertSMVer2Cores(deviceProp.major, deviceProp.minor),
          _ConvertSMVer2Cores(deviceProp.major, deviceProp.minor) * deviceProp.multiProcessorCount);
 
-  printf("  GPU Max Clock rate:                            %.0f MHz (%0.2f GHz)\n", deviceProp.clockRate * 1e-3f,
-         deviceProp.clockRate * 1e-6f);
+  int clockRate = deviceAttribute(cudaDevAttrClockRate, dev);
+  printf("  GPU Max Clock rate:                            %.0f MHz (%0.2f GHz)\n", clockRate * 1e-3f,
+         clockRate * 1e-6f);
 
 #if CUDART_VERSION >= 5000
   // This is supported in CUDA 5.0 (runtime API device properties)
-  printf("  Memory Clock rate:                             %.0f Mhz\n", deviceProp.memoryClockRate * 1e-3f);
+  printf("  Memory Clock rate:                             %.0f Mhz\n",
+         deviceAttribute(cudaDevAttrMemoryClockRate, dev) * 1e-3f);
   printf("  Memory Bus Width:                              %d-bit\n", deviceProp.memoryBusWidth);
 
   if (deviceProp.l2CacheSize) {
@@ -330,8 +342,9 @@ void GPUInfo::dumpDeviceInfo() {
   printf("  Maximum memory pitch:                          %zu bytes\n", deviceProp.memPitch);
   printf("  Texture alignment:                             %zu bytes\n", deviceProp.textureAlignment);
   printf("  Concurrent copy and kernel execution:          %s with %d copy engine(s)\n",
-         (deviceProp.deviceOverlap ? "Yes" : "No"), deviceProp.asyncEngineCount);
-  printf("  Run time limit on kernels:                     %s\n", deviceProp.kernelExecTimeoutEnabled ? "Yes" : "No");
+         (deviceProp.asyncEngineCount > 0 ? "Yes" : "No"), deviceProp.asyncEngineCount);
+  printf("  Run time limit on kernels:                     %s\n",
+         deviceAttribute(cudaDevAttrKernelExecTimeout, dev) ? "Yes" : "No");
   printf("  Integrated GPU sharing Host Memory:            %s\n", deviceProp.integrated ? "Yes" : "No");
   printf("  Support host page-locked memory mapping:       %s\n", deviceProp.canMapHostMemory ? "Yes" : "No");
   printf("  Alignment requirement for Surfaces:            %s\n", deviceProp.surfaceAlignment ? "Yes" : "No");
@@ -346,8 +359,6 @@ void GPUInfo::dumpDeviceInfo() {
          deviceProp.directManagedMemAccessFromHost ? "Yes" : "No");
   printf("  Device supports Compute Preemption:            %s\n", deviceProp.computePreemptionSupported ? "Yes" : "No");
   printf("  Supports Cooperative Kernel Launch:            %s\n", deviceProp.cooperativeLaunch ? "Yes" : "No");
-  printf("  Supports MultiDevice Co-op Kernel Launch:      %s\n",
-         deviceProp.cooperativeMultiDeviceLaunch ? "Yes" : "No");
   printf("  Device PCI Domain ID / Bus ID / location ID:   %d / %d / %d\n", deviceProp.pciDomainID, deviceProp.pciBusID,
          deviceProp.pciDeviceID);
 
@@ -359,7 +370,7 @@ void GPUInfo::dumpDeviceInfo() {
       "Unknown",
       NULL};
   printf("  Compute Mode:\n");
-  printf("     < %s >\n", sComputeMode[deviceProp.computeMode]);
+  printf("     < %s >\n", sComputeMode[deviceAttribute(cudaDevAttrComputeMode, dev)]);
 
   printf("\n");
 #endif
@@ -397,10 +408,10 @@ void GPUInfo::loadDeviceInfo() {
   info["GPU Cores/MP"] = _ConvertSMVer2Cores(deviceProp.major, deviceProp.minor);
   info["GPU Cores"] = _ConvertSMVer2Cores(deviceProp.major, deviceProp.minor) * deviceProp.multiProcessorCount;
 
-  info["GPU Max Clock Rate MHz"] = deviceProp.clockRate * 1e-3f;
+  info["GPU Max Clock Rate MHz"] = deviceAttribute(cudaDevAttrClockRate, dev) * 1e-3f;
 
 #if CUDART_VERSION >= 5000
-  info["GPU Memory Clock Rate MHz"] = deviceProp.memoryClockRate * 1e-3f;
+  info["GPU Memory Clock Rate MHz"] = deviceAttribute(cudaDevAttrMemoryClockRate, dev) * 1e-3f;
   info["GPU Memory Bus Width"] = deviceProp.memoryBusWidth;
 
   if (deviceProp.l2CacheSize) {

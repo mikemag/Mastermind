@@ -72,7 +72,7 @@ the [game_at_a_time](https://github.com/mikemag/Mastermind/tree/game_at_a_time) 
 
 Most recently built and tested on the following systems:
 
-* Ubuntu 22.04.2 LTS, g++ 11.4.0, CUDA Toolkit 12.2, w/ various Nvidia Ampere and Lovelace GPUs.
+* Ubuntu 22.04.2 LTS, g++ 11.4.0, CUDA Toolkit 13.5 (12.2 also works), w/ various Nvidia Ampere and Lovelace GPUs.
 * macOS Tahoe 26.6, Apple M4 Max, Apple clang version 21.0.0.
 
 If you build with CMake without the Nvidia CUDA Toolkit installed then the GPU support is turned off. 
