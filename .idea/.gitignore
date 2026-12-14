@@ -6,3 +6,7 @@
 /dataSources.local.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+# Every C++ inspection severity and formatter default; rewritten by each CLion version
+/editor.xml
+# Remote toolchain mappings for this machine's CLion
+/deployment.xml
