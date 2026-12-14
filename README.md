@@ -76,7 +76,9 @@ Most recently built and tested on the following systems:
 * macOS Tahoe 26.6, Apple M4 Max, Apple clang version 21.0.0.
 
 If you build with CMake without the Nvidia CUDA Toolkit installed then the GPU support is turned off. 
-Building on Ubuntu w/ the CUDA toolkit installed turns on the GPU support automatically.
+Building on Ubuntu w/ the CUDA toolkit installed turns on the GPU support automatically. The GPU code is built for
+compute capability 8.9 (RTX 4090) only; to run on an Ampere GPU like the RTX 3070 or 3090, change `CUDA_ARCHITECTURES`
+in `CMakeLists.txt` to `86`, or `86;89` to build for both.
 
 There is a CLion workspace included in the repo, so if you use CLion you can just clone and go. This is the way I
 develop 95% of the code. Works with CLion 2025.3 and its bundled CMake 4.1.

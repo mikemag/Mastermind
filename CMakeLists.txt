@@ -87,12 +87,14 @@ check_language(CUDA)
 if (CMAKE_CUDA_COMPILER)
     enable_language(CUDA)
     set_source_files_properties(${MASTERMIND_SOURCES_LIST} PROPERTIES LANGUAGE CUDA)
+    # Built for compute capability 8.9 (RTX 4090) only. Use "86" for Ampere (RTX 3070/3090), or "86;89" for both.
+    # This overrides CMAKE_CUDA_ARCHITECTURES, which CMake caches as nvcc's default.
     set_target_properties(mastermind PROPERTIES
             CXX_STANDARD 20
             CUDA_STANDARD 20
             CUDA_STANDARD_REQUIRED ON
             CUDA_SEPARABLE_COMPILATION ON
-            CUDA_ARCHITECTURES "86")
+            CUDA_ARCHITECTURES "89")
     target_compile_options(mastermind PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:
             --generate-line-info
             --use_fast_math
