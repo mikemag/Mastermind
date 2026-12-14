@@ -31,6 +31,12 @@ std::string hexString(uint32_t v) {
   return ss.str();
 }
 
+std::string hexString(uint64_t v) {
+  std::stringstream ss;
+  ss << std::hex << std::setw(16) << std::setfill('0') << v;
+  return ss.str();
+}
+
 void StatsRecorder::emitSysInfo() {
   std::map<std::string, json> sysInfo;
 

@@ -45,6 +45,9 @@ std::string commaString(float v);
 
 std::string hexString(uint32_t v);
 
+// Unlike the 32-bit version this is zero-padded to 16 digits, since it's used for hashes.
+std::string hexString(uint64_t v);
+
 // A constexpr pow()
 template <typename T>
 constexpr T constPow(T num, T pow) {

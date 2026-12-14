@@ -56,6 +56,7 @@ class SolverCUDA : public Solver {
 
   void dump() override;
   vector<uint32_t> getGuessesForGame(uint32_t packedCodeword) override;
+  uint64_t strategyHash() const override { return Solver::strategyHash(regionIDs); }
 
   void printStats() override {
     for (auto& c : counterDescs.descs) {

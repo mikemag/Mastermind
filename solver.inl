@@ -112,3 +112,27 @@ vector<uint32_t> Solver::getGuessesForGame(uint32_t packedCodeword, vector<Regio
 
   return guesses;
 }
+
+// FNV-1a over each game's index, number of moves, and guesses, in game order. Each solver leaves its region ids in a
+// different order, so they're indexed by game first.
+template <typename RegionID>
+uint64_t Solver::strategyHash(const vector<RegionID>& regionIDs) const {
+  vector<const RegionID*> byGame(regionIDs.size());
+  for (auto& r : regionIDs) byGame[r.index] = &r;
+
+  uint64_t h = 0xcbf29ce484222325ull;  // FNV-1a 64-bit offset basis
+  auto mix = [&](uint32_t v) {
+    for (int i = 0; i < 4; i++) {
+      h ^= (v >> (8 * i)) & 0xFF;
+      h *= 0x100000001b3ull;  // FNV-1a 64-bit prime
+    }
+  };
+
+  for (uint32_t g = 0; g < byGame.size(); g++) {
+    int moves = byGame[g]->countMovesPacked();
+    mix(g);
+    mix(moves);
+    for (int level = 0; level < moves; level++) mix(getPackedCodewordForRegion(level, g));
+  }
+  return h;
+}

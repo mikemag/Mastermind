@@ -11,7 +11,7 @@ from collections import OrderedDict
 from sortedcontainers import SortedDict
 
 
-def load_json(filename, results, initial_guesses):
+def load_json(filename, results, initial_guesses, strategy_hashes):
     with open(os.path.join(filename), "r") as f:
         r = json.load(f)
         runs = [x["run"] for x in r if "run" in x]
@@ -43,17 +43,24 @@ def load_json(filename, results, initial_guesses):
                     "desc"
                 ] = f"{run['Strategy']} {run['Pin Count']}p{run['Color Count']}c"
 
+            # Sample games and strategy hashes depend on the initial guess, so only keep them from runs which used the
+            # preset initial guess, which is what the solver uses by default.
+            preset_ig = (
+                initial_guesses.get(run["Strategy"], {})
+                .get(str(run["Pin Count"]), {})
+                .get(str(run["Color Count"]), {})
+                .get("best_max", {})
+                .get("initial_guess")
+            )
+
             if "Sample Game" in run:
                 sg = run["Sample Game"]
-                if sg not in gr["sample_games"]:
-                    ig = (
-                        initial_guesses.get(run["Strategy"], {})
-                        .get(str(run["Pin Count"]), {})
-                        .get(str(run["Color Count"]), {})
-                        .get("best_max", [])
-                    )
-                    if ig and ig["initial_guess"] == sg[0]:
-                        gr["sample_games"].append(sg)
+                if sg not in gr["sample_games"] and preset_ig == sg[0]:
+                    gr["sample_games"].append(sg)
+
+            if "Strategy Hash" in run and preset_ig == run.get("Initial Guess"):
+                key = (run["Strategy"], int(run["Pin Count"]), int(run["Color Count"]))
+                strategy_hashes.setdefault(key, {}).setdefault(run["Strategy Hash"], []).append(filename)
 
 
 def process_results():
@@ -64,9 +71,20 @@ def process_results():
     result_files = []
     result_files.extend(glob.glob("../results/**/*.json", recursive=True))
 
+    strategy_hashes = {}
     for f in result_files:
         print(f)
-        load_json(f, results, initial_guesses)
+        load_json(f, results, initial_guesses, strategy_hashes)
+
+    # Every run of the same game should have played it the same way. If they didn't, one of them is wrong and it's not
+    # clear which, so don't record a hash for that game. scripts/compare_runs.py will show which runs differ.
+    for (strategy, pins, colors), found in sorted(strategy_hashes.items()):
+        if len(found) == 1:
+            results[strategy][pins][colors]["strategy_hash"] = next(iter(found))
+        else:
+            print(f"WARNING: runs of {strategy} {pins}p{colors}c have different strategy hashes, not recording one:")
+            for h, files in found.items():
+                print(f"  {h}: {', '.join(sorted(set(files)))}")
 
     # Add in Knuth's example for 4p6c
     sgs = results.get("Knuth", {}).get(4, {}).get(6, {}).get("sample_games", [])

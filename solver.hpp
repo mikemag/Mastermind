@@ -61,6 +61,11 @@ class Solver {
   virtual void printStats() = 0;
   virtual void recordStats(StatsRecorder &sr) = 0;
 
+  // A hash of the whole strategy: every game's guesses, in game order. Two runs with the same hash played every game
+  // the same way, which is a much stronger check than matching total turns and a sample game. It doesn't depend on the
+  // solver or the platform, so it can compare CPU and GPU solvers, or results from before and after a change.
+  virtual uint64_t strategyHash() const = 0;
+
  protected:
   uint maxDepth = 0;
   unsigned long long int totalTurns = 0;
@@ -70,6 +75,9 @@ class Solver {
 
   template <typename Solver, typename SolverConfig, typename CodewordT, typename RegionID>
   vector<uint32_t> getGuessesForGame(uint32_t packedCodeword, vector<RegionID> &regionIDs);
+
+  template <typename RegionID>
+  uint64_t strategyHash(const vector<RegionID> &regionIDs) const;
 
   virtual uint32_t getPackedCodewordForRegion(int level, uint32_t regionIndex) const = 0;
   virtual uint8_t getStandardScore(uint8_t score) = 0;

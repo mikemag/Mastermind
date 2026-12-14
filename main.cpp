@@ -123,7 +123,8 @@ void runUnitTests() {
 }
 
 template <typename Solver>
-void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& validSolutions) {
+void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& validSolutions,
+                       const string& strategyHash) {
   using SolverConfig = typename Solver::SolverConfig;
   using CodewordT = typename SolverConfig::CodewordT;
 
@@ -149,6 +150,18 @@ void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& valid
           valid = false;
         }
 
+        // Like the sample games, the saved hash is for the preset initial guess. Older entries don't have one.
+        bool hashChecked = false;
+        if (vs.contains("strategy_hash")) {
+          string expectedHash = vs["strategy_hash"];
+          if (strategyHash != expectedHash) {
+            printf("ERROR: Strategy hash doesn't match, expect %s, actual %s\n", expectedHash.c_str(),
+                   strategyHash.c_str());
+            valid = false;
+          }
+          hashChecked = true;
+        }
+
         auto printGuesses = [](const vector<uint32_t>& guesses) {
           printf("%x", guesses[0]);
           for (int i = 1; i < guesses.size(); i++) printf(", %x", guesses[i]);
@@ -171,7 +184,7 @@ void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& valid
           }
         }
         if (valid) {
-          printf("Verified solution.\n");
+          printf(hashChecked ? "Verified solution.\n" : "Verified solution, but no saved strategy hash to check.\n");
           statsRecorder.add("Verification", "Verified");
         } else {
           statsRecorder.add("Verification", "Failed");
@@ -256,10 +269,16 @@ void runSingleSolver(StatsRecorder& statsRecorder, json& validSolutions, uint32_
   auto& allCodewords = SolverConfig::CodewordT::getAllCodewords();
   auto guesses = solver.getGuessesForGame(allCodewords[allCodewords.size() * 0.42].packedCodeword());
   vector<string> sampleMoves;
-  std::transform(guesses.begin(), guesses.end(), std::back_inserter(sampleMoves), hexString);
+  std::transform(guesses.begin(), guesses.end(), std::back_inserter(sampleMoves),
+                 [](uint32_t g) { return hexString(g); });
   statsRecorder.add("Sample Game", json(sampleMoves));
 
-  validateSolutions(statsRecorder, solver, validSolutions);
+  // Checked against valid_solutions.json below, and across runs with scripts/compare_runs.py
+  string strategyHash = hexString(solver.strategyHash());
+  cout << "Strategy hash " << strategyHash << endl;
+  statsRecorder.add("Strategy Hash", strategyHash);
+
+  validateSolutions(statsRecorder, solver, validSolutions, strategyHash);
 
   if (shouldWriteStratFiles) {
     solver.dump();
