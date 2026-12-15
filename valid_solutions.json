@@ -9,7 +9,9 @@
             "12"
           ]
         ],
-        "desc": "Knuth 2p2c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p2c",
+        "strategy_hash": "4e89bbd17b285bd4"
       },
       "3": {
         "total_turns": 21,
@@ -20,7 +22,9 @@
             "21"
           ]
         ],
-        "desc": "Knuth 2p3c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p3c",
+        "strategy_hash": "72af596f4bfeef2c"
       },
       "4": {
         "total_turns": 45,
@@ -31,7 +35,9 @@
             "23"
           ]
         ],
-        "desc": "Knuth 2p4c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p4c",
+        "strategy_hash": "7134c91af9161526"
       },
       "5": {
         "total_turns": 84,
@@ -43,7 +49,9 @@
             "31"
           ]
         ],
-        "desc": "Knuth 2p5c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p5c",
+        "strategy_hash": "ac5982c75f1c7979"
       },
       "6": {
         "total_turns": 132,
@@ -54,7 +62,9 @@
             "34"
           ]
         ],
-        "desc": "Knuth 2p6c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p6c",
+        "strategy_hash": "c2940c00ba0947d4"
       },
       "7": {
         "total_turns": 202,
@@ -68,7 +78,9 @@
             "37"
           ]
         ],
-        "desc": "Knuth 2p7c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p7c",
+        "strategy_hash": "4d4a3a79fdc8d862"
       },
       "8": {
         "total_turns": 285,
@@ -80,7 +92,9 @@
             "43"
           ]
         ],
-        "desc": "Knuth 2p8c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p8c",
+        "strategy_hash": "e98e50d8216cffe8"
       },
       "9": {
         "total_turns": 394,
@@ -94,7 +108,9 @@
             "48"
           ]
         ],
-        "desc": "Knuth 2p9c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p9c",
+        "strategy_hash": "65981fccdfdc0f2f"
       },
       "10": {
         "total_turns": 520,
@@ -107,7 +123,9 @@
             "53"
           ]
         ],
-        "desc": "Knuth 2p10c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p10c",
+        "strategy_hash": "fbcafa66af2186fe"
       },
       "11": {
         "total_turns": 676,
@@ -120,7 +138,9 @@
             "57"
           ]
         ],
-        "desc": "Knuth 2p11c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p11c",
+        "strategy_hash": "284978c0cc9cfb38"
       },
       "12": {
         "total_turns": 853,
@@ -134,7 +154,9 @@
             "61"
           ]
         ],
-        "desc": "Knuth 2p12c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p12c",
+        "strategy_hash": "b409ad2f56b10fd2"
       },
       "13": {
         "total_turns": 1064,
@@ -149,7 +171,9 @@
             "66"
           ]
         ],
-        "desc": "Knuth 2p13c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p13c",
+        "strategy_hash": "4b2fb4b64694bb51"
       },
       "14": {
         "total_turns": 1300,
@@ -166,7 +190,9 @@
             "6d"
           ]
         ],
-        "desc": "Knuth 2p14c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p14c",
+        "strategy_hash": "cd6753cc14a62148"
       },
       "15": {
         "total_turns": 1574,
@@ -180,7 +206,9 @@
             "75"
           ]
         ],
-        "desc": "Knuth 2p15c"
+        "strategy_version": 1,
+        "desc": "Knuth 2p15c",
+        "strategy_hash": "b57a4ca5e53f0d6a"
       }
     },
     "3": {
@@ -193,7 +221,9 @@
             "122"
           ]
         ],
-        "desc": "Knuth 3p2c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p2c",
+        "strategy_hash": "1b6c8f1ec41fb54c"
       },
       "3": {
         "total_turns": 74,
@@ -205,7 +235,9 @@
             "213"
           ]
         ],
-        "desc": "Knuth 3p3c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p3c",
+        "strategy_hash": "33eeff7c62c16359"
       },
       "4": {
         "total_turns": 209,
@@ -216,7 +248,9 @@
             "233"
           ]
         ],
-        "desc": "Knuth 3p4c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p4c",
+        "strategy_hash": "5a5b4344a90817f5"
       },
       "5": {
         "total_turns": 455,
@@ -229,7 +263,9 @@
             "313"
           ]
         ],
-        "desc": "Knuth 3p5c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p5c",
+        "strategy_hash": "877c2f576e0e8c18"
       },
       "6": {
         "total_turns": 874,
@@ -243,7 +279,9 @@
             "341"
           ]
         ],
-        "desc": "Knuth 3p6c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p6c",
+        "strategy_hash": "a881e270600a51d5"
       },
       "7": {
         "total_turns": 1514,
@@ -257,7 +295,9 @@
             "375"
           ]
         ],
-        "desc": "Knuth 3p7c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p7c",
+        "strategy_hash": "bbece25245978784"
       },
       "8": {
         "total_turns": 2451,
@@ -271,7 +311,9 @@
             "438"
           ]
         ],
-        "desc": "Knuth 3p8c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p8c",
+        "strategy_hash": "6a32d645a2ca5814"
       },
       "9": {
         "total_turns": 3778,
@@ -286,7 +328,9 @@
             "481"
           ]
         ],
-        "desc": "Knuth 3p9c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p9c",
+        "strategy_hash": "018aec6998b278f6"
       },
       "10": {
         "total_turns": 5505,
@@ -300,7 +344,9 @@
             "531"
           ]
         ],
-        "desc": "Knuth 3p10c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p10c",
+        "strategy_hash": "a6dc012a1bb47894"
       },
       "11": {
         "total_turns": 7734,
@@ -315,7 +361,9 @@
             "57a"
           ]
         ],
-        "desc": "Knuth 3p11c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p11c",
+        "strategy_hash": "c5690d2f1a78e391"
       },
       "12": {
         "total_turns": 10591,
@@ -330,7 +378,9 @@
             "616"
           ]
         ],
-        "desc": "Knuth 3p12c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p12c",
+        "strategy_hash": "0e9f105b424c130d"
       },
       "13": {
         "total_turns": 14133,
@@ -346,7 +396,9 @@
             "66d"
           ]
         ],
-        "desc": "Knuth 3p13c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p13c",
+        "strategy_hash": "ad8b9c5e9b1a30e7"
       },
       "14": {
         "total_turns": 18408,
@@ -362,7 +414,9 @@
             "6d5"
           ]
         ],
-        "desc": "Knuth 3p14c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p14c",
+        "strategy_hash": "f30d99fa6db69fae"
       },
       "15": {
         "total_turns": 23627,
@@ -376,7 +430,9 @@
             "758"
           ]
         ],
-        "desc": "Knuth 3p15c"
+        "strategy_version": 1,
+        "desc": "Knuth 3p15c",
+        "strategy_hash": "9d6d99d34398adbc"
       }
     },
     "4": {
@@ -389,7 +445,9 @@
             "1221"
           ]
         ],
-        "desc": "Knuth 4p2c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p2c",
+        "strategy_hash": "79ada8057c5be8af"
       },
       "3": {
         "total_turns": 249,
@@ -401,7 +459,9 @@
             "2132"
           ]
         ],
-        "desc": "Knuth 4p3c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p3c",
+        "strategy_hash": "ac701909ea00af2c"
       },
       "4": {
         "total_turns": 919,
@@ -413,7 +473,9 @@
             "2334"
           ]
         ],
-        "desc": "Knuth 4p4c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p4c",
+        "strategy_hash": "e88b09b54c09ac13"
       },
       "5": {
         "total_turns": 2521,
@@ -426,7 +488,9 @@
             "3133"
           ]
         ],
-        "desc": "Knuth 4p5c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p5c",
+        "strategy_hash": "44f9dbf09a8ab4d2"
       },
       "6": {
         "total_turns": 5801,
@@ -447,7 +511,9 @@
             "3632"
           ]
         ],
-        "desc": "Knuth 4p6c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p6c",
+        "strategy_hash": "115aba251bd4dd6a"
       },
       "7": {
         "total_turns": 11613,
@@ -462,7 +528,9 @@
             "3751"
           ]
         ],
-        "desc": "Knuth 4p7c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p7c",
+        "strategy_hash": "d80160d5f118895b"
       },
       "8": {
         "total_turns": 21230,
@@ -477,7 +545,9 @@
             "4381"
           ]
         ],
-        "desc": "Knuth 4p8c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p8c",
+        "strategy_hash": "884fba60b996d3be"
       },
       "9": {
         "total_turns": 36120,
@@ -491,7 +561,9 @@
             "4812"
           ]
         ],
-        "desc": "Knuth 4p9c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p9c",
+        "strategy_hash": "92cc2b6df3ff856b"
       },
       "10": {
         "total_turns": 58103,
@@ -506,7 +578,9 @@
             "5311"
           ]
         ],
-        "desc": "Knuth 4p10c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p10c",
+        "strategy_hash": "0ac5066716f50531"
       },
       "11": {
         "total_turns": 89907,
@@ -521,7 +595,9 @@
             "57a1"
           ]
         ],
-        "desc": "Knuth 4p11c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p11c",
+        "strategy_hash": "ef9d1dd84e27e6ce"
       },
       "12": {
         "total_turns": 133078,
@@ -536,7 +612,9 @@
             "616a"
           ]
         ],
-        "desc": "Knuth 4p12c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p12c",
+        "strategy_hash": "58a795e09f6e719b"
       },
       "13": {
         "total_turns": 191995,
@@ -552,7 +630,9 @@
             "66da"
           ]
         ],
-        "desc": "Knuth 4p13c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p13c",
+        "strategy_hash": "23005a8c74815363"
       },
       "14": {
         "total_turns": 268966,
@@ -568,7 +648,9 @@
             "6d57"
           ]
         ],
-        "desc": "Knuth 4p14c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p14c",
+        "strategy_hash": "3e75668481a6e408"
       },
       "15": {
         "total_turns": 374416,
@@ -583,7 +665,9 @@
             "7588"
           ]
         ],
-        "desc": "Knuth 4p15c"
+        "strategy_version": 1,
+        "desc": "Knuth 4p15c",
+        "strategy_hash": "6944a10f03e9dc6b"
       }
     },
     "5": {
@@ -596,7 +680,9 @@
             "12212"
           ]
         ],
-        "desc": "Knuth 5p2c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p2c",
+        "strategy_hash": "7da038c225ea818d"
       },
       "3": {
         "total_turns": 828,
@@ -608,7 +694,9 @@
             "21321"
           ]
         ],
-        "desc": "Knuth 5p3c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p3c",
+        "strategy_hash": "96dbcdc70a98205e"
       },
       "4": {
         "total_turns": 4078,
@@ -621,7 +709,9 @@
             "23343"
           ]
         ],
-        "desc": "Knuth 5p4c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p4c",
+        "strategy_hash": "e3b03e884eee93bb"
       },
       "5": {
         "total_turns": 13867,
@@ -635,7 +725,9 @@
             "31333"
           ]
         ],
-        "desc": "Knuth 5p5c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p5c",
+        "strategy_hash": "d9398fc5f342fd3a"
       },
       "6": {
         "total_turns": 37925,
@@ -648,7 +740,9 @@
             "34152"
           ]
         ],
-        "desc": "Knuth 5p6c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p6c",
+        "strategy_hash": "346b85cce1aa32ff"
       },
       "7": {
         "total_turns": 87936,
@@ -663,7 +757,9 @@
             "37513"
           ]
         ],
-        "desc": "Knuth 5p7c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p7c",
+        "strategy_hash": "af5c81a94db98f5b"
       },
       "8": {
         "total_turns": 183775,
@@ -678,7 +774,9 @@
             "43813"
           ]
         ],
-        "desc": "Knuth 5p8c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p8c",
+        "strategy_hash": "8cd759926a1c8104"
       },
       "9": {
         "total_turns": 351385,
@@ -693,7 +791,9 @@
             "48126"
           ]
         ],
-        "desc": "Knuth 5p9c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p9c",
+        "strategy_hash": "8cb023d92b44f069"
       },
       "10": {
         "total_turns": 626555,
@@ -709,7 +809,9 @@
             "53111"
           ]
         ],
-        "desc": "Knuth 5p10c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p10c",
+        "strategy_hash": "9070bfbf9470ba45"
       },
       "11": {
         "total_turns": 1055639,
@@ -725,7 +827,9 @@
             "57a13"
           ]
         ],
-        "desc": "Knuth 5p11c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p11c",
+        "strategy_hash": "6baa1583ee66b13f"
       },
       "12": {
         "total_turns": 1706673,
@@ -741,7 +845,9 @@
             "616a2"
           ]
         ],
-        "desc": "Knuth 5p12c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p12c",
+        "strategy_hash": "a639ac30a93c0c71"
       },
       "13": {
         "total_turns": 2659004,
@@ -756,7 +862,9 @@
             "66da9"
           ]
         ],
-        "desc": "Knuth 5p13c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p13c",
+        "strategy_hash": "89f3e201306d99fe"
       },
       "14": {
         "total_turns": 4012280,
@@ -772,7 +880,9 @@
             "6d57b"
           ]
         ],
-        "desc": "Knuth 5p14c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p14c",
+        "strategy_hash": "7548f674fee7e06a"
       },
       "15": {
         "total_turns": 5856117,
@@ -788,7 +898,9 @@
             "75888"
           ]
         ],
-        "desc": "Knuth 5p15c"
+        "strategy_version": 1,
+        "desc": "Knuth 5p15c",
+        "strategy_hash": "5f9941a3fb45fce8"
       }
     },
     "6": {
@@ -802,7 +914,9 @@
             "122121"
           ]
         ],
-        "desc": "Knuth 6p2c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p2c",
+        "strategy_hash": "6725a3064677a322"
       },
       "3": {
         "total_turns": 2729,
@@ -815,7 +929,9 @@
             "213211"
           ]
         ],
-        "desc": "Knuth 6p3c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p3c",
+        "strategy_hash": "b9411faa2c66d532"
       },
       "4": {
         "total_turns": 17935,
@@ -828,7 +944,9 @@
             "233431"
           ]
         ],
-        "desc": "Knuth 6p4c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p4c",
+        "strategy_hash": "f2896206bc8d16cf"
       },
       "5": {
         "total_turns": 76087,
@@ -841,7 +959,9 @@
             "313333"
           ]
         ],
-        "desc": "Knuth 6p5c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p5c",
+        "strategy_hash": "7535f579aab54bc6"
       },
       "6": {
         "total_turns": 248146,
@@ -856,7 +976,9 @@
             "341526"
           ]
         ],
-        "desc": "Knuth 6p6c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p6c",
+        "strategy_hash": "d8b48864c54c416c"
       },
       "7": {
         "total_turns": 672380,
@@ -870,7 +992,9 @@
             "375137"
           ]
         ],
-        "desc": "Knuth 6p7c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p7c",
+        "strategy_hash": "01605c59208d08d8"
       },
       "8": {
         "total_turns": 1595582,
@@ -885,7 +1009,9 @@
             "438135"
           ]
         ],
-        "desc": "Knuth 6p8c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p8c",
+        "strategy_hash": "a24fd64c22ca4bcc"
       },
       "9": {
         "total_turns": 3416564,
@@ -900,7 +1026,9 @@
             "481266"
           ]
         ],
-        "desc": "Knuth 6p9c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p9c",
+        "strategy_hash": "c2fd56d5a1d7a79c"
       },
       "10": {
         "total_turns": 6737187,
@@ -915,7 +1043,9 @@
             "531111"
           ]
         ],
-        "desc": "Knuth 6p10c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p10c",
+        "strategy_hash": "28b6ef831ddcce04"
       },
       "11": {
         "total_turns": 12500711,
@@ -931,7 +1061,9 @@
             "57a135"
           ]
         ],
-        "desc": "Knuth 6p11c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p11c",
+        "strategy_hash": "7ae2726c5328e496"
       },
       "12": {
         "total_turns": 21946721,
@@ -946,7 +1078,9 @@
             "616a26"
           ]
         ],
-        "desc": "Knuth 6p12c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p12c",
+        "strategy_hash": "ac942ed8dd1fbf05"
       },
       "13": {
         "total_turns": 36803570,
@@ -962,7 +1096,9 @@
             "66da91"
           ]
         ],
-        "desc": "Knuth 6p13c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p13c",
+        "strategy_hash": "cc5202efdaa3f567"
       },
       "14": {
         "total_turns": 59547500,
@@ -1012,7 +1148,9 @@
             "1221212"
           ]
         ],
-        "desc": "Knuth 7p2c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p2c",
+        "strategy_hash": "1b0c777c9ef42b6d"
       },
       "3": {
         "total_turns": 9047,
@@ -1025,7 +1163,9 @@
             "2132111"
           ]
         ],
-        "desc": "Knuth 7p3c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p3c",
+        "strategy_hash": "8718ad1cf74e9a06"
       },
       "4": {
         "total_turns": 78639,
@@ -1038,7 +1178,9 @@
             "2334312"
           ]
         ],
-        "desc": "Knuth 7p4c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p4c",
+        "strategy_hash": "f025988ef7035483"
       },
       "5": {
         "total_turns": 417198,
@@ -1052,7 +1194,9 @@
             "3133333"
           ]
         ],
-        "desc": "Knuth 7p5c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p5c",
+        "strategy_hash": "538455efcad228e9"
       },
       "6": {
         "total_turns": 1624868,
@@ -1067,7 +1211,9 @@
             "3415264"
           ]
         ],
-        "desc": "Knuth 7p6c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p6c",
+        "strategy_hash": "4bd50eca4d028090"
       },
       "7": {
         "total_turns": 5124234,
@@ -1082,7 +1228,9 @@
             "3751375"
           ]
         ],
-        "desc": "Knuth 7p7c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p7c",
+        "strategy_hash": "3fc991372c78a9af"
       },
       "8": {
         "total_turns": 13862218,
@@ -1099,7 +1247,9 @@
             "4381354"
           ]
         ],
-        "desc": "Knuth 7p8c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p8c",
+        "strategy_hash": "8cd9ae1ee15ed43e"
       },
       "9": {
         "total_turns": 33342028,
@@ -1115,7 +1265,9 @@
             "4812662"
           ]
         ],
-        "desc": "Knuth 7p9c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p9c",
+        "strategy_hash": "a172b8a358e7f9f2"
       },
       "10": {
         "total_turns": 72907957,
@@ -1196,7 +1348,9 @@
             "12212122"
           ]
         ],
-        "desc": "Knuth 8p2c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p2c",
+        "strategy_hash": "75ce08a018645c4f"
       },
       "3": {
         "total_turns": 29615,
@@ -1210,7 +1364,9 @@
             "21321112"
           ]
         ],
-        "desc": "Knuth 8p3c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p3c",
+        "strategy_hash": "977bd85a7cb0a2ac"
       },
       "4": {
         "total_turns": 343450,
@@ -1224,7 +1380,9 @@
             "23343122"
           ]
         ],
-        "desc": "Knuth 8p4c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p4c",
+        "strategy_hash": "89fcd3cbe0fc7129"
       },
       "5": {
         "total_turns": 2281524,
@@ -1237,7 +1395,9 @@
             "31333333"
           ]
         ],
-        "desc": "Knuth 8p5c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p5c",
+        "strategy_hash": "4a57703ffc0e7032"
       },
       "6": {
         "total_turns": 10658126,
@@ -1253,7 +1413,9 @@
             "34152641"
           ]
         ],
-        "desc": "Knuth 8p6c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p6c",
+        "strategy_hash": "ad10978d17751ea9"
       },
       "7": {
         "total_turns": 39086516,
@@ -1316,7 +1478,9 @@
             "12"
           ]
         ],
-        "desc": "Most Parts 2p2c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p2c",
+        "strategy_hash": "4e89bbd17b285bd4"
       },
       "3": {
         "total_turns": 21,
@@ -1327,7 +1491,9 @@
             "21"
           ]
         ],
-        "desc": "Most Parts 2p3c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p3c",
+        "strategy_hash": "72af596f4bfeef2c"
       },
       "4": {
         "total_turns": 45,
@@ -1338,7 +1504,9 @@
             "23"
           ]
         ],
-        "desc": "Most Parts 2p4c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p4c",
+        "strategy_hash": "7134c91af9161526"
       },
       "5": {
         "total_turns": 81,
@@ -1350,7 +1518,9 @@
             "31"
           ]
         ],
-        "desc": "Most Parts 2p5c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p5c",
+        "strategy_hash": "df8255999683720d"
       },
       "6": {
         "total_turns": 132,
@@ -1361,7 +1531,9 @@
             "34"
           ]
         ],
-        "desc": "Most Parts 2p6c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p6c",
+        "strategy_hash": "c2940c00ba0947d4"
       },
       "7": {
         "total_turns": 199,
@@ -1375,7 +1547,9 @@
             "37"
           ]
         ],
-        "desc": "Most Parts 2p7c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p7c",
+        "strategy_hash": "a9568e1ebc8870a6"
       },
       "8": {
         "total_turns": 285,
@@ -1387,7 +1561,9 @@
             "43"
           ]
         ],
-        "desc": "Most Parts 2p8c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p8c",
+        "strategy_hash": "e98e50d8216cffe8"
       },
       "9": {
         "total_turns": 391,
@@ -1401,7 +1577,9 @@
             "48"
           ]
         ],
-        "desc": "Most Parts 2p9c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p9c",
+        "strategy_hash": "c84ef0936a8ecee7"
       },
       "10": {
         "total_turns": 520,
@@ -1414,7 +1592,9 @@
             "53"
           ]
         ],
-        "desc": "Most Parts 2p10c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p10c",
+        "strategy_hash": "fbcafa66af2186fe"
       },
       "11": {
         "total_turns": 673,
@@ -1427,7 +1607,9 @@
             "57"
           ]
         ],
-        "desc": "Most Parts 2p11c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p11c",
+        "strategy_hash": "9aa1cdaebffb3b4c"
       },
       "12": {
         "total_turns": 853,
@@ -1441,7 +1623,9 @@
             "61"
           ]
         ],
-        "desc": "Most Parts 2p12c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p12c",
+        "strategy_hash": "b409ad2f56b10fd2"
       },
       "13": {
         "total_turns": 1061,
@@ -1456,7 +1640,9 @@
             "66"
           ]
         ],
-        "desc": "Most Parts 2p13c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p13c",
+        "strategy_hash": "842b0327c878306d"
       },
       "14": {
         "total_turns": 1300,
@@ -1473,7 +1659,9 @@
             "6d"
           ]
         ],
-        "desc": "Most Parts 2p14c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p14c",
+        "strategy_hash": "cd6753cc14a62148"
       },
       "15": {
         "total_turns": 1571,
@@ -1487,7 +1675,9 @@
             "75"
           ]
         ],
-        "desc": "Most Parts 2p15c"
+        "strategy_version": 1,
+        "desc": "Most Parts 2p15c",
+        "strategy_hash": "bd547005a4180ec6"
       }
     },
     "3": {
@@ -1500,7 +1690,9 @@
             "122"
           ]
         ],
-        "desc": "Most Parts 3p2c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p2c",
+        "strategy_hash": "1b6c8f1ec41fb54c"
       },
       "3": {
         "total_turns": 73,
@@ -1512,7 +1704,9 @@
             "213"
           ]
         ],
-        "desc": "Most Parts 3p3c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p3c",
+        "strategy_hash": "568bffcb4caa1195"
       },
       "4": {
         "total_turns": 206,
@@ -1523,7 +1717,9 @@
             "233"
           ]
         ],
-        "desc": "Most Parts 3p4c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p4c",
+        "strategy_hash": "e932103c3c27c53e"
       },
       "5": {
         "total_turns": 453,
@@ -1535,7 +1731,9 @@
             "313"
           ]
         ],
-        "desc": "Most Parts 3p5c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p5c",
+        "strategy_hash": "fc37f94b36592473"
       },
       "6": {
         "total_turns": 859,
@@ -1548,7 +1746,9 @@
             "341"
           ]
         ],
-        "desc": "Most Parts 3p6c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p6c",
+        "strategy_hash": "7456d1dc49188641"
       },
       "7": {
         "total_turns": 1492,
@@ -1562,7 +1762,9 @@
             "375"
           ]
         ],
-        "desc": "Most Parts 3p7c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p7c",
+        "strategy_hash": "bf75fdc1b797e00f"
       },
       "8": {
         "total_turns": 2407,
@@ -1576,7 +1778,9 @@
             "438"
           ]
         ],
-        "desc": "Most Parts 3p8c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p8c",
+        "strategy_hash": "5329d637be882cf1"
       },
       "9": {
         "total_turns": 3668,
@@ -1590,7 +1794,9 @@
             "481"
           ]
         ],
-        "desc": "Most Parts 3p9c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p9c",
+        "strategy_hash": "18d4d014daca50a9"
       },
       "10": {
         "total_turns": 5377,
@@ -1603,7 +1809,9 @@
             "531"
           ]
         ],
-        "desc": "Most Parts 3p10c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p10c",
+        "strategy_hash": "2e791ea721103718"
       },
       "11": {
         "total_turns": 7597,
@@ -1618,7 +1826,9 @@
             "57a"
           ]
         ],
-        "desc": "Most Parts 3p11c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p11c",
+        "strategy_hash": "0fe67dd60a156e15"
       },
       "12": {
         "total_turns": 10428,
@@ -1633,7 +1843,9 @@
             "616"
           ]
         ],
-        "desc": "Most Parts 3p12c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p12c",
+        "strategy_hash": "8c3f6583b0ae5697"
       },
       "13": {
         "total_turns": 13989,
@@ -1649,7 +1861,9 @@
             "66d"
           ]
         ],
-        "desc": "Most Parts 3p13c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p13c",
+        "strategy_hash": "c51d1812c86360f3"
       },
       "14": {
         "total_turns": 18365,
@@ -1665,7 +1879,9 @@
             "6d5"
           ]
         ],
-        "desc": "Most Parts 3p14c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p14c",
+        "strategy_hash": "f841fee607ba5812"
       },
       "15": {
         "total_turns": 23682,
@@ -1679,7 +1895,9 @@
             "758"
           ]
         ],
-        "desc": "Most Parts 3p15c"
+        "strategy_version": 1,
+        "desc": "Most Parts 3p15c",
+        "strategy_hash": "07f9570843c063d0"
       }
     },
     "4": {
@@ -1692,7 +1910,9 @@
             "1221"
           ]
         ],
-        "desc": "Most Parts 4p2c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p2c",
+        "strategy_hash": "79ada8057c5be8af"
       },
       "3": {
         "total_turns": 246,
@@ -1704,7 +1924,9 @@
             "2132"
           ]
         ],
-        "desc": "Most Parts 4p3c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p3c",
+        "strategy_hash": "5b7b3d3e6e339624"
       },
       "4": {
         "total_turns": 910,
@@ -1717,7 +1939,9 @@
             "2334"
           ]
         ],
-        "desc": "Most Parts 4p4c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p4c",
+        "strategy_hash": "fe7eaaab634f8dd4"
       },
       "5": {
         "total_turns": 2473,
@@ -1729,7 +1953,9 @@
             "3133"
           ]
         ],
-        "desc": "Most Parts 4p5c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p5c",
+        "strategy_hash": "2f0e12ff357e5ad0"
       },
       "6": {
         "total_turns": 5668,
@@ -1743,7 +1969,9 @@
             "3415"
           ]
         ],
-        "desc": "Most Parts 4p6c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p6c",
+        "strategy_hash": "d2f1d5199880e1f0"
       },
       "7": {
         "total_turns": 11388,
@@ -1757,7 +1985,9 @@
             "3751"
           ]
         ],
-        "desc": "Most Parts 4p7c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p7c",
+        "strategy_hash": "b1af6699481a72fe"
       },
       "8": {
         "total_turns": 20838,
@@ -1771,7 +2001,9 @@
             "4381"
           ]
         ],
-        "desc": "Most Parts 4p8c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p8c",
+        "strategy_hash": "99163efc379e1c75"
       },
       "9": {
         "total_turns": 35429,
@@ -1785,7 +2017,9 @@
             "4812"
           ]
         ],
-        "desc": "Most Parts 4p9c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p9c",
+        "strategy_hash": "4378332efd14fe44"
       },
       "10": {
         "total_turns": 57320,
@@ -1800,7 +2034,9 @@
             "5311"
           ]
         ],
-        "desc": "Most Parts 4p10c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p10c",
+        "strategy_hash": "2c776e2d0f7c77a7"
       },
       "11": {
         "total_turns": 92695,
@@ -1816,7 +2052,9 @@
             "57a1"
           ]
         ],
-        "desc": "Most Parts 4p11c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p11c",
+        "strategy_hash": "a692619222a810da"
       },
       "12": {
         "total_turns": 132247,
@@ -1832,7 +2070,9 @@
             "616a"
           ]
         ],
-        "desc": "Most Parts 4p12c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p12c",
+        "strategy_hash": "6169f0f8ba5ffab4"
       },
       "13": {
         "total_turns": 191436,
@@ -1848,7 +2088,9 @@
             "66da"
           ]
         ],
-        "desc": "Most Parts 4p13c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p13c",
+        "strategy_hash": "b6a2ae63dd9dba4d"
       },
       "14": {
         "total_turns": 270043,
@@ -1864,7 +2106,9 @@
             "6d57"
           ]
         ],
-        "desc": "Most Parts 4p14c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p14c",
+        "strategy_hash": "9e4171cdebb86e39"
       },
       "15": {
         "total_turns": 372411,
@@ -1880,7 +2124,9 @@
             "7588"
           ]
         ],
-        "desc": "Most Parts 4p15c"
+        "strategy_version": 1,
+        "desc": "Most Parts 4p15c",
+        "strategy_hash": "1b61d387aae83c79"
       }
     },
     "5": {
@@ -1893,7 +2139,9 @@
             "12212"
           ]
         ],
-        "desc": "Most Parts 5p2c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p2c",
+        "strategy_hash": "a32b0d47749d400f"
       },
       "3": {
         "total_turns": 816,
@@ -1905,7 +2153,9 @@
             "21321"
           ]
         ],
-        "desc": "Most Parts 5p3c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p3c",
+        "strategy_hash": "f1b56aa86b798a40"
       },
       "4": {
         "total_turns": 3973,
@@ -1917,7 +2167,9 @@
             "23343"
           ]
         ],
-        "desc": "Most Parts 5p4c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p4c",
+        "strategy_hash": "edf54db63579d04b"
       },
       "5": {
         "total_turns": 13598,
@@ -1929,7 +2181,9 @@
             "31333"
           ]
         ],
-        "desc": "Most Parts 5p5c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p5c",
+        "strategy_hash": "6251df96f76285a0"
       },
       "6": {
         "total_turns": 37575,
@@ -1942,7 +2196,9 @@
             "34152"
           ]
         ],
-        "desc": "Most Parts 5p6c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p6c",
+        "strategy_hash": "db9aa28cdd3a5931"
       },
       "7": {
         "total_turns": 86869,
@@ -1956,7 +2212,9 @@
             "37513"
           ]
         ],
-        "desc": "Most Parts 5p7c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p7c",
+        "strategy_hash": "a2054bec34324ef2"
       },
       "8": {
         "total_turns": 181834,
@@ -1971,7 +2229,9 @@
             "43813"
           ]
         ],
-        "desc": "Most Parts 5p8c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p8c",
+        "strategy_hash": "16f106b48bfb3985"
       },
       "9": {
         "total_turns": 348597,
@@ -1986,7 +2246,9 @@
             "48126"
           ]
         ],
-        "desc": "Most Parts 5p9c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p9c",
+        "strategy_hash": "dd90cb352413eb34"
       },
       "10": {
         "total_turns": 625020,
@@ -2001,7 +2263,9 @@
             "53111"
           ]
         ],
-        "desc": "Most Parts 5p10c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p10c",
+        "strategy_hash": "858f5907573b4239"
       },
       "11": {
         "total_turns": 1061986,
@@ -2017,7 +2281,9 @@
             "57a13"
           ]
         ],
-        "desc": "Most Parts 5p11c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p11c",
+        "strategy_hash": "43298583a41a9e67"
       },
       "12": {
         "total_turns": 1726424,
@@ -2032,7 +2298,9 @@
             "616a2"
           ]
         ],
-        "desc": "Most Parts 5p12c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p12c",
+        "strategy_hash": "179692cb3e1d6ec9"
       },
       "13": {
         "total_turns": 2699887,
@@ -2047,7 +2315,9 @@
             "66da9"
           ]
         ],
-        "desc": "Most Parts 5p13c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p13c",
+        "strategy_hash": "665acbd7f8b0aff1"
       },
       "14": {
         "total_turns": 4088208,
@@ -2065,7 +2335,9 @@
             "6d57b"
           ]
         ],
-        "desc": "Most Parts 5p14c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p14c",
+        "strategy_hash": "cab908e66f86da68"
       },
       "15": {
         "total_turns": 6023213,
@@ -2082,7 +2354,9 @@
             "75888"
           ]
         ],
-        "desc": "Most Parts 5p15c"
+        "strategy_version": 1,
+        "desc": "Most Parts 5p15c",
+        "strategy_hash": "7bf1626d602b8a8b"
       }
     },
     "6": {
@@ -2097,7 +2371,9 @@
             "122121"
           ]
         ],
-        "desc": "Most Parts 6p2c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p2c",
+        "strategy_hash": "414b057bae12050e"
       },
       "3": {
         "total_turns": 2672,
@@ -2110,7 +2386,9 @@
             "213211"
           ]
         ],
-        "desc": "Most Parts 6p3c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p3c",
+        "strategy_hash": "039167168d80590e"
       },
       "4": {
         "total_turns": 17480,
@@ -2123,7 +2401,9 @@
             "233431"
           ]
         ],
-        "desc": "Most Parts 6p4c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p4c",
+        "strategy_hash": "cbfc00556324c575"
       },
       "5": {
         "total_turns": 74698,
@@ -2136,7 +2416,9 @@
             "313333"
           ]
         ],
-        "desc": "Most Parts 6p5c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p5c",
+        "strategy_hash": "792bb247757f6a99"
       },
       "6": {
         "total_turns": 244179,
@@ -2151,7 +2433,9 @@
             "341526"
           ]
         ],
-        "desc": "Most Parts 6p6c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p6c",
+        "strategy_hash": "fc49318563d81e1e"
       },
       "7": {
         "total_turns": 665352,
@@ -2167,7 +2451,9 @@
             "375137"
           ]
         ],
-        "desc": "Most Parts 6p7c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p7c",
+        "strategy_hash": "8d0b2ca49eb3bf50"
       },
       "8": {
         "total_turns": 1580082,
@@ -2182,7 +2468,9 @@
             "438135"
           ]
         ],
-        "desc": "Most Parts 6p8c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p8c",
+        "strategy_hash": "348776fea4453485"
       },
       "9": {
         "total_turns": 3396961,
@@ -2197,7 +2485,9 @@
             "481266"
           ]
         ],
-        "desc": "Most Parts 6p9c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p9c",
+        "strategy_hash": "171097f608fdeb61"
       },
       "10": {
         "total_turns": 6743303,
@@ -2213,7 +2503,9 @@
             "531111"
           ]
         ],
-        "desc": "Most Parts 6p10c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p10c",
+        "strategy_hash": "4d9e6a2538f731ba"
       },
       "11": {
         "total_turns": 12566476,
@@ -2229,7 +2521,9 @@
             "57a135"
           ]
         ],
-        "desc": "Most Parts 6p11c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p11c",
+        "strategy_hash": "9dba1aa7676d2324"
       },
       "12": {
         "total_turns": 22223299,
@@ -2244,7 +2538,9 @@
             "616a26"
           ]
         ],
-        "desc": "Most Parts 6p12c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p12c",
+        "strategy_hash": "7371b6e984e25817"
       },
       "13": {
         "total_turns": 37925540,
@@ -2262,7 +2558,9 @@
             "66da91"
           ]
         ],
-        "desc": "Most Parts 6p13c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p13c",
+        "strategy_hash": "ddea0ad4811b35b4"
       },
       "14": {
         "total_turns": 61208193,
@@ -2279,7 +2577,9 @@
             "6d57b2"
           ]
         ],
-        "desc": "Most Parts 6p14c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p14c",
+        "strategy_hash": "a8e8abbcbe10e367"
       },
       "15": {
         "total_turns": 97569428,
@@ -2295,7 +2595,9 @@
             "758888"
           ]
         ],
-        "desc": "Most Parts 6p15c"
+        "strategy_version": 1,
+        "desc": "Most Parts 6p15c",
+        "strategy_hash": "e0def86ae77589ef"
       }
     },
     "7": {
@@ -2311,7 +2613,9 @@
             "1221212"
           ]
         ],
-        "desc": "Most Parts 7p2c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p2c",
+        "strategy_hash": "aa9dfa601eb3e1d9"
       },
       "3": {
         "total_turns": 8794,
@@ -2323,7 +2627,9 @@
             "2132111"
           ]
         ],
-        "desc": "Most Parts 7p3c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p3c",
+        "strategy_hash": "fa639462f05067ba"
       },
       "4": {
         "total_turns": 76616,
@@ -2337,7 +2643,9 @@
             "2334312"
           ]
         ],
-        "desc": "Most Parts 7p4c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p4c",
+        "strategy_hash": "0fb96c68f4771556"
       },
       "5": {
         "total_turns": 409443,
@@ -2350,7 +2658,9 @@
             "3133333"
           ]
         ],
-        "desc": "Most Parts 7p5c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p5c",
+        "strategy_hash": "68a1e76b2c5cca8d"
       },
       "6": {
         "total_turns": 1602722,
@@ -2364,7 +2674,9 @@
             "3415264"
           ]
         ],
-        "desc": "Most Parts 7p6c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p6c",
+        "strategy_hash": "247e53d8fb7713d0"
       },
       "7": {
         "total_turns": 5267573,
@@ -2380,7 +2692,9 @@
             "3751375"
           ]
         ],
-        "desc": "Most Parts 7p7c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p7c",
+        "strategy_hash": "cfec6e40b2c1acf4"
       },
       "8": {
         "total_turns": 13741851,
@@ -2395,7 +2709,9 @@
             "4381354"
           ]
         ],
-        "desc": "Most Parts 7p8c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p8c",
+        "strategy_hash": "39f6ebe3eab2455e"
       },
       "9": {
         "total_turns": 33135765,
@@ -2412,7 +2728,9 @@
             "4812662"
           ]
         ],
-        "desc": "Most Parts 7p9c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p9c",
+        "strategy_hash": "f300d7e4a3950d9a"
       },
       "10": {
         "total_turns": 72910123,
@@ -2496,7 +2814,9 @@
             "12212122"
           ]
         ],
-        "desc": "Most Parts 8p2c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p2c",
+        "strategy_hash": "3235eb0123b8f5ae"
       },
       "3": {
         "total_turns": 28853,
@@ -2509,7 +2829,9 @@
             "21321112"
           ]
         ],
-        "desc": "Most Parts 8p3c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p3c",
+        "strategy_hash": "f3fcc2bd47e8a6fd"
       },
       "4": {
         "total_turns": 336330,
@@ -2523,7 +2845,9 @@
             "23343122"
           ]
         ],
-        "desc": "Most Parts 8p4c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p4c",
+        "strategy_hash": "af1424adcc9879c9"
       },
       "5": {
         "total_turns": 2247192,
@@ -2536,7 +2860,9 @@
             "31333333"
           ]
         ],
-        "desc": "Most Parts 8p5c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p5c",
+        "strategy_hash": "7e3c26b36cfe7e62"
       },
       "6": {
         "total_turns": 10540468,
@@ -2552,7 +2878,9 @@
             "34152641"
           ]
         ],
-        "desc": "Most Parts 8p6c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p6c",
+        "strategy_hash": "e722dd15c8c8d323"
       },
       "7": {
         "total_turns": 38827800,
@@ -2613,7 +2941,9 @@
             "12"
           ]
         ],
-        "desc": "Expected Size 2p2c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p2c",
+        "strategy_hash": "4e89bbd17b285bd4"
       },
       "3": {
         "total_turns": 21,
@@ -2624,7 +2954,9 @@
             "21"
           ]
         ],
-        "desc": "Expected Size 2p3c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p3c",
+        "strategy_hash": "72af596f4bfeef2c"
       },
       "4": {
         "total_turns": 45,
@@ -2635,7 +2967,9 @@
             "23"
           ]
         ],
-        "desc": "Expected Size 2p4c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p4c",
+        "strategy_hash": "7134c91af9161526"
       },
       "5": {
         "total_turns": 81,
@@ -2647,7 +2981,9 @@
             "31"
           ]
         ],
-        "desc": "Expected Size 2p5c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p5c",
+        "strategy_hash": "80edd712723b347d"
       },
       "6": {
         "total_turns": 132,
@@ -2658,7 +2994,9 @@
             "34"
           ]
         ],
-        "desc": "Expected Size 2p6c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p6c",
+        "strategy_hash": "cbdf3780329ccae3"
       },
       "7": {
         "total_turns": 198,
@@ -2672,7 +3010,9 @@
             "37"
           ]
         ],
-        "desc": "Expected Size 2p7c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p7c",
+        "strategy_hash": "b434b6c20718c8c3"
       },
       "8": {
         "total_turns": 284,
@@ -2684,7 +3024,9 @@
             "43"
           ]
         ],
-        "desc": "Expected Size 2p8c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p8c",
+        "strategy_hash": "241fea9ece59961c"
       },
       "9": {
         "total_turns": 388,
@@ -2698,7 +3040,9 @@
             "48"
           ]
         ],
-        "desc": "Expected Size 2p9c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p9c",
+        "strategy_hash": "40f47aec9afab29e"
       },
       "10": {
         "total_turns": 517,
@@ -2711,7 +3055,9 @@
             "53"
           ]
         ],
-        "desc": "Expected Size 2p10c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p10c",
+        "strategy_hash": "0559e2e45cdcadb5"
       },
       "11": {
         "total_turns": 667,
@@ -2725,7 +3071,9 @@
             "57"
           ]
         ],
-        "desc": "Expected Size 2p11c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p11c",
+        "strategy_hash": "cc7335fa3379eb3c"
       },
       "12": {
         "total_turns": 847,
@@ -2739,7 +3087,9 @@
             "61"
           ]
         ],
-        "desc": "Expected Size 2p12c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p12c",
+        "strategy_hash": "cc5f0d578e3770d2"
       },
       "13": {
         "total_turns": 1051,
@@ -2754,7 +3104,9 @@
             "66"
           ]
         ],
-        "desc": "Expected Size 2p13c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p13c",
+        "strategy_hash": "0264e933f1b26345"
       },
       "14": {
         "total_turns": 1290,
@@ -2771,7 +3123,9 @@
             "6d"
           ]
         ],
-        "desc": "Expected Size 2p14c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p14c",
+        "strategy_hash": "23731773ff46b1ff"
       },
       "15": {
         "total_turns": 1556,
@@ -2785,7 +3139,9 @@
             "75"
           ]
         ],
-        "desc": "Expected Size 2p15c"
+        "strategy_version": 1,
+        "desc": "Expected Size 2p15c",
+        "strategy_hash": "f10252a31fd062f3"
       }
     },
     "3": {
@@ -2798,7 +3154,9 @@
             "122"
           ]
         ],
-        "desc": "Expected Size 3p2c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p2c",
+        "strategy_hash": "1b6c8f1ec41fb54c"
       },
       "3": {
         "total_turns": 73,
@@ -2810,7 +3168,9 @@
             "213"
           ]
         ],
-        "desc": "Expected Size 3p3c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p3c",
+        "strategy_hash": "568bffcb4caa1195"
       },
       "4": {
         "total_turns": 207,
@@ -2821,7 +3181,9 @@
             "233"
           ]
         ],
-        "desc": "Expected Size 3p4c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p4c",
+        "strategy_hash": "e24b76bde096dc17"
       },
       "5": {
         "total_turns": 454,
@@ -2834,7 +3196,9 @@
             "313"
           ]
         ],
-        "desc": "Expected Size 3p5c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p5c",
+        "strategy_hash": "eb8525a6a297da3a"
       },
       "6": {
         "total_turns": 859,
@@ -2847,7 +3211,9 @@
             "341"
           ]
         ],
-        "desc": "Expected Size 3p6c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p6c",
+        "strategy_hash": "6ad3f0a8b9f54866"
       },
       "7": {
         "total_turns": 1489,
@@ -2861,7 +3227,9 @@
             "375"
           ]
         ],
-        "desc": "Expected Size 3p7c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p7c",
+        "strategy_hash": "4e5fb285fb7f8426"
       },
       "8": {
         "total_turns": 2403,
@@ -2875,7 +3243,9 @@
             "438"
           ]
         ],
-        "desc": "Expected Size 3p8c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p8c",
+        "strategy_hash": "843369acab141f62"
       },
       "9": {
         "total_turns": 3649,
@@ -2889,7 +3259,9 @@
             "481"
           ]
         ],
-        "desc": "Expected Size 3p9c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p9c",
+        "strategy_hash": "c6b2003a7b1d5ccb"
       },
       "10": {
         "total_turns": 5392,
@@ -2902,7 +3274,9 @@
             "531"
           ]
         ],
-        "desc": "Expected Size 3p10c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p10c",
+        "strategy_hash": "9947af82d69838d8"
       },
       "11": {
         "total_turns": 7586,
@@ -2917,7 +3291,9 @@
             "57a"
           ]
         ],
-        "desc": "Expected Size 3p11c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p11c",
+        "strategy_hash": "791520443ee88c15"
       },
       "12": {
         "total_turns": 10339,
@@ -2932,7 +3308,9 @@
             "616"
           ]
         ],
-        "desc": "Expected Size 3p12c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p12c",
+        "strategy_hash": "42f1419cc11c70cb"
       },
       "13": {
         "total_turns": 13858,
@@ -2948,7 +3326,9 @@
             "66d"
           ]
         ],
-        "desc": "Expected Size 3p13c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p13c",
+        "strategy_hash": "cdb36acd9308405c"
       },
       "14": {
         "total_turns": 18115,
@@ -2963,7 +3343,9 @@
             "6d5"
           ]
         ],
-        "desc": "Expected Size 3p14c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p14c",
+        "strategy_hash": "cb60cf607c31db88"
       },
       "15": {
         "total_turns": 23199,
@@ -2979,7 +3361,9 @@
             "758"
           ]
         ],
-        "desc": "Expected Size 3p15c"
+        "strategy_version": 1,
+        "desc": "Expected Size 3p15c",
+        "strategy_hash": "489f4b744f13e48d"
       }
     },
     "4": {
@@ -2992,7 +3376,9 @@
             "1221"
           ]
         ],
-        "desc": "Expected Size 4p2c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p2c",
+        "strategy_hash": "79ada8057c5be8af"
       },
       "3": {
         "total_turns": 246,
@@ -3004,7 +3390,9 @@
             "2132"
           ]
         ],
-        "desc": "Expected Size 4p3c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p3c",
+        "strategy_hash": "5b7b3d3e6e339624"
       },
       "4": {
         "total_turns": 916,
@@ -3016,7 +3404,9 @@
             "2334"
           ]
         ],
-        "desc": "Expected Size 4p4c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p4c",
+        "strategy_hash": "8f791f9b4c5fed71"
       },
       "5": {
         "total_turns": 2485,
@@ -3029,7 +3419,9 @@
             "3133"
           ]
         ],
-        "desc": "Expected Size 4p5c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p5c",
+        "strategy_hash": "9491f6a1ec1da54e"
       },
       "6": {
         "total_turns": 5764,
@@ -3041,7 +3433,9 @@
             "3415"
           ]
         ],
-        "desc": "Expected Size 4p6c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p6c",
+        "strategy_hash": "81a3f146786cbaaf"
       },
       "7": {
         "total_turns": 11412,
@@ -3055,7 +3449,9 @@
             "3751"
           ]
         ],
-        "desc": "Expected Size 4p7c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p7c",
+        "strategy_hash": "e622430462f56c0d"
       },
       "8": {
         "total_turns": 20725,
@@ -3070,7 +3466,9 @@
             "4381"
           ]
         ],
-        "desc": "Expected Size 4p8c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p8c",
+        "strategy_hash": "0805eb76076301b0"
       },
       "9": {
         "total_turns": 35033,
@@ -3084,7 +3482,9 @@
             "4812"
           ]
         ],
-        "desc": "Expected Size 4p9c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p9c",
+        "strategy_hash": "8a72b5fd01beaf4c"
       },
       "10": {
         "total_turns": 56940,
@@ -3098,7 +3498,9 @@
             "5311"
           ]
         ],
-        "desc": "Expected Size 4p10c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p10c",
+        "strategy_hash": "d4e0917a489b27b5"
       },
       "11": {
         "total_turns": 86903,
@@ -3114,7 +3516,9 @@
             "57a1"
           ]
         ],
-        "desc": "Expected Size 4p11c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p11c",
+        "strategy_hash": "de5dea4fc9d34bfb"
       },
       "12": {
         "total_turns": 129070,
@@ -3129,7 +3533,9 @@
             "616a"
           ]
         ],
-        "desc": "Expected Size 4p12c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p12c",
+        "strategy_hash": "eabe5f4f9ca84c84"
       },
       "13": {
         "total_turns": 185338,
@@ -3144,7 +3550,9 @@
             "66da"
           ]
         ],
-        "desc": "Expected Size 4p13c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p13c",
+        "strategy_hash": "5f6f0c27b79e968e"
       },
       "14": {
         "total_turns": 259846,
@@ -3159,7 +3567,9 @@
             "6d57"
           ]
         ],
-        "desc": "Expected Size 4p14c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p14c",
+        "strategy_hash": "38637eaa7ba623aa"
       },
       "15": {
         "total_turns": 355516,
@@ -3174,7 +3584,9 @@
             "7588"
           ]
         ],
-        "desc": "Expected Size 4p15c"
+        "strategy_version": 1,
+        "desc": "Expected Size 4p15c",
+        "strategy_hash": "112b20d1addcaef6"
       }
     },
     "5": {
@@ -3187,7 +3599,9 @@
             "12212"
           ]
         ],
-        "desc": "Expected Size 5p2c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p2c",
+        "strategy_hash": "a32b0d47749d400f"
       },
       "3": {
         "total_turns": 816,
@@ -3199,7 +3613,9 @@
             "21321"
           ]
         ],
-        "desc": "Expected Size 5p3c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p3c",
+        "strategy_hash": "02e8de5585cca3b4"
       },
       "4": {
         "total_turns": 4000,
@@ -3212,7 +3628,9 @@
             "23343"
           ]
         ],
-        "desc": "Expected Size 5p4c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p4c",
+        "strategy_hash": "0735018ea1290eee"
       },
       "5": {
         "total_turns": 13654,
@@ -3225,7 +3643,9 @@
             "31333"
           ]
         ],
-        "desc": "Expected Size 5p5c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p5c",
+        "strategy_hash": "b48c4757e6eee208"
       },
       "6": {
         "total_turns": 37137,
@@ -3239,7 +3659,9 @@
             "34152"
           ]
         ],
-        "desc": "Expected Size 5p6c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p6c",
+        "strategy_hash": "3735c8ccdeae04d0"
       },
       "7": {
         "total_turns": 86592,
@@ -3254,7 +3676,9 @@
             "37513"
           ]
         ],
-        "desc": "Expected Size 5p7c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p7c",
+        "strategy_hash": "dea71f5a398e8e61"
       },
       "8": {
         "total_turns": 180215,
@@ -3268,7 +3692,9 @@
             "43813"
           ]
         ],
-        "desc": "Expected Size 5p8c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p8c",
+        "strategy_hash": "d05e6189076a5ca3"
       },
       "9": {
         "total_turns": 343476,
@@ -3283,7 +3709,9 @@
             "48126"
           ]
         ],
-        "desc": "Expected Size 5p9c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p9c",
+        "strategy_hash": "088903e41b702c16"
       },
       "10": {
         "total_turns": 611522,
@@ -3298,7 +3726,9 @@
             "53111"
           ]
         ],
-        "desc": "Expected Size 5p10c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p10c",
+        "strategy_hash": "f8b978a4ffa9334d"
       },
       "11": {
         "total_turns": 1053205,
@@ -3313,7 +3743,9 @@
             "57a13"
           ]
         ],
-        "desc": "Expected Size 5p11c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p11c",
+        "strategy_hash": "18718ef8c5e9720f"
       },
       "12": {
         "total_turns": 1707376,
@@ -3328,7 +3760,9 @@
             "616a2"
           ]
         ],
-        "desc": "Expected Size 5p12c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p12c",
+        "strategy_hash": "cb4eb126c66843b3"
       },
       "13": {
         "total_turns": 2692012,
@@ -3343,7 +3777,9 @@
             "66da9"
           ]
         ],
-        "desc": "Expected Size 5p13c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p13c",
+        "strategy_hash": "c26f638dce6514f6"
       },
       "14": {
         "total_turns": 4163015,
@@ -3360,7 +3796,9 @@
             "6d57b"
           ]
         ],
-        "desc": "Expected Size 5p14c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p14c",
+        "strategy_hash": "d2b1c6cb4cd4b740"
       },
       "15": {
         "total_turns": 6195709,
@@ -3377,7 +3815,9 @@
             "75888"
           ]
         ],
-        "desc": "Expected Size 5p15c"
+        "strategy_version": 1,
+        "desc": "Expected Size 5p15c",
+        "strategy_hash": "4479b994fb9583bb"
       }
     },
     "6": {
@@ -3392,7 +3832,9 @@
             "122121"
           ]
         ],
-        "desc": "Expected Size 6p2c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p2c",
+        "strategy_hash": "f062259609c34fd0"
       },
       "3": {
         "total_turns": 2676,
@@ -3405,7 +3847,9 @@
             "213211"
           ]
         ],
-        "desc": "Expected Size 6p3c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p3c",
+        "strategy_hash": "aab9d8c7252e38da"
       },
       "4": {
         "total_turns": 17580,
@@ -3419,7 +3863,9 @@
             "233431"
           ]
         ],
-        "desc": "Expected Size 6p4c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p4c",
+        "strategy_hash": "313707025f17ec8e"
       },
       "5": {
         "total_turns": 75091,
@@ -3432,7 +3878,9 @@
             "313333"
           ]
         ],
-        "desc": "Expected Size 6p5c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p5c",
+        "strategy_hash": "4f007274e3e706d6"
       },
       "6": {
         "total_turns": 243157,
@@ -3446,7 +3894,9 @@
             "341526"
           ]
         ],
-        "desc": "Expected Size 6p6c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p6c",
+        "strategy_hash": "0a1e40c9207047f8"
       },
       "7": {
         "total_turns": 659304,
@@ -3461,7 +3911,9 @@
             "375137"
           ]
         ],
-        "desc": "Expected Size 6p7c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p7c",
+        "strategy_hash": "c3c88929f7fda315"
       },
       "8": {
         "total_turns": 1562640,
@@ -3476,7 +3928,9 @@
             "438135"
           ]
         ],
-        "desc": "Expected Size 6p8c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p8c",
+        "strategy_hash": "b097efae022cc3a3"
       },
       "9": {
         "total_turns": 3435784,
@@ -3491,7 +3945,9 @@
             "481266"
           ]
         ],
-        "desc": "Expected Size 6p9c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p9c",
+        "strategy_hash": "f5c1fbf990df8e42"
       },
       "10": {
         "total_turns": 6871245,
@@ -3505,7 +3961,9 @@
             "531111"
           ]
         ],
-        "desc": "Expected Size 6p10c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p10c",
+        "strategy_hash": "5e2d1534d41775f6"
       },
       "11": {
         "total_turns": 12993463,
@@ -3521,7 +3979,9 @@
             "57a135"
           ]
         ],
-        "desc": "Expected Size 6p11c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p11c",
+        "strategy_hash": "691a0907762a4730"
       },
       "12": {
         "total_turns": 23366438,
@@ -3537,7 +3997,9 @@
             "616a26"
           ]
         ],
-        "desc": "Expected Size 6p12c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p12c",
+        "strategy_hash": "54e2634d485c0ab0"
       },
       "13": {
         "total_turns": 39734414,
@@ -3556,7 +4018,9 @@
             "66da91"
           ]
         ],
-        "desc": "Expected Size 6p13c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p13c",
+        "strategy_hash": "745bf537d68f9dd9"
       },
       "14": {
         "total_turns": 65379038,
@@ -3574,7 +4038,9 @@
             "6d57b2"
           ]
         ],
-        "desc": "Expected Size 6p14c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p14c",
+        "strategy_hash": "a35f9cc32191ecd8"
       },
       "15": {
         "total_turns": 103759824,
@@ -3593,7 +4059,9 @@
             "758888"
           ]
         ],
-        "desc": "Expected Size 6p15c"
+        "strategy_version": 1,
+        "desc": "Expected Size 6p15c",
+        "strategy_hash": "2734be566e0bfde8"
       }
     },
     "7": {
@@ -3609,7 +4077,9 @@
             "1221212"
           ]
         ],
-        "desc": "Expected Size 7p2c"
+        "strategy_version": 1,
+        "desc": "Expected Size 7p2c",
+        "strategy_hash": "68cb922f5b4402ef"
       },
       "3": {
         "total_turns": 8822,
@@ -3622,7 +4092,9 @@
             "2132111"
           ]
         ],
-        "desc": "Expected Size 7p3c"
+        "strategy_version": 1,
+        "desc": "Expected Size 7p3c",
+        "strategy_hash": "78eaf19ee054fa28"
       },
       "4": {
         "total_turns": 76953,
@@ -3635,7 +4107,9 @@
             "2334312"
           ]
         ],
-        "desc": "Expected Size 7p4c"
+        "strategy_version": 1,
+        "desc": "Expected Size 7p4c",
+        "strategy_hash": "32f4cc38551039d4"
       },
       "5": {
         "total_turns": 408548,
@@ -3648,7 +4122,9 @@
             "3133333"
           ]
         ],
-        "desc": "Expected Size 7p5c"
+        "strategy_version": 1,
+        "desc": "Expected Size 7p5c",
+        "strategy_hash": "293276996ddd8319"
       },
       "6": {
         "total_turns": 1593267,
@@ -3663,7 +4139,9 @@
             "3415264"
           ]
         ],
-        "desc": "Expected Size 7p6c"
+        "strategy_version": 1,
+        "desc": "Expected Size 7p6c",
+        "strategy_hash": "359f3e08356b7348"
       },
       "7": {
         "total_turns": 5104162,
@@ -3679,7 +4157,9 @@
             "3751375"
           ]
         ],
-        "desc": "Expected Size 7p7c"
+        "strategy_version": 1,
+        "desc": "Expected Size 7p7c",
+        "strategy_hash": "b2bd4eb7f0eada00"
       },
       "8": {
         "total_turns": 13986679,
@@ -3694,7 +4174,9 @@
             "4381354"
           ]
         ],
-        "desc": "Expected Size 7p8c"
+        "strategy_version": 1,
+        "desc": "Expected Size 7p8c",
+        "strategy_hash": "9e223bb508862978"
       },
       "9": {
         "total_turns": 33997879,
@@ -3757,7 +4239,9 @@
             "12212122"
           ]
         ],
-        "desc": "Expected Size 8p2c"
+        "strategy_version": 1,
+        "desc": "Expected Size 8p2c",
+        "strategy_hash": "ffaf80d1178b4db1"
       },
       "3": {
         "total_turns": 28932,
@@ -3771,7 +4255,9 @@
             "21321112"
           ]
         ],
-        "desc": "Expected Size 8p3c"
+        "strategy_version": 1,
+        "desc": "Expected Size 8p3c",
+        "strategy_hash": "cdcbb5f06c4baef1"
       },
       "4": {
         "total_turns": 336536,
@@ -3785,7 +4271,9 @@
             "23343122"
           ]
         ],
-        "desc": "Expected Size 8p4c"
+        "strategy_version": 1,
+        "desc": "Expected Size 8p4c",
+        "strategy_hash": "842f676f3cc1bd95"
       },
       "5": {
         "total_turns": 2235681,
@@ -3798,7 +4286,9 @@
             "31333333"
           ]
         ],
-        "desc": "Expected Size 8p5c"
+        "strategy_version": 1,
+        "desc": "Expected Size 8p5c",
+        "strategy_hash": "d442956178de92ad"
       },
       "6": {
         "total_turns": 10644968,
@@ -3814,7 +4304,9 @@
             "34152641"
           ]
         ],
-        "desc": "Expected Size 8p6c"
+        "strategy_version": 1,
+        "desc": "Expected Size 8p6c",
+        "strategy_hash": "23ae994f3376338e"
       },
       "7": {
         "total_turns": 39605536,
@@ -3861,7 +4353,9 @@
             "12"
           ]
         ],
-        "desc": "Entropy 2p2c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p2c",
+        "strategy_hash": "4e89bbd17b285bd4"
       },
       "3": {
         "total_turns": 21,
@@ -3872,7 +4366,9 @@
             "21"
           ]
         ],
-        "desc": "Entropy 2p3c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p3c",
+        "strategy_hash": "72af596f4bfeef2c"
       },
       "4": {
         "total_turns": 45,
@@ -3883,7 +4379,9 @@
             "23"
           ]
         ],
-        "desc": "Entropy 2p4c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p4c",
+        "strategy_hash": "7134c91af9161526"
       },
       "5": {
         "total_turns": 81,
@@ -3895,7 +4393,9 @@
             "31"
           ]
         ],
-        "desc": "Entropy 2p5c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p5c",
+        "strategy_hash": "80edd712723b347d"
       },
       "6": {
         "total_turns": 132,
@@ -3906,7 +4406,9 @@
             "34"
           ]
         ],
-        "desc": "Entropy 2p6c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p6c",
+        "strategy_hash": "cbdf3780329ccae3"
       },
       "7": {
         "total_turns": 198,
@@ -3920,7 +4422,9 @@
             "37"
           ]
         ],
-        "desc": "Entropy 2p7c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p7c",
+        "strategy_hash": "b434b6c20718c8c3"
       },
       "8": {
         "total_turns": 284,
@@ -3932,7 +4436,9 @@
             "43"
           ]
         ],
-        "desc": "Entropy 2p8c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p8c",
+        "strategy_hash": "241fea9ece59961c"
       },
       "9": {
         "total_turns": 388,
@@ -3946,7 +4452,9 @@
             "48"
           ]
         ],
-        "desc": "Entropy 2p9c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p9c",
+        "strategy_hash": "40f47aec9afab29e"
       },
       "10": {
         "total_turns": 517,
@@ -3959,7 +4467,9 @@
             "53"
           ]
         ],
-        "desc": "Entropy 2p10c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p10c",
+        "strategy_hash": "0559e2e45cdcadb5"
       },
       "11": {
         "total_turns": 667,
@@ -3973,7 +4483,9 @@
             "57"
           ]
         ],
-        "desc": "Entropy 2p11c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p11c",
+        "strategy_hash": "cc7335fa3379eb3c"
       },
       "12": {
         "total_turns": 847,
@@ -3987,7 +4499,9 @@
             "61"
           ]
         ],
-        "desc": "Entropy 2p12c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p12c",
+        "strategy_hash": "cc5f0d578e3770d2"
       },
       "13": {
         "total_turns": 1051,
@@ -4002,7 +4516,9 @@
             "66"
           ]
         ],
-        "desc": "Entropy 2p13c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p13c",
+        "strategy_hash": "0264e933f1b26345"
       },
       "14": {
         "total_turns": 1291,
@@ -4019,7 +4535,9 @@
             "6d"
           ]
         ],
-        "desc": "Entropy 2p14c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p14c",
+        "strategy_hash": "623d6594f3d4b23d"
       },
       "15": {
         "total_turns": 1557,
@@ -4033,7 +4551,9 @@
             "75"
           ]
         ],
-        "desc": "Entropy 2p15c"
+        "strategy_version": 1,
+        "desc": "Entropy 2p15c",
+        "strategy_hash": "e2d1c19ae47d5001"
       }
     },
     "3": {
@@ -4046,7 +4566,9 @@
             "122"
           ]
         ],
-        "desc": "Entropy 3p2c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p2c",
+        "strategy_hash": "1b6c8f1ec41fb54c"
       },
       "3": {
         "total_turns": 73,
@@ -4058,7 +4580,9 @@
             "213"
           ]
         ],
-        "desc": "Entropy 3p3c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p3c",
+        "strategy_hash": "568bffcb4caa1195"
       },
       "4": {
         "total_turns": 207,
@@ -4069,7 +4593,9 @@
             "233"
           ]
         ],
-        "desc": "Entropy 3p4c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p4c",
+        "strategy_hash": "e565d0efd3ebda67"
       },
       "5": {
         "total_turns": 453,
@@ -4081,7 +4607,9 @@
             "313"
           ]
         ],
-        "desc": "Entropy 3p5c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p5c",
+        "strategy_hash": "9d606a51636ea167"
       },
       "6": {
         "total_turns": 861,
@@ -4094,7 +4622,9 @@
             "341"
           ]
         ],
-        "desc": "Entropy 3p6c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p6c",
+        "strategy_hash": "a9804105b5e81e09"
       },
       "7": {
         "total_turns": 1487,
@@ -4108,7 +4638,9 @@
             "375"
           ]
         ],
-        "desc": "Entropy 3p7c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p7c",
+        "strategy_hash": "7bab1000d1bb4497"
       },
       "8": {
         "total_turns": 2395,
@@ -4122,7 +4654,9 @@
             "438"
           ]
         ],
-        "desc": "Entropy 3p8c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p8c",
+        "strategy_hash": "d6ac7691fb82af60"
       },
       "9": {
         "total_turns": 3646,
@@ -4136,7 +4670,9 @@
             "481"
           ]
         ],
-        "desc": "Entropy 3p9c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p9c",
+        "strategy_hash": "7d5f6935de8e336e"
       },
       "10": {
         "total_turns": 5309,
@@ -4149,7 +4685,9 @@
             "531"
           ]
         ],
-        "desc": "Entropy 3p10c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p10c",
+        "strategy_hash": "b45f649f3f856eff"
       },
       "11": {
         "total_turns": 7512,
@@ -4164,7 +4702,9 @@
             "57a"
           ]
         ],
-        "desc": "Entropy 3p11c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p11c",
+        "strategy_hash": "57659e6b946e2c0c"
       },
       "12": {
         "total_turns": 10254,
@@ -4179,7 +4719,9 @@
             "616"
           ]
         ],
-        "desc": "Entropy 3p12c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p12c",
+        "strategy_hash": "8ca123d4cbbc9ade"
       },
       "13": {
         "total_turns": 13800,
@@ -4194,7 +4736,9 @@
             "66d"
           ]
         ],
-        "desc": "Entropy 3p13c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p13c",
+        "strategy_hash": "87b07c1464b8ac24"
       },
       "14": {
         "total_turns": 18044,
@@ -4210,7 +4754,9 @@
             "6d5"
           ]
         ],
-        "desc": "Entropy 3p14c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p14c",
+        "strategy_hash": "1182f493141a3f33"
       },
       "15": {
         "total_turns": 23117,
@@ -4226,7 +4772,9 @@
             "758"
           ]
         ],
-        "desc": "Entropy 3p15c"
+        "strategy_version": 1,
+        "desc": "Entropy 3p15c",
+        "strategy_hash": "1ec6242144efe31e"
       }
     },
     "4": {
@@ -4239,7 +4787,9 @@
             "1221"
           ]
         ],
-        "desc": "Entropy 4p2c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p2c",
+        "strategy_hash": "79ada8057c5be8af"
       },
       "3": {
         "total_turns": 246,
@@ -4251,7 +4801,9 @@
             "2132"
           ]
         ],
-        "desc": "Entropy 4p3c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p3c",
+        "strategy_hash": "5b7b3d3e6e339624"
       },
       "4": {
         "total_turns": 911,
@@ -4264,7 +4816,9 @@
             "2334"
           ]
         ],
-        "desc": "Entropy 4p4c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p4c",
+        "strategy_hash": "db4286b6c23db62c"
       },
       "5": {
         "total_turns": 2476,
@@ -4277,7 +4831,9 @@
             "3133"
           ]
         ],
-        "desc": "Entropy 4p5c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p5c",
+        "strategy_hash": "c90086aab64f1858"
       },
       "6": {
         "total_turns": 5683,
@@ -4290,7 +4846,9 @@
             "3415"
           ]
         ],
-        "desc": "Entropy 4p6c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p6c",
+        "strategy_hash": "8a3aaa66c71441be"
       },
       "7": {
         "total_turns": 11374,
@@ -4304,7 +4862,9 @@
             "3751"
           ]
         ],
-        "desc": "Entropy 4p7c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p7c",
+        "strategy_hash": "8a7efe13b9e6e398"
       },
       "8": {
         "total_turns": 20695,
@@ -4318,7 +4878,9 @@
             "4381"
           ]
         ],
-        "desc": "Entropy 4p8c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p8c",
+        "strategy_hash": "841bc5eb123eea29"
       },
       "9": {
         "total_turns": 34940,
@@ -4332,7 +4894,9 @@
             "4812"
           ]
         ],
-        "desc": "Entropy 4p9c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p9c",
+        "strategy_hash": "982b9d9368ed4945"
       },
       "10": {
         "total_turns": 56225,
@@ -4347,7 +4911,9 @@
             "5311"
           ]
         ],
-        "desc": "Entropy 4p10c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p10c",
+        "strategy_hash": "3f431c288cebd981"
       },
       "11": {
         "total_turns": 86550,
@@ -4362,7 +4928,9 @@
             "57a1"
           ]
         ],
-        "desc": "Entropy 4p11c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p11c",
+        "strategy_hash": "eaf5a5fc153e22b7"
       },
       "12": {
         "total_turns": 128188,
@@ -4377,7 +4945,9 @@
             "616a"
           ]
         ],
-        "desc": "Entropy 4p12c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p12c",
+        "strategy_hash": "0f26917015cd8777"
       },
       "13": {
         "total_turns": 184094,
@@ -4392,7 +4962,9 @@
             "66da"
           ]
         ],
-        "desc": "Entropy 4p13c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p13c",
+        "strategy_hash": "aaeab73f5ec216dd"
       },
       "14": {
         "total_turns": 257897,
@@ -4407,7 +4979,9 @@
             "6d57"
           ]
         ],
-        "desc": "Entropy 4p14c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p14c",
+        "strategy_hash": "cf7b96aaa03f8768"
       },
       "15": {
         "total_turns": 353108,
@@ -4422,7 +4996,9 @@
             "7588"
           ]
         ],
-        "desc": "Entropy 4p15c"
+        "strategy_version": 1,
+        "desc": "Entropy 4p15c",
+        "strategy_hash": "e6f1dca52fa336c9"
       }
     },
     "5": {
@@ -4435,7 +5011,9 @@
             "12212"
           ]
         ],
-        "desc": "Entropy 5p2c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p2c",
+        "strategy_hash": "a32b0d47749d400f"
       },
       "3": {
         "total_turns": 816,
@@ -4447,7 +5025,9 @@
             "21321"
           ]
         ],
-        "desc": "Entropy 5p3c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p3c",
+        "strategy_hash": "27c84d777be89332"
       },
       "4": {
         "total_turns": 3978,
@@ -4460,7 +5040,9 @@
             "23343"
           ]
         ],
-        "desc": "Entropy 5p4c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p4c",
+        "strategy_hash": "43766c95ad33b396"
       },
       "5": {
         "total_turns": 13598,
@@ -4473,7 +5055,9 @@
             "31333"
           ]
         ],
-        "desc": "Entropy 5p5c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p5c",
+        "strategy_hash": "ea77141ed8d39401"
       },
       "6": {
         "total_turns": 37533,
@@ -4486,7 +5070,9 @@
             "34152"
           ]
         ],
-        "desc": "Entropy 5p6c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p6c",
+        "strategy_hash": "3a10fff45bfa9991"
       },
       "7": {
         "total_turns": 86412,
@@ -4501,7 +5087,9 @@
             "37513"
           ]
         ],
-        "desc": "Entropy 5p7c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p7c",
+        "strategy_hash": "376d01c96face668"
       },
       "8": {
         "total_turns": 179751,
@@ -4515,7 +5103,9 @@
             "43813"
           ]
         ],
-        "desc": "Entropy 5p8c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p8c",
+        "strategy_hash": "26fc42833fdf2453"
       },
       "9": {
         "total_turns": 342916,
@@ -4531,7 +5121,9 @@
             "48126"
           ]
         ],
-        "desc": "Entropy 5p9c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p9c",
+        "strategy_hash": "9589214e6d28ac0e"
       },
       "10": {
         "total_turns": 610748,
@@ -4546,7 +5138,9 @@
             "53111"
           ]
         ],
-        "desc": "Entropy 5p10c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p10c",
+        "strategy_hash": "93954253fe4d0f29"
       },
       "11": {
         "total_turns": 1027877,
@@ -4561,7 +5155,9 @@
             "57a13"
           ]
         ],
-        "desc": "Entropy 5p11c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p11c",
+        "strategy_hash": "02866d5e83a0e3f4"
       },
       "12": {
         "total_turns": 1654412,
@@ -4577,7 +5173,9 @@
             "616a2"
           ]
         ],
-        "desc": "Entropy 5p12c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p12c",
+        "strategy_hash": "39c0ea8f999111f3"
       },
       "13": {
         "total_turns": 2563941,
@@ -4592,7 +5190,9 @@
             "66da9"
           ]
         ],
-        "desc": "Entropy 5p13c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p13c",
+        "strategy_hash": "fc2f429bc576e133"
       },
       "14": {
         "total_turns": 3846773,
@@ -4608,7 +5208,9 @@
             "6d57b"
           ]
         ],
-        "desc": "Entropy 5p14c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p14c",
+        "strategy_hash": "7280f4aa7e59d392"
       },
       "15": {
         "total_turns": 5688085,
@@ -4624,7 +5226,9 @@
             "75888"
           ]
         ],
-        "desc": "Entropy 5p15c"
+        "strategy_version": 1,
+        "desc": "Entropy 5p15c",
+        "strategy_hash": "dfada1b55a810856"
       }
     },
     "6": {
@@ -4639,7 +5243,9 @@
             "122121"
           ]
         ],
-        "desc": "Entropy 6p2c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p2c",
+        "strategy_hash": "69942733bd95c1dd"
       },
       "3": {
         "total_turns": 2667,
@@ -4651,7 +5257,9 @@
             "213211"
           ]
         ],
-        "desc": "Entropy 6p3c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p3c",
+        "strategy_hash": "cc13c88a8da735db"
       },
       "4": {
         "total_turns": 17444,
@@ -4664,7 +5272,9 @@
             "233431"
           ]
         ],
-        "desc": "Entropy 6p4c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p4c",
+        "strategy_hash": "d3deeb5e3ad5e29d"
       },
       "5": {
         "total_turns": 74716,
@@ -4677,7 +5287,9 @@
             "313333"
           ]
         ],
-        "desc": "Entropy 6p5c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p5c",
+        "strategy_hash": "aae96a43f6f4588b"
       },
       "6": {
         "total_turns": 242481,
@@ -4692,7 +5304,9 @@
             "341526"
           ]
         ],
-        "desc": "Entropy 6p6c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p6c",
+        "strategy_hash": "7a8868d8de58fdd8"
       },
       "7": {
         "total_turns": 658296,
@@ -4706,7 +5320,9 @@
             "375137"
           ]
         ],
-        "desc": "Entropy 6p7c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p7c",
+        "strategy_hash": "64eccaf0a7ef188c"
       },
       "8": {
         "total_turns": 1560667,
@@ -4721,7 +5337,9 @@
             "438135"
           ]
         ],
-        "desc": "Entropy 6p8c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p8c",
+        "strategy_hash": "a12c002acbf38aaf"
       },
       "9": {
         "total_turns": 3339961,
@@ -4736,7 +5354,9 @@
             "481266"
           ]
         ],
-        "desc": "Entropy 6p9c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p9c",
+        "strategy_hash": "4a68f368e902dfc2"
       },
       "10": {
         "total_turns": 6597143,
@@ -4752,7 +5372,9 @@
             "531111"
           ]
         ],
-        "desc": "Entropy 6p10c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p10c",
+        "strategy_hash": "058b61e1b9192bc4"
       },
       "11": {
         "total_turns": 12206753,
@@ -4768,7 +5390,9 @@
             "57a135"
           ]
         ],
-        "desc": "Entropy 6p11c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p11c",
+        "strategy_hash": "5d0870f84f335030"
       },
       "12": {
         "total_turns": 21400365,
@@ -4785,7 +5409,9 @@
             "616a26"
           ]
         ],
-        "desc": "Entropy 6p12c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p12c",
+        "strategy_hash": "d2e21b43228e04a0"
       },
       "13": {
         "total_turns": 35841167,
@@ -4801,7 +5427,9 @@
             "66da91"
           ]
         ],
-        "desc": "Entropy 6p13c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p13c",
+        "strategy_hash": "4f45a0239d10eb38"
       },
       "14": {
         "total_turns": 57815792,
@@ -4853,7 +5481,9 @@
             "1221212"
           ]
         ],
-        "desc": "Entropy 7p2c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p2c",
+        "strategy_hash": "2af48d27a5b2cdc3"
       },
       "3": {
         "total_turns": 8807,
@@ -4866,7 +5496,9 @@
             "2132111"
           ]
         ],
-        "desc": "Entropy 7p3c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p3c",
+        "strategy_hash": "0dab77f8d7e64b9b"
       },
       "4": {
         "total_turns": 76576,
@@ -4879,7 +5511,9 @@
             "2334312"
           ]
         ],
-        "desc": "Entropy 7p4c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p4c",
+        "strategy_hash": "601e7384baa8a90a"
       },
       "5": {
         "total_turns": 407251,
@@ -4892,7 +5526,9 @@
             "3133333"
           ]
         ],
-        "desc": "Entropy 7p5c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p5c",
+        "strategy_hash": "37bfa5232da808f9"
       },
       "6": {
         "total_turns": 1589047,
@@ -4907,7 +5543,9 @@
             "3415264"
           ]
         ],
-        "desc": "Entropy 7p6c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p6c",
+        "strategy_hash": "8fa27d871d6c39a5"
       },
       "7": {
         "total_turns": 5013700,
@@ -4922,7 +5560,9 @@
             "3751375"
           ]
         ],
-        "desc": "Entropy 7p7c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p7c",
+        "strategy_hash": "dc729cdf5a8f006b"
       },
       "8": {
         "total_turns": 13560292,
@@ -4937,7 +5577,9 @@
             "4381354"
           ]
         ],
-        "desc": "Entropy 7p8c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p8c",
+        "strategy_hash": "2dc588028fe4654c"
       },
       "9": {
         "total_turns": 32559985,
@@ -4952,7 +5594,9 @@
             "4812662"
           ]
         ],
-        "desc": "Entropy 7p9c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p9c",
+        "strategy_hash": "d487bc7ec10cf962"
       },
       "10": {
         "total_turns": 71290798,
@@ -5000,7 +5644,9 @@
             "12212122"
           ]
         ],
-        "desc": "Entropy 8p2c"
+        "strategy_version": 1,
+        "desc": "Entropy 8p2c",
+        "strategy_hash": "ec86a42e667f2b34"
       },
       "3": {
         "total_turns": 28774,
@@ -5014,7 +5660,9 @@
             "21321112"
           ]
         ],
-        "desc": "Entropy 8p3c"
+        "strategy_version": 1,
+        "desc": "Entropy 8p3c",
+        "strategy_hash": "5a8ae787e598d2e0"
       },
       "4": {
         "total_turns": 334959,
@@ -5028,7 +5676,9 @@
             "23343122"
           ]
         ],
-        "desc": "Entropy 8p4c"
+        "strategy_version": 1,
+        "desc": "Entropy 8p4c",
+        "strategy_hash": "a41905d97a254530"
       },
       "5": {
         "total_turns": 2224143,
@@ -5041,7 +5691,9 @@
             "31333333"
           ]
         ],
-        "desc": "Entropy 8p5c"
+        "strategy_version": 1,
+        "desc": "Entropy 8p5c",
+        "strategy_hash": "dbd599ce7da88938"
       },
       "6": {
         "total_turns": 10405318,
@@ -5056,7 +5708,9 @@
             "34152641"
           ]
         ],
-        "desc": "Entropy 8p6c"
+        "strategy_version": 1,
+        "desc": "Entropy 8p6c",
+        "strategy_hash": "c416abed6327bc53"
       },
       "7": {
         "total_turns": 38221315,

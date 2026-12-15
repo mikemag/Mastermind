@@ -231,7 +231,7 @@ if __name__ == "__main__":
             "\n\n"
         )
         if latest_versions:
-            versions = ", ".join(f"{a} {latest_versions[a]}" for a in ALGOS)
+            versions = ", ".join(f"{a} v{latest_versions[a]}" for a in ALGOS)
             f.write(
                 "† *From an older version of the strategy, and not re-run yet. "
                 f"The latest versions are: {versions}.*"
