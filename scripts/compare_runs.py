@@ -3,34 +3,27 @@
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
 
-# Compare runs from one or more stats files. Runs of the same game, strategy, and initial guess should have played
-# every game the same way, so they should have the same strategy hash, total turns, and max turns. Use this to check
-# CPU vs. GPU solvers, or results from before and after a change. Runs recorded before the hash was added only compare
-# by total and max turns.
+# Compare runs from one or more stats files. Runs of the same game, strategy version, and initial guess should have
+# played every game the same way, so they should have the same strategy hash, total turns, and max turns. Use this to
+# check CPU vs. GPU solvers, or results from before and after a change. If a change makes runs differ on purpose, then it
+# needs to bump the version in algos.hpp. Runs recorded before the hash was added only compare by total and max turns.
 #
 #   python3 compare_runs.py cpu/mastermind_run_stats.json gpu/mastermind_run_stats.json
 #
 # Exits with 1 if any runs disagree.
 
-import json
 import sys
 from collections import defaultdict
 
-
-def load_runs(filename):
-    # Stats files are written a run at a time, so one from an interrupted run is missing its closing bracket.
-    with open(filename, "r") as f:
-        text = f.read().strip()
-    if not text.endswith("]"):
-        text += "]"
-    return [x["run"] for x in json.loads(text) if "run" in x]
+from runs import game, load_stats, strategy_version
 
 
 def main(filenames):
     groups = defaultdict(list)
     for filename in filenames:
-        for run in load_runs(filename):
-            key = (run["Pin Count"], run["Color Count"], run["Strategy"], run["Initial Guess"])
+        for run in load_stats(filename):
+            strategy, pins, colors = game(run)
+            key = (pins, colors, strategy, strategy_version(run), run["Initial Guess"])
             groups[key].append((filename, run))
 
     fields = ["Strategy Hash", "Total Turns", "Max Turns"]
@@ -44,8 +37,8 @@ def main(filenames):
         values = {tuple(run.get(f) for f in fields) for _, run in runs}
         if len(values) > 1:
             differ += 1
-            pins, colors, strategy, initial_guess = key
-            print(f"DIFFERENT: {pins}p{colors}c {strategy}, initial guess {initial_guess}")
+            pins, colors, strategy, version, initial_guess = key
+            print(f"DIFFERENT: {pins}p{colors}c {strategy} version {version}, initial guess {initial_guess}")
             for filename, run in runs:
                 print(f"  {run['Solver']:<18} {' '.join(f'{f}={run.get(f)}' for f in fields)}  ({filename})")
 

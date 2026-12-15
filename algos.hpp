@@ -25,11 +25,17 @@
 // [3] Barteld Kooi, Yet another mastermind Strategy. International Computer Games Association Journal,
 // 28(1):13–20, 2005. https://www.researchgate.net/publication/30485793_Yet_another_Mastermind_strategy
 
+// Each strategy has a version, which is recorded with every run. Bump it whenever a change makes the strategy play any
+// game differently, i.e., whenever a strategy hash changes. That includes changes to code the strategies share, which
+// need a bump for every strategy they affect. The scripts use the runs from the latest version of each strategy, and
+// fall back to older ones for games which haven't been re-run yet. Runs from before this was recorded are version 0.
+
 namespace Algos {
 
 struct Knuth {
   using MaxSubsetSizeT = int32_t;
   constexpr static const char* name = "Knuth";
+  constexpr static int version = 1;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateSubsetSize(SubsetSizeT& s) {
@@ -58,6 +64,7 @@ struct Knuth {
 struct MostParts {
   using MaxSubsetSizeT = int8_t;
   constexpr static const char* name = "Most Parts";
+  constexpr static int version = 1;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateSubsetSize(SubsetSizeT& s) {
@@ -86,6 +93,7 @@ struct MostParts {
 struct ExpectedSize {
   using MaxSubsetSizeT = int32_t;
   constexpr static const char* name = "Expected Size";
+  constexpr static int version = 1;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateSubsetSize(SubsetSizeT& s) {
@@ -118,6 +126,7 @@ struct ExpectedSize {
 struct Entropy {
   using MaxSubsetSizeT = int32_t;
   constexpr static const char* name = "Entropy";
+  constexpr static int version = 1;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateSubsetSize(SubsetSizeT& s) {

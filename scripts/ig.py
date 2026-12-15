@@ -3,55 +3,50 @@
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
 
-import glob
 import json
-import os
 from collections import OrderedDict
 
+from runs import initial_guess_pattern, latest_initial_guess_runs, load_results
 from sortedcontainers import SortedDict
 
 
-def load_json(filename, results):
-    with open(os.path.join(filename), "r") as f:
-        r = json.load(f)
-        runs = [x["run"] for x in r if "run" in x]
-
-        for run in runs:
-            ar = results.setdefault(run["Strategy"], SortedDict())
-            pr = ar.setdefault(int(run["Pin Count"]), SortedDict())
-            gr = pr.setdefault(
-                int(run["Color Count"]),
-                {
-                    "best_avg": {
-                        "avg_turns": 9999.9,
-                        "max_turns": 9999,
-                        "initial_guess": "",
-                    },
-                    "best_max": {
-                        "avg_turns": 9999.9,
-                        "max_turns": 9999,
-                        "initial_guess": "",
-                    },
+def add_runs(runs, results):
+    for run in runs:
+        ar = results.setdefault(run["Strategy"], SortedDict())
+        pr = ar.setdefault(int(run["Pin Count"]), SortedDict())
+        gr = pr.setdefault(
+            int(run["Color Count"]),
+            {
+                "best_avg": {
+                    "avg_turns": 9999.9,
+                    "max_turns": 9999,
+                    "initial_guess": "",
                 },
-            )
+                "best_max": {
+                    "avg_turns": 9999.9,
+                    "max_turns": 9999,
+                    "initial_guess": "",
+                },
+            },
+        )
 
-            ig = run["Initial Guess"]
-            at = float(run["Average Turns"])
-            mt = int(run["Max Turns"])
+        ig = run["Initial Guess"]
+        at = float(run["Average Turns"])
+        mt = int(run["Max Turns"])
 
-            if at < gr["best_avg"]["avg_turns"] or (
-                at == gr["best_avg"]["avg_turns"] and mt < gr["best_avg"]["max_turns"]
-            ):
-                gr["best_avg"]["avg_turns"] = at
-                gr["best_avg"]["max_turns"] = mt
-                gr["best_avg"]["initial_guess"] = ig
+        if at < gr["best_avg"]["avg_turns"] or (
+            at == gr["best_avg"]["avg_turns"] and mt < gr["best_avg"]["max_turns"]
+        ):
+            gr["best_avg"]["avg_turns"] = at
+            gr["best_avg"]["max_turns"] = mt
+            gr["best_avg"]["initial_guess"] = ig
 
-            if mt < gr["best_max"]["max_turns"] or (
-                mt == gr["best_max"]["max_turns"] and at < gr["best_max"]["avg_turns"]
-            ):
-                gr["best_max"]["avg_turns"] = at
-                gr["best_max"]["max_turns"] = mt
-                gr["best_max"]["initial_guess"] = ig
+        if mt < gr["best_max"]["max_turns"] or (
+            mt == gr["best_max"]["max_turns"] and at < gr["best_max"]["avg_turns"]
+        ):
+            gr["best_max"]["avg_turns"] = at
+            gr["best_max"]["max_turns"] = mt
+            gr["best_max"]["initial_guess"] = ig
 
 
 def generate_md(filename, results_md):
@@ -129,12 +124,15 @@ def generate_json(filename, results):
 
 
 def process_results():
-    results = OrderedDict()
-    result_files = glob.glob("../results/**/*_ig_*.json", recursive=True)
+    # All 1's is never a good choice. It can tie with the best one for 2p2c, though, so leave it out.
+    runs = [
+        run
+        for run in load_results(include_historical=True)
+        if len(initial_guess_pattern(run)) > 1
+    ]
 
-    for f in result_files:
-        print(f)
-        load_json(f, results)
+    results = OrderedDict()
+    add_runs(latest_initial_guess_runs(runs), results)
 
     results_md = []
     for a, pd in results.items():

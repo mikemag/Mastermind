@@ -74,19 +74,27 @@ static constexpr bool shouldSkipCompletedGames = false;  // Load stats in curren
 static constexpr bool shouldUseSymOpt = true;            // Use the optimization for symmetry
 static constexpr bool shouldTimestampResults = false;
 
+// Version of everything except the strategies, recorded with every run. Bump this for changes which don't affect how
+// games are played, but which make new runs better than old ones: new stats, performance work, or a CUDA upgrade. For
+// changes which do affect play, bump the version of each affected strategy in algos.hpp instead.
+//   1: Strategy hash and versions recorded, CUDA 13.5
+static constexpr int systemVersion = 1;
+
 static constexpr auto statsFilenamePrefix = "mastermind_run_stats";
 static constexpr auto pinCountTag = "Pin Count";
 static constexpr auto colorCountTag = "Color Count";
 static constexpr auto strategyTag = "Strategy";
+static constexpr auto strategyVersionTag = "Strategy Version";
 static constexpr auto solverTag = "Solver";
 static constexpr auto initialGuessTag = "Initial Guess";
 
 // Previous runs visible in the current dir
 static std::unordered_set<string> previousRuns;
 
-string buildRunKey(int pc, int cc, const string& strategy, const string& solver, const string& initialGuess) {
+string buildRunKey(int pc, int cc, const string& strategy, int strategyVersion, const string& solver,
+                   const string& initialGuess) {
   stringstream k;
-  k << pc << cc << strategy << solver << initialGuess;
+  k << pc << cc << strategy << strategyVersion << solver << initialGuess;
   return k.str();
 }
 
@@ -136,9 +144,14 @@ void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& valid
         auto vs = p[to_string(SolverConfig::COLOR_COUNT)];
         bool valid = true;
 
+        // Differences from a solution saved by another version of this strategy are expected, so they aren't failures.
+        int savedVersion = vs.value("strategy_version", 0);
+        bool sameVersion = savedVersion == SolverConfig::ALGO::version;
+        const char* mismatch = sameVersion ? "ERROR" : "Note";
+
         unsigned long long int totalTurns = vs["total_turns"];
         if (solver.getTotalTurns() != totalTurns) {
-          printf("ERROR: Total turns doesn't match, expect %llu (%.4f), actual %llu (%.4f)\n", totalTurns,
+          printf("%s: Total turns doesn't match, expect %llu (%.4f), actual %llu (%.4f)\n", mismatch, totalTurns,
                  (double)totalTurns / CodewordT::TOTAL_CODEWORDS, solver.getTotalTurns(),
                  (double)solver.getTotalTurns() / CodewordT::TOTAL_CODEWORDS);
           valid = false;
@@ -146,7 +159,7 @@ void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& valid
 
         uint maxTurns = vs["max_turns"];
         if (solver.getMaxDepth() != maxTurns) {
-          printf("ERROR: Max turns doesn't match, expect %u, actual %u\n", maxTurns, solver.getMaxDepth());
+          printf("%s: Max turns doesn't match, expect %u, actual %u\n", mismatch, maxTurns, solver.getMaxDepth());
           valid = false;
         }
 
@@ -155,7 +168,7 @@ void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& valid
         if (vs.contains("strategy_hash")) {
           string expectedHash = vs["strategy_hash"];
           if (strategyHash != expectedHash) {
-            printf("ERROR: Strategy hash doesn't match, expect %s, actual %s\n", expectedHash.c_str(),
+            printf("%s: Strategy hash doesn't match, expect %s, actual %s\n", mismatch, expectedHash.c_str(),
                    strategyHash.c_str());
             valid = false;
           }
@@ -173,11 +186,11 @@ void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& valid
           std::transform(g.begin(), g.end(), gi.begin(), [&](const string& s) { return stol(s, nullptr, 16); });
           auto guesses = solver.getGuessesForGame(gi.back());
           if (guesses != gi) {
-            printf("ERROR: Solution for secret %x, %dp%dc game, algo '%s', solver '%s', %ld moves: ", gi.back(),
+            printf("%s: Solution for secret %x, %dp%dc game, algo '%s', solver '%s', %ld moves: ", mismatch, gi.back(),
                    SolverConfig::PIN_COUNT, SolverConfig::COLOR_COUNT, SolverConfig::ALGO::name, Solver::name,
                    guesses.size());
             printGuesses(guesses);
-            printf(" <-- **WRONG ANSWER**, should be ");
+            printf(sameVersion ? " <-- **WRONG ANSWER**, should be " : " <-- different, was ");
             printGuesses(gi);
             printf("\n");
             valid = false;
@@ -186,6 +199,10 @@ void validateSolutions(StatsRecorder& statsRecorder, Solver& solver, json& valid
         if (valid) {
           printf(hashChecked ? "Verified solution.\n" : "Verified solution, but no saved strategy hash to check.\n");
           statsRecorder.add("Verification", "Verified");
+        } else if (!sameVersion) {
+          printf("Not verified: the saved solution is from version %d of this strategy, and this is version %d.\n",
+                 savedVersion, SolverConfig::ALGO::version);
+          statsRecorder.add("Verification", "Outdated");
         } else {
           statsRecorder.add("Verification", "Failed");
         }
@@ -205,7 +222,7 @@ void runSingleSolver(StatsRecorder& statsRecorder, json& validSolutions, uint32_
 
   if constexpr (shouldSkipCompletedGames) {
     auto runKey = buildRunKey(SolverConfig::PIN_COUNT, SolverConfig::COLOR_COUNT, SolverConfig::ALGO::name,
-                              Solver::name, hexString(packedInitialGuess));
+                              SolverConfig::ALGO::version, Solver::name, hexString(packedInitialGuess));
     if (auto iter = previousRuns.find(runKey); iter != previousRuns.end()) {
       printf("Skipping completed run for %dp%dc '%s', initial guess '%s', and solver '%s'.\n\n",
              SolverConfig::PIN_COUNT, SolverConfig::COLOR_COUNT, SolverConfig::ALGO::name,
@@ -234,6 +251,8 @@ void runSingleSolver(StatsRecorder& statsRecorder, json& validSolutions, uint32_
   statsRecorder.add(pinCountTag, (int)SolverConfig::PIN_COUNT);
   statsRecorder.add(colorCountTag, (int)SolverConfig::COLOR_COUNT);
   statsRecorder.add(strategyTag, SolverConfig::ALGO::name);
+  statsRecorder.add(strategyVersionTag, SolverConfig::ALGO::version);
+  statsRecorder.add("System Version", systemVersion);
   statsRecorder.add(solverTag, Solver::name);
 
   cout << "Total codewords: " << commaString(CodewordT::TOTAL_CODEWORDS) << endl;
@@ -481,8 +500,8 @@ void readAllStats() {
 
           if (j.contains("run")) {
             auto run = j["run"];
-            auto runKey = buildRunKey(run[pinCountTag], run[colorCountTag], run[strategyTag], run[solverTag],
-                                      run[initialGuessTag]);
+            auto runKey = buildRunKey(run[pinCountTag], run[colorCountTag], run[strategyTag],
+                                      run.value(strategyVersionTag, 0), run[solverTag], run[initialGuessTag]);
             previousRuns.insert(runKey);
           }
 

@@ -3,79 +3,90 @@
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
 
-import glob
 import json
-import os
 from collections import OrderedDict
 
+from runs import ALGOS, latest_runs, load_results, strategy_version, system_version
 
-ALGOS = ["Knuth", "Most Parts", "Expected Size", "Entropy"]
+
+# Is run a faster than run b? Times from the latest system version win, even if they're slower.
+def faster(a, b):
+    return (-a["system_version"], a["time"]) < (-b["system_version"], b["time"])
 
 
-def load_json(filename, results, initial_guesses):
-    with open(filename, "r") as f:
-        r = json.load(f)
-        sysinfo = [x["system_specs"] for x in r if "system_specs" in x][0]
-        runs = [x["run"] for x in r if "run" in x]
+def add_runs(runs, results, initial_guesses):
+    for run in runs:
+        ig = (
+            initial_guesses.get(run["Strategy"], {})
+            .get(str(run["Pin Count"]), {})
+            .get(str(run["Color Count"]), {})
+            .get("best_max", [])
+        )
 
-        for run in runs:
-            if run["Solver"] != "CUDA":
-                continue
-
-            ig = (
-                initial_guesses.get(run["Strategy"], {})
-                .get(str(run["Pin Count"]), {})
-                .get(str(run["Color Count"]), {})
-                .get("best_max", [])
+        if not ig:
+            print(
+                f"Warning: no initial guess info: "
+                "{run['Strategy']} {run['Pin Count']}p{run['Color Count']}c "
             )
 
-            if not ig:
-                print(
-                    f"Warning: no initial guess info: "
-                    "{run['Strategy']} {run['Pin Count']}p{run['Color Count']}c "
-                )
-
-            ar = results.setdefault(run["Strategy"], {})
-            pr = ar.setdefault(int(run["Pin Count"]), {})
-            gr = pr.setdefault(
-                int(run["Color Count"]),
-                {
-                    "best": {
-                        "avg": 9999.9,
-                        "ig": "",
-                        "max": 9999,
-                        "time": 99999.9,
-                        "scores": 999_999_999_999_999,
-                    },
+        ar = results.setdefault(run["Strategy"], {})
+        pr = ar.setdefault(int(run["Pin Count"]), {})
+        gr = pr.setdefault(
+            int(run["Color Count"]),
+            {
+                "best": {
+                    "avg": 9999.9,
+                    "ig": "",
+                    "max": 9999,
+                    "time": 99999.9,
+                    "scores": 999_999_999_999_999,
+                    "system_version": 0,
                 },
-            )
+            },
+        )
 
-            d = {
-                "ig": run["Initial Guess"],
-                # nb, old results had lower precision.
-                "avg": round(float(run["Average Turns"]), 5),
-                "max": int(run["Max Turns"]),
-                "time": float(run["Elapsed (s)"]),
-                "scores": int(run["Scores"]),
-                "sysinfo": sysinfo,
-            }
+        d = {
+            "ig": run["Initial Guess"],
+            # nb, old results had lower precision.
+            "avg": round(float(run["Average Turns"]), 5),
+            "max": int(run["Max Turns"]),
+            "time": float(run["Elapsed (s)"]),
+            "scores": int(run["Scores"]),
+            "sysinfo": run["System Specs"],
+            "strategy_version": strategy_version(run),
+            "system_version": system_version(run),
+        }
 
-            # Take the best speed with the right initial guess, or take the best thing
-            # we can with a different initial guess.
-            if ig["initial_guess"] == run["Initial Guess"]:
-                if (
-                    gr["best"]["ig"] != ig["initial_guess"]
-                    or d["time"] < gr["best"]["time"]
-                ):
-                    gr["best"] = d
-            elif gr["best"]["ig"] != ig["initial_guess"]:
-                if d["avg"] < gr["best"]["avg"] or (
-                    d["avg"] == gr["best"]["avg"]
-                    and run["Solver"] == "CUDA"
-                    and d["time"] < gr["best"]["time"]
-                ):
-                    gr["best"] = d
-                    d["wrong_ig"] = True
+        # Take the best speed with the right initial guess, or take the best thing
+        # we can with a different initial guess.
+        if ig["initial_guess"] == run["Initial Guess"]:
+            if (
+                gr["best"]["ig"] != ig["initial_guess"]
+                or faster(d, gr["best"])
+            ):
+                gr["best"] = d
+        elif gr["best"]["ig"] != ig["initial_guess"]:
+            if d["avg"] < gr["best"]["avg"] or (
+                d["avg"] == gr["best"]["avg"]
+                and faster(d, gr["best"])
+            ):
+                gr["best"] = d
+                d["wrong_ig"] = True
+
+
+# Mark games which haven't been re-run since their strategy last changed. Returns the latest version of each strategy, or
+# nothing if there aren't any such games.
+def mark_old_versions(results):
+    latest = {}
+    any_old = False
+    for a, pd in results.items():
+        best = [gd["best"] for cd in pd.values() for gd in cd.values()]
+        latest[a] = max(b["strategy_version"] for b in best)
+        for b in best:
+            if b["strategy_version"] < latest[a]:
+                b["old_version"] = True
+                any_old = True
+    return latest if any_old else {}
 
 
 def build_system_list(results):
@@ -132,6 +143,8 @@ def process_results(f, results, systems, metric, metric_format, header, desc):
                             f.write(metric_format.format(ba[metric]))
                         if "wrong_ig" in ba:
                             f.write("*")
+                        if "old_version" in ba:
+                            f.write("†")
                     else:
                         f.write(" ")
             f.write("|\n")
@@ -168,6 +181,8 @@ def grouped_by_game(f, results, systems, metrics):
                             f.write(m["fmt"].format(ba[m["metric"]]))
                             if "wrong_ig" in ba:
                                 f.write("*")
+                            if "old_version" in ba:
+                                f.write("†")
                             f.write(" |")
                         f.write("\n")
 
@@ -176,17 +191,17 @@ if __name__ == "__main__":
     with open("../docs/preset_initial_guesses.json", "r") as f:
         initial_guesses = json.load(f)
 
+    # Only compare results from solvers with the CE opt. This was recorded, as on or off, starting when it was added.
+    runs = [
+        run
+        for run in load_results()
+        if run["Solver"] == "CUDA" and "Use Sym Opt" in run
+    ]
+
     results = OrderedDict()
-    result_files = []
-    # result_files.extend(glob.glob("../results/2022_i7-10700K_CUDA_3070_ubuntu22/*.json"))
-    # result_files.extend(glob.glob("../results/2023_GCE_Various/*.json"))
+    add_runs(latest_runs(runs), results, initial_guesses)
 
-    # These are the only results using the CE opt at this time, only compare those.
-    result_files.extend(glob.glob("../results/2023_4090/*.json"))
-
-    for f in result_files:
-        load_json(f, results, initial_guesses)
-
+    latest_versions = mark_old_versions(results)
     systems = build_system_list(results)
 
     with open("../results/README.md", "w") as f:
@@ -207,7 +222,7 @@ if __name__ == "__main__":
             "All runs have all gameplay optimizations enabled, like small fully "
             "discriminating sets, case equivalence, etc. "
             "See [Mastermind on the GPU](../docs/Mastermind_on_the_GPU.md) for details. "
-            "Note: for the CUDA impl, the case equivalence opt applies when $c^p > 400000$."
+            "Note: for the CUDA impl, the case equivalence opt applies when $c^p > 400{,}000$."
             "\n\n"
         )
         f.write(
@@ -215,6 +230,13 @@ if __name__ == "__main__":
             "*Raw data is in the .json files in subdirectories here.*"
             "\n\n"
         )
+        if latest_versions:
+            versions = ", ".join(f"{a} {latest_versions[a]}" for a in ALGOS)
+            f.write(
+                "† *From an older version of the strategy, and not re-run yet. "
+                f"The latest versions are: {versions}.*"
+                "\n\n"
+            )
 
         metrics = [
             {
