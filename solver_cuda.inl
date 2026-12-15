@@ -137,20 +137,23 @@ __device__ void computeSubsetSizesStaggered(SubsetSizeT* __restrict__ subsetSize
 }
 
 // Keeps an index into the all codewords vector together with a rank on the GPU, and whether this codeword is a
-// possible solution.
+// possible solution. The rank is first to keep a 64-bit rank from padding this out to 24 bytes.
+template <typename RankT>
 struct IndexAndRank {
+  RankT rank;
   uint32_t index;
-  uint32_t rank;
   bool isPossibleSolution;
 };
 
 // Reducer for per-thread guesses, used for CUB per-block and device reductions.
+template <typename RankT>
 struct IndexAndRankReducer {
-  __device__ __forceinline__ IndexAndRank operator()(const IndexAndRank& a, const IndexAndRank& b) const {
+  __device__ __forceinline__ IndexAndRank<RankT> operator()(const IndexAndRank<RankT>& a,
+                                                            const IndexAndRank<RankT>& b) const {
     // Always take the best rank. If it's a tie, take the one that could be a solution. If that's a tie, take lexically
     // first.
     if (b.rank > a.rank) return b;
-    if (b.rank < a.rank) return a;
+    if (a.rank > b.rank) return a;  // nb: 'b.rank <' could be parsed as the start of std::rank<> in this template
     if (b.isPossibleSolution ^ a.isPossibleSolution) return b.isPossibleSolution ? b : a;
     return (b.index < a.index) ? b : a;
   }
@@ -167,6 +170,7 @@ struct SubsettingAlgosKernelConfig {
   static constexpr bool LOG = SolverConfig::LOG;
   using ALGO = typename SolverConfig::ALGO;
   using CodewordT = typename SolverConfig::CodewordT;
+  using IndexAndRankT = IndexAndRank<typename ALGO::RankT>;
 
   // Total scores = (PIN_COUNT * (PIN_COUNT + 3)) / 2, but +1 for imperfect packing.
   static constexpr int TOTAL_PACKED_SCORES = ((PIN_COUNT * (PIN_COUNT + 3)) / 2) + 1;
@@ -215,12 +219,12 @@ struct SubsettingAlgosKernelConfig {
   static constexpr uint32_t LARGEST_NUM_BLOCKS =
       numBlocks(CodewordT::TOTAL_CODEWORDS, threadsPerBlock<uint32_t>(CodewordT::TOTAL_CODEWORDS));
 
-  using BlockReduce = cub::BlockReduce<IndexAndRank, THREADS_PER_BLOCK>;
+  using BlockReduce = cub::BlockReduce<IndexAndRankT, THREADS_PER_BLOCK>;
 
   union SharedMemLayout {
     SubsetSizeT subsetSizes[TOTAL_PACKED_SCORES * THREADS_PER_BLOCK];
     typename BlockReduce::TempStorage reducerTmpStorage;
-    IndexAndRank aggregate;  // Ensure alignment for these
+    IndexAndRankT aggregate;  // Ensure alignment for these
   };
 };
 
@@ -250,13 +254,16 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
                                       const CodewordT* __restrict__ regionIDsAsCodeword,
                                       const uint32_t* __restrict__ regionIDsAsIndex, uint32_t regionStart,
                                       uint32_t regionLength, uint32_t** __restrict__ nextMovesVecs,
-                                      uint32_t nextMovesVecsSize, IndexAndRank* __restrict__ perBlockSolutions,
+                                      uint32_t nextMovesVecsSize,
+                                      typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
+                                          perBlockSolutions,
                                       const uint32_t* __restrict__ acr, uint32_t acrLength) {
   __shared__ typename SubsettingAlgosKernelConfig::SharedMemLayout sharedMem;
 
   const uint tidGrid = blockDim.x * blockIdx.x + threadIdx.x;
   bool isPossibleSolution = false;
-  uint32_t rank = 0;  // A rank of 0 will prevent used or invalid codewords from being chosen.
+  using ALGO = typename SubsettingAlgosKernelConfig::SolverConfig::ALGO;
+  typename ALGO::RankT rank = 0;  // A rank of 0 will prevent used or invalid codewords from being chosen.
 
   // Initially assume we're working on the full AC
   auto totalCodewords = SubsettingAlgosKernelConfig::CodewordT::TOTAL_CODEWORDS;
@@ -283,7 +290,6 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
     auto possibleSolutionsCount = regionLength;
     isPossibleSolution = subsetSizes[SubsettingAlgosKernelConfig::TOTAL_PACKED_SCORES - 1] > 0;
 
-    using ALGO = typename SubsettingAlgosKernelConfig::SolverConfig::ALGO;
     typename ALGO::RankingAccumulatorType rankingAccumulator{};
     for (int i = 0; i < SubsettingAlgosKernelConfig::TOTAL_PACKED_SCORES; i++) {
       if (subsetSizes[i] > 0) {
@@ -306,9 +312,10 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
   // Reduce to find the best solution we have in this block. This keeps the codeword index, rank, and possible solution
   // indicator together.
   __syncthreads();
-  IndexAndRank iar{acIndex, rank, isPossibleSolution};
-  IndexAndRank bestSolution =
-      typename SubsettingAlgosKernelConfig::BlockReduce(sharedMem.reducerTmpStorage).Reduce(iar, IndexAndRankReducer());
+  typename SubsettingAlgosKernelConfig::IndexAndRankT iar{rank, acIndex, isPossibleSolution};
+  typename SubsettingAlgosKernelConfig::IndexAndRankT bestSolution =
+      typename SubsettingAlgosKernelConfig::BlockReduce(sharedMem.reducerTmpStorage)
+          .Reduce(iar, IndexAndRankReducer<typename ALGO::RankT>());
 
   if (threadIdx.x == 0) {
     perBlockSolutions[blockIdx.x] = bestSolution;
@@ -317,18 +324,18 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
 
 // Reduce the per-block best guesses from subsettingAlgosKernel to generate a single, best guess. This is then set
 // as the next move for the region.
-template <uint32_t blockSize>
-__global__ void reduceBestGuess(IndexAndRank* __restrict__ perBlockSolutions, const uint32_t solutionsCount,
+template <uint32_t blockSize, typename RankT>
+__global__ void reduceBestGuess(IndexAndRank<RankT>* __restrict__ perBlockSolutions, const uint32_t solutionsCount,
                                 const uint32_t* __restrict__ regionIDsAsIndex, uint32_t* __restrict__ nextMoves,
                                 const int regionStart, const int regionLength) {
   uint32_t idx = threadIdx.x;
-  IndexAndRankReducer reduce;
-  IndexAndRank bestGuess{0, 0, false};
+  IndexAndRankReducer<RankT> reduce;
+  IndexAndRank<RankT> bestGuess{0, 0, false};
   for (uint32_t i = idx; i < solutionsCount; i += blockSize) {
     bestGuess = reduce(bestGuess, perBlockSolutions[i]);
   }
 
-  __shared__ IndexAndRank shared[blockSize];
+  __shared__ IndexAndRank<RankT> shared[blockSize];
   shared[idx] = bestGuess;
   __syncthreads();
 
@@ -352,7 +359,8 @@ __device__ void launchSubsettingKernel(const CodewordT* __restrict__ allCodeword
                                        const uint32_t* __restrict__ regionIDsAsIndex, uint32_t* __restrict__ nextMoves,
                                        const uint32_t regionStart, const uint32_t regionLength,
                                        uint32_t** __restrict__ nextMovesVecs, uint32_t nextMovesVecsSize,
-                                       IndexAndRank* __restrict__ perBlockSolutions,
+                                       typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
+                                           perBlockSolutions,
                                        unsigned long long int* __restrict__ deviceCounters,
                                        const uint32_t* __restrict__ acr, uint32_t acrLength) {
   // There's a constant def for blocks, threads, and shared mem layout based on |AC|. With the case equivalence opt,
@@ -370,7 +378,7 @@ __device__ void launchSubsettingKernel(const CodewordT* __restrict__ allCodeword
   CubDebug(cudaGetLastError());
 
   // nb: block size on this one must be a power of 2
-  reduceBestGuess<128>
+  reduceBestGuess<128, typename SubsettingAlgosKernelConfig::ALGO::RankT>
       <<<1, 128>>>(perBlockSolutions, numBlocks, regionIDsAsIndex, nextMoves, regionStart, regionLength);
   CubDebug(cudaGetLastError());
 
@@ -423,7 +431,8 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ allCodeword
                                        const uint32_t* __restrict__ regionIDsAsIndex, uint32_t regionStart,
                                        uint32_t regionLength, uint32_t* __restrict__ nextMoves,
                                        uint32_t** __restrict__ nextMovesVecs, uint32_t nextMovesVecsSize,
-                                       IndexAndRank* __restrict__ perBlockSolutions,
+                                       typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
+                                           perBlockSolutions,
                                        unsigned long long int* __restrict__ deviceCounters,
                                        const uint32_t* __restrict__ acr, uint32_t acrLength) {
   assert(blockIdx.x == 0);   // Single block
@@ -481,7 +490,9 @@ __global__ void nextGuessForRegions(const CodewordT* __restrict__ allCodewords,
                                     const uint32_t* __restrict__ regionStarts,
                                     const uint32_t* __restrict__ regionLengths, const uint32_t offset,
                                     const uint32_t regionCount, uint32_t** __restrict__ nextMovesVecs,
-                                    uint32_t nextMovesVecsSize, IndexAndRank* __restrict__ perBlockSolutionsPool,
+                                    uint32_t nextMovesVecsSize,
+                                    IndexAndRank<typename SolverConfig::ALGO::RankT>* __restrict__
+                                        perBlockSolutionsPool,
                                     unsigned long long int* __restrict__ deviceCounters,
                                     const uint32_t* __restrict__ acrBuffer, const uint32_t* __restrict__ acrStarts,
                                     const uint32_t* __restrict__ acrLengths) {
@@ -605,7 +616,7 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   // every concurrent kernel execution, and we more or less blocks depending on the subset sizes. So allocate the max
   // number of blocks possible, one set per concurrent kernel.
   constexpr static size_t concurrentSubsettingKernels = 256;
-  thrust::device_vector<IndexAndRank> dPerBlockSolutions(
+  thrust::device_vector<IndexAndRank<typename SolverConfig::ALGO::RankT>> dPerBlockSolutions(
       SubsettingAlgosKernelConfig<SolverConfig, uint32_t>::LARGEST_NUM_BLOCKS * concurrentSubsettingKernels);
 
   // Space to pre-process regions to codeword indices, or actual codewords. Helps speed up some later kernels as they

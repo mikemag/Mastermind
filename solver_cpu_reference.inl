@@ -187,7 +187,7 @@ typename SolverConfig::CodewordT SolverReferenceImpl<SolverConfig>::nextGuess(
       s = 0;
     }
 
-    uint32_t rank = ALGO::computeRank(rankingAccumulator, possibleSolutions.size());
+    typename ALGO::RankT rank = ALGO::computeRank(rankingAccumulator, possibleSolutions.size());
 
     if (rank > bestRank || (!bestIsPossibleSolution && isPossibleSolution && rank == bestRank)) {
       if (find(usedCodewords.cbegin(), usedCodewords.cend(), g) != usedCodewords.end()) {

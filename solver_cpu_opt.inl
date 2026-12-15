@@ -227,7 +227,7 @@ typename SolverConfig::CodewordT SolverCPUFaster<SolverConfig>::nextGuess(const 
       return g;
     }
 
-    uint32_t rank = ALGO::computeRank(rankingAccumulator, possibleSolutions.size());
+    typename ALGO::RankT rank = ALGO::computeRank(rankingAccumulator, possibleSolutions.size());
 
     if (rank > bestRank || (!bestIsPossibleSolution && isPossibleSolution && rank == bestRank)) {
       if (find(usedCodewords.cbegin(), usedCodewords.cend(), g) != usedCodewords.end()) {

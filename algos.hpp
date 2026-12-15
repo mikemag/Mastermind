@@ -43,6 +43,7 @@ struct Knuth {
   }
 
   using RankingAccumulatorType = uint32_t;
+  using RankT = uint32_t;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateRanking(RankingAccumulatorType& rankingAccumulator, SubsetSizeT& s,
@@ -50,8 +51,8 @@ struct Knuth {
     if (s > rankingAccumulator) rankingAccumulator = s;
   }
 
-  CUDA_HOST_AND_DEVICE static uint32_t computeRank(const RankingAccumulatorType rankingAccumulator,
-                                                   const uint32_t possibleSolutionsCount) {
+  CUDA_HOST_AND_DEVICE static RankT computeRank(const RankingAccumulatorType rankingAccumulator,
+                                                const uint32_t possibleSolutionsCount) {
     return possibleSolutionsCount - rankingAccumulator;
   }
 
@@ -72,6 +73,7 @@ struct MostParts {
   }
 
   using RankingAccumulatorType = uint32_t;
+  using RankT = uint32_t;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateRanking(RankingAccumulatorType& rankingAccumulator, SubsetSizeT& s,
@@ -79,8 +81,8 @@ struct MostParts {
     rankingAccumulator++;
   }
 
-  CUDA_HOST_AND_DEVICE static uint32_t computeRank(RankingAccumulatorType rankingAccumulator,
-                                                   uint32_t possibleSolutionsCount) {
+  CUDA_HOST_AND_DEVICE static RankT computeRank(RankingAccumulatorType rankingAccumulator,
+                                                uint32_t possibleSolutionsCount) {
     return rankingAccumulator;
   }
 
@@ -93,28 +95,30 @@ struct MostParts {
 struct ExpectedSize {
   using MaxSubsetSizeT = int32_t;
   constexpr static const char* name = "Expected Size";
-  constexpr static int version = 1;
+  constexpr static int version = 2;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateSubsetSize(SubsetSizeT& s) {
     s++;
   }
 
-  using RankingAccumulatorType = float;
+  using RankingAccumulatorType = uint64_t;
+  using RankT = uint64_t;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateRanking(RankingAccumulatorType& rankingAccumulator, SubsetSizeT& s,
                                                      uint32_t possibleSolutionsCount) {
-    rankingAccumulator += ((float)s * (float)s) / possibleSolutionsCount;
+    rankingAccumulator += static_cast<uint64_t>(s) * static_cast<uint64_t>(s);
   }
 
-  CUDA_HOST_AND_DEVICE static uint32_t computeRank(RankingAccumulatorType rankingAccumulator,
-                                                   uint32_t possibleSolutionsCount) {
-#pragma nv_diagnostic push
-#pragma nv_diag_suppress 68
-    // This is a bit broken, and needs to be to match the semantics in the paper.
-    return (uint32_t)round(rankingAccumulator * 1'000'000.0) * -1;  // 9 digits of precision
-#pragma nv_diagnostic pop
+  // The expected size of a guess is sum(s*s) / n over the subset sizes s, with n possible solutions. n is the same for
+  // every guess in a region, so minimizing the expected size is the same as minimizing sum(s*s). Rank must be larger
+  // for better guesses, so use n*n - sum(s*s). This is exact, with no floating point, and is always non-negative since
+  // sum(s*s) <= n*n. Scaling a floating point expected size into 32 bits is not enough: with n up to ~43 million the
+  // expected size is easily over 4295, and scaling by 1e6 then overflows, so every guess in a large region tied.
+  CUDA_HOST_AND_DEVICE constexpr static RankT computeRank(RankingAccumulatorType rankingAccumulator,
+                                                          uint32_t possibleSolutionsCount) {
+    return static_cast<uint64_t>(possibleSolutionsCount) * possibleSolutionsCount - rankingAccumulator;
   }
 
   template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
@@ -134,6 +138,7 @@ struct Entropy {
   }
 
   using RankingAccumulatorType = float;
+  using RankT = uint32_t;
 
   template <typename SubsetSizeT>
   CUDA_HOST_AND_DEVICE static void accumulateRanking(RankingAccumulatorType& rankingAccumulator, SubsetSizeT& s,
@@ -142,8 +147,8 @@ struct Entropy {
     rankingAccumulator -= pi * log(pi);
   }
 
-  CUDA_HOST_AND_DEVICE static uint32_t computeRank(RankingAccumulatorType rankingAccumulator,
-                                                   uint32_t possibleSolutionsCount) {
+  CUDA_HOST_AND_DEVICE static RankT computeRank(RankingAccumulatorType rankingAccumulator,
+                                                uint32_t possibleSolutionsCount) {
     return round(rankingAccumulator * 1'000'000'000.0);  // 9 digits of precision
   }
 
@@ -152,5 +157,9 @@ struct Entropy {
     return presetInitialGuessEntropy<PIN_COUNT, COLOR_COUNT>();
   }
 };
+
+// Little tests: for 1M possible solutions, these two used to saturate a 32-bit rank and tie.
+static_assert(ExpectedSize::computeRank(450'000'000'000, 1'000'000) <
+              ExpectedSize::computeRank(440'000'000'000, 1'000'000));
 
 }  // namespace Algos
