@@ -14,6 +14,8 @@
 #
 # Runs from before versions were recorded are version 0, so they're older than everything else. Runs from before 2023 are
 # historical, and are only used to look for the best initial guess. Most games haven't had a full search since then.
+#
+# The CUDA solver is the reference. Runs from other solvers are only used if they played the same way as a CUDA run.
 
 import glob
 import json
@@ -50,6 +52,30 @@ def sort_key(run):
     return order, strategy, pins, colors, run["Initial Guess"], run.get("Time", "")
 
 
+# Drop runs from other solvers which don't have the same strategy hash as a CUDA run of the same game, strategy version,
+# and initial guess. They either played some games differently or can't be checked, so they can't be compared.
+def matching_cuda(runs):
+    def key(run):
+        return game(run), strategy_version(run), run["Initial Guess"]
+
+    hashes = {}
+    for run in runs:
+        if run["Solver"] == "CUDA" and "Strategy Hash" in run:
+            hashes.setdefault(key(run), set()).add(run["Strategy Hash"])
+
+    matching = []
+    skipped = {}
+    for run in runs:
+        if run["Solver"] == "CUDA" or run.get("Strategy Hash") in hashes.get(key(run), ()):
+            matching.append(run)
+        else:
+            strategy, pins, colors = game(run)
+            skipped.setdefault((run["Solver"], strategy), []).append(f"{pins}p{colors}c")
+    for (solver, strategy), games in skipped.items():
+        print(f"Skipping {len(games)} {solver} runs of {strategy} which don't match a CUDA run: {', '.join(games)}")
+    return matching
+
+
 def load_results(include_historical=False):
     runs = []
     for filename in sorted(glob.glob("../results/**/*.json", recursive=True)):
@@ -60,7 +86,7 @@ def load_results(include_historical=False):
         ]
         print(filename if file_runs else f"{filename} (historical, not used)")
         runs.extend(file_runs)
-    return sorted(runs, key=sort_key)
+    return matching_cuda(sorted(runs, key=sort_key))
 
 
 def game(run):
