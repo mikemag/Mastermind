@@ -240,7 +240,7 @@ inline int GPUInfo::_ConvertSMVer2Cores(int major, int minor) {
 
 #if defined(__CUDACC__)
 // CUDA 13 removed clockRate, memoryClockRate, kernelExecTimeoutEnabled and computeMode from cudaDeviceProp. Device
-// attributes still provide them, on CUDA 12 as well.
+// attributes still provide them.
 static int deviceAttribute(cudaDeviceAttr attr, int dev) {
   int value = 0;
   cudaDeviceGetAttribute(&value, attr, dev);

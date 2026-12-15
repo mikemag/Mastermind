@@ -13,7 +13,7 @@ of the game before, and I found attempting to play all games efficiently to be a
 This repo holds most of my work on playing all games of various sizes quickly:
 
 - A GPU implementation using CUDA which runs all games at once. This
-  has been tailored for compute capability 8.9, CUDA 12.2, running on an NVIDIA GeForce RTX 4090.
+  has been tailored for compute capability 8.9, CUDA 13.5, running on an NVIDIA GeForce RTX 4090.
 - A simple reference CPU implementation, and a more optimized CPU variant to compare with the GPU version.
 - Multiple versions of the scoring function, including a vectorized version using SSE2. See the comments
   in [codeword.inl](codeword.inl) for details, and Compiler Explorer links showing the generated code.
@@ -72,7 +72,7 @@ the [game_at_a_time](https://github.com/mikemag/Mastermind/tree/game_at_a_time) 
 
 Most recently built and tested on the following systems:
 
-* Ubuntu 22.04.2 LTS, g++ 11.4.0, CUDA Toolkit 13.5 (12.2 also works), w/ various Nvidia Ampere and Lovelace GPUs.
+* Ubuntu 22.04.2 LTS, g++ 11.4.0, CUDA Toolkit 13.5, w/ various Nvidia Ampere and Lovelace GPUs.
 * macOS Tahoe 26.6, Apple M4 Max, Apple clang version 21.0.0.
 
 If you build with CMake without the Nvidia CUDA Toolkit installed then the GPU support is turned off. 

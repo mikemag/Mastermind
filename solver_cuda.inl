@@ -9,7 +9,6 @@
 #include <thrust/device_vector.h>
 #include <thrust/for_each.h>
 #include <thrust/host_vector.h>
-#include <thrust/iterator/constant_iterator.h>
 #include <thrust/iterator/discard_iterator.h>
 #include <thrust/iterator/transform_output_iterator.h>
 #include <thrust/iterator/zip_iterator.h>
@@ -25,6 +24,7 @@
 #include <cub/cub.cuh>
 #include <cuda/barrier>
 #include <cuda/functional>
+#include <cuda/iterator>
 #include <new>
 #include <vector>
 
@@ -454,7 +454,6 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ allCodeword
   }
 
   __syncthreads();
-  // A lambda rather than cub::Min, which CCCL 3 (CUDA 13) removed, so this builds on CUDA 12 and 13.
   uint bestSolution = typename FDOptKernelConfig::SmallOptsBlockReduce(sharedMem.smallOptsReducerTmpStorage)
                           .Reduce(result, [](uint a, uint b) { return min(a, b); });
 
@@ -668,7 +667,7 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
 
     // Get run length for each region. nb: discarding the keys since the computed starts are sufficient.
     auto regionCount =
-        thrust::reduce_by_key(dRegionIDs.begin(), dRegionIDsEnd, thrust::constant_iterator<int>(1),
+        thrust::reduce_by_key(dRegionIDs.begin(), dRegionIDsEnd, cuda::constant_iterator<int>(1),
                               thrust::make_discard_iterator(), dRegionLengths.begin(),
                               [] __device__(const RegionID& a, const RegionID& b) { return a.value == b.value; })
             .second -
@@ -981,7 +980,7 @@ uint32_t SolverCUDA<SolverConfig>::buildSomeACr(uint32_t start, thrust::host_vec
         thrust::make_counting_iterator((uint32_t)0), thrust::make_counting_iterator((uint32_t)dAllCodewords.size()),
         dAllCodewords.begin(), dACrBuffer.begin() + currentACrStart,
         [c] __device__(const CodewordT& cw) { return cw.isClassRepresentative(c.zero, c.free); });
-    assert(thrust::distance(dACrBuffer.begin() + currentACrStart, acrEnd) == currentACrLength);
+    assert(acrEnd - (dACrBuffer.begin() + currentACrStart) == currentACrLength);
     hACrStarts[i] = currentACrStart;
     hACrLengths[i] = currentACrLength;
     counters[Counters<SolverConfig>::ACR_COUNT] += 1;
