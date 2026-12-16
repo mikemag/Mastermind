@@ -123,6 +123,9 @@ void runUnitTests() {
     success &= (testSecret.score(Codeword<4, 10>(0x8866)) == Score(0, 3));
     success &= (testSecret.score(Codeword<4, 10>(0x8466)) == Score(0, 4));
 
+    // Color counts are stored differently for up to 8 colors in CUDA builds.
+    success &= (Codeword<4, 6>(0x6634).score(Codeword<4, 6>(0x6436)) == Score(2, 2));
+
     if (success) {
       printf("Tests pass\n\n");
     } else {

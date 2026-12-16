@@ -147,8 +147,15 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingHandVec(const Codeword &gue
 
 #if defined(__x86_64__)
   // Load the 128-bit color counts into vector registers. Each one is 16 8-bit counters.
-  __m128i_u secretColorsVec = _mm_loadu_si128((__m128i_u *)&this->colorCounts);
-  __m128i_u guessColorsVec = _mm_loadu_si128((__m128i_u *)&guess.colorCounts);
+  __m128i_u secretColorsVec, guessColorsVec;
+  if constexpr (isSize4()) {
+    secretColorsVec = _mm_loadu_si128((__m128i_u *)&this->colorCounts);
+    guessColorsVec = _mm_loadu_si128((__m128i_u *)&guess.colorCounts);
+  } else {
+    // CUDA builds have just 8 counters for up to 8 colors. Load only those, and zero the rest.
+    secretColorsVec = _mm_loadl_epi64((__m128i_u *)&this->colorCounts);
+    guessColorsVec = _mm_loadl_epi64((__m128i_u *)&guess.colorCounts);
+  }
 
   // Find the minimum of each pair of 8-bit counters in one instruction.
   __m128i_u minColorsVec = _mm_min_epu8(secretColorsVec, guessColorsVec);
