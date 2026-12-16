@@ -2941,7 +2941,7 @@
             "12"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p2c",
         "strategy_hash": "4e89bbd17b285bd4"
       },
@@ -2954,7 +2954,7 @@
             "21"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p3c",
         "strategy_hash": "72af596f4bfeef2c"
       },
@@ -2967,7 +2967,7 @@
             "23"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p4c",
         "strategy_hash": "7134c91af9161526"
       },
@@ -2981,7 +2981,7 @@
             "31"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p5c",
         "strategy_hash": "80edd712723b347d"
       },
@@ -2994,7 +2994,7 @@
             "34"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p6c",
         "strategy_hash": "cbdf3780329ccae3"
       },
@@ -3010,7 +3010,7 @@
             "37"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p7c",
         "strategy_hash": "b434b6c20718c8c3"
       },
@@ -3024,7 +3024,7 @@
             "43"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p8c",
         "strategy_hash": "241fea9ece59961c"
       },
@@ -3040,7 +3040,7 @@
             "48"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p9c",
         "strategy_hash": "40f47aec9afab29e"
       },
@@ -3055,7 +3055,7 @@
             "53"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p10c",
         "strategy_hash": "0559e2e45cdcadb5"
       },
@@ -3071,7 +3071,7 @@
             "57"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p11c",
         "strategy_hash": "cc7335fa3379eb3c"
       },
@@ -3087,7 +3087,7 @@
             "61"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p12c",
         "strategy_hash": "cc5f0d578e3770d2"
       },
@@ -3104,7 +3104,7 @@
             "66"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p13c",
         "strategy_hash": "0264e933f1b26345"
       },
@@ -3123,7 +3123,7 @@
             "6d"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p14c",
         "strategy_hash": "23731773ff46b1ff"
       },
@@ -3139,7 +3139,7 @@
             "75"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 2p15c",
         "strategy_hash": "f10252a31fd062f3"
       }
@@ -3154,7 +3154,7 @@
             "122"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p2c",
         "strategy_hash": "1b6c8f1ec41fb54c"
       },
@@ -3168,7 +3168,7 @@
             "213"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p3c",
         "strategy_hash": "568bffcb4caa1195"
       },
@@ -3181,24 +3181,23 @@
             "233"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p4c",
         "strategy_hash": "e24b76bde096dc17"
       },
       "5": {
-        "total_turns": 454,
+        "total_turns": 453,
         "max_turns": 5,
         "sample_games": [
           [
-            "112",
+            "123",
             "134",
-            "415",
             "313"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p5c",
-        "strategy_hash": "eb8525a6a297da3a"
+        "strategy_hash": "9d606a51636ea167"
       },
       "6": {
         "total_turns": 859,
@@ -3211,7 +3210,7 @@
             "341"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p6c",
         "strategy_hash": "6ad3f0a8b9f54866"
       },
@@ -3227,12 +3226,12 @@
             "375"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p7c",
         "strategy_hash": "4e5fb285fb7f8426"
       },
       "8": {
-        "total_turns": 2403,
+        "total_turns": 2401,
         "max_turns": 6,
         "sample_games": [
           [
@@ -3243,9 +3242,9 @@
             "438"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p8c",
-        "strategy_hash": "843369acab141f62"
+        "strategy_hash": "1d479e85b2bdf7fd"
       },
       "9": {
         "total_turns": 3649,
@@ -3259,12 +3258,12 @@
             "481"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p9c",
         "strategy_hash": "c6b2003a7b1d5ccb"
       },
       "10": {
-        "total_turns": 5392,
+        "total_turns": 5393,
         "max_turns": 7,
         "sample_games": [
           [
@@ -3274,12 +3273,12 @@
             "531"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p10c",
-        "strategy_hash": "9947af82d69838d8"
+        "strategy_hash": "85155e908e7ad23f"
       },
       "11": {
-        "total_turns": 7586,
+        "total_turns": 7582,
         "max_turns": 7,
         "sample_games": [
           [
@@ -3291,9 +3290,9 @@
             "57a"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p11c",
-        "strategy_hash": "791520443ee88c15"
+        "strategy_hash": "f1dec205601491a0"
       },
       "12": {
         "total_turns": 10339,
@@ -3308,12 +3307,12 @@
             "616"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p12c",
-        "strategy_hash": "42f1419cc11c70cb"
+        "strategy_hash": "099c2f5b2ac82b9b"
       },
       "13": {
-        "total_turns": 13858,
+        "total_turns": 13881,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3326,12 +3325,12 @@
             "66d"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p13c",
-        "strategy_hash": "cdb36acd9308405c"
+        "strategy_hash": "dcbc6457f01cd8b9"
       },
       "14": {
-        "total_turns": 18115,
+        "total_turns": 18111,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3343,12 +3342,12 @@
             "6d5"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p14c",
-        "strategy_hash": "cb60cf607c31db88"
+        "strategy_hash": "160e6df84ee02b3a"
       },
       "15": {
-        "total_turns": 23199,
+        "total_turns": 23198,
         "max_turns": 9,
         "sample_games": [
           [
@@ -3361,9 +3360,9 @@
             "758"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 3p15c",
-        "strategy_hash": "489f4b744f13e48d"
+        "strategy_hash": "ba2e3866d64e0181"
       }
     },
     "4": {
@@ -3376,7 +3375,7 @@
             "1221"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p2c",
         "strategy_hash": "79ada8057c5be8af"
       },
@@ -3390,7 +3389,7 @@
             "2132"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p3c",
         "strategy_hash": "5b7b3d3e6e339624"
       },
@@ -3404,7 +3403,7 @@
             "2334"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p4c",
         "strategy_hash": "8f791f9b4c5fed71"
       },
@@ -3419,7 +3418,7 @@
             "3133"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p5c",
         "strategy_hash": "9491f6a1ec1da54e"
       },
@@ -3433,12 +3432,12 @@
             "3415"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p6c",
         "strategy_hash": "81a3f146786cbaaf"
       },
       "7": {
-        "total_turns": 11412,
+        "total_turns": 11409,
         "max_turns": 6,
         "sample_games": [
           [
@@ -3449,9 +3448,9 @@
             "3751"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p7c",
-        "strategy_hash": "e622430462f56c0d"
+        "strategy_hash": "531c9a099c70e829"
       },
       "8": {
         "total_turns": 20725,
@@ -3466,12 +3465,12 @@
             "4381"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p8c",
-        "strategy_hash": "0805eb76076301b0"
+        "strategy_hash": "c404fbd99166a807"
       },
       "9": {
-        "total_turns": 35033,
+        "total_turns": 35031,
         "max_turns": 7,
         "sample_games": [
           [
@@ -3482,9 +3481,9 @@
             "4812"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p9c",
-        "strategy_hash": "8a72b5fd01beaf4c"
+        "strategy_hash": "13d51b915a0df630"
       },
       "10": {
         "total_turns": 56940,
@@ -3498,12 +3497,12 @@
             "5311"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p10c",
-        "strategy_hash": "d4e0917a489b27b5"
+        "strategy_hash": "40917795e146d873"
       },
       "11": {
-        "total_turns": 86903,
+        "total_turns": 86895,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3516,12 +3515,12 @@
             "57a1"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p11c",
-        "strategy_hash": "de5dea4fc9d34bfb"
+        "strategy_hash": "f791b53c4cdd2734"
       },
       "12": {
-        "total_turns": 129070,
+        "total_turns": 129062,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3533,12 +3532,12 @@
             "616a"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p12c",
-        "strategy_hash": "eabe5f4f9ca84c84"
+        "strategy_hash": "bd21adb213ad2512"
       },
       "13": {
-        "total_turns": 185338,
+        "total_turns": 185340,
         "max_turns": 9,
         "sample_games": [
           [
@@ -3550,12 +3549,12 @@
             "66da"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p13c",
-        "strategy_hash": "5f6f0c27b79e968e"
+        "strategy_hash": "3df51491466ada33"
       },
       "14": {
-        "total_turns": 259846,
+        "total_turns": 259855,
         "max_turns": 9,
         "sample_games": [
           [
@@ -3567,12 +3566,12 @@
             "6d57"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p14c",
-        "strategy_hash": "38637eaa7ba623aa"
+        "strategy_hash": "dde21cd023df28d9"
       },
       "15": {
-        "total_turns": 355516,
+        "total_turns": 355510,
         "max_turns": 9,
         "sample_games": [
           [
@@ -3584,9 +3583,9 @@
             "7588"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 4p15c",
-        "strategy_hash": "112b20d1addcaef6"
+        "strategy_hash": "ab09aa0f289d69c8"
       }
     },
     "5": {
@@ -3599,7 +3598,7 @@
             "12212"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p2c",
         "strategy_hash": "a32b0d47749d400f"
       },
@@ -3613,7 +3612,7 @@
             "21321"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p3c",
         "strategy_hash": "02e8de5585cca3b4"
       },
@@ -3628,12 +3627,12 @@
             "23343"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p4c",
         "strategy_hash": "0735018ea1290eee"
       },
       "5": {
-        "total_turns": 13654,
+        "total_turns": 13653,
         "max_turns": 6,
         "sample_games": [
           [
@@ -3643,12 +3642,12 @@
             "31333"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p5c",
-        "strategy_hash": "b48c4757e6eee208"
+        "strategy_hash": "bc5a688dab1b788a"
       },
       "6": {
-        "total_turns": 37137,
+        "total_turns": 37134,
         "max_turns": 6,
         "sample_games": [
           [
@@ -3659,12 +3658,12 @@
             "34152"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p6c",
-        "strategy_hash": "3735c8ccdeae04d0"
+        "strategy_hash": "da161c4cfbcaf77d"
       },
       "7": {
-        "total_turns": 86592,
+        "total_turns": 86587,
         "max_turns": 7,
         "sample_games": [
           [
@@ -3676,12 +3675,12 @@
             "37513"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p7c",
-        "strategy_hash": "dea71f5a398e8e61"
+        "strategy_hash": "1b6a23d59b9a5b51"
       },
       "8": {
-        "total_turns": 180215,
+        "total_turns": 180200,
         "max_turns": 7,
         "sample_games": [
           [
@@ -3692,12 +3691,12 @@
             "43813"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p8c",
-        "strategy_hash": "d05e6189076a5ca3"
+        "strategy_hash": "f0f5a27868faf8c1"
       },
       "9": {
-        "total_turns": 343476,
+        "total_turns": 343439,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3709,12 +3708,12 @@
             "48126"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p9c",
-        "strategy_hash": "088903e41b702c16"
+        "strategy_hash": "a20949836b7fa408"
       },
       "10": {
-        "total_turns": 611522,
+        "total_turns": 611497,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3726,47 +3725,50 @@
             "53111"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p10c",
-        "strategy_hash": "f8b978a4ffa9334d"
+        "strategy_hash": "f2fc552f011891b9"
       },
       "11": {
-        "total_turns": 1053205,
-        "max_turns": 9,
-        "sample_games": [
-          [
-            "11223",
-            "14153",
-            "13536",
-            "51357",
-            "17879",
-            "57a13"
-          ]
-        ],
-        "strategy_version": 1,
-        "desc": "Expected Size 5p11c",
-        "strategy_hash": "18718ef8c5e9720f"
-      },
-      "12": {
-        "total_turns": 1707376,
+        "total_turns": 1031849,
         "max_turns": 9,
         "sample_games": [
           [
             "11234",
-            "12522",
-            "61537",
-            "48519",
-            "a6b26",
+            "56322",
+            "26427",
+            "45389",
+            "93ab2",
+            "2815a",
+            "537a1",
+            "57a13"
+          ]
+        ],
+        "strategy_version": 2,
+        "desc": "Expected Size 5p11c",
+        "strategy_hash": "65c82efa1e90b05d"
+      },
+      "12": {
+        "total_turns": 1663810,
+        "max_turns": 9,
+        "sample_games": [
+          [
+            "11234",
+            "15267",
+            "31876",
+            "7192a",
+            "2b6ac",
+            "1b669",
             "616a2"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p12c",
-        "strategy_hash": "cb4eb126c66843b3"
+        "strategy_hash": "15c452905d506ec1"
       },
       "13": {
-        "total_turns": 2692012,
-        "max_turns": 10,
+        "total_turns": 2578742,
+        "max_turns": 9,
         "sample_games": [
           [
             "12345",
@@ -3777,47 +3779,46 @@
             "66da9"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p13c",
-        "strategy_hash": "c26f638dce6514f6"
+        "strategy_hash": "8d60302fd21e8223"
       },
       "14": {
-        "total_turns": 4163015,
+        "total_turns": 3874338,
+        "max_turns": 10,
+        "sample_games": [
+          [
+            "12345",
+            "26789",
+            "ab167",
+            "9861b",
+            "c167d",
+            "7c6b5",
+            "1153d",
+            "6d57b"
+          ]
+        ],
+        "strategy_version": 2,
+        "desc": "Expected Size 5p14c",
+        "strategy_hash": "b1020d2833f097f7"
+      },
+      "15": {
+        "total_turns": 5676258,
         "max_turns": 10,
         "sample_games": [
           [
             "11234",
-            "55555",
-            "56666",
-            "75589",
-            "757ab",
-            "c5d7a",
-            "65bc7",
-            "6d57b"
-          ]
-        ],
-        "strategy_version": 1,
-        "desc": "Expected Size 5p14c",
-        "strategy_hash": "d2b1c6cb4cd4b740"
-      },
-      "15": {
-        "total_turns": 6195709,
-        "max_turns": 11,
-        "sample_games": [
-          [
-            "11234",
-            "55555",
-            "56666",
-            "75589",
-            "75a7b",
-            "78cd8",
-            "118e8",
+            "56789",
+            "568a8",
+            "5b6c8",
+            "5d87a",
+            "76a7e",
             "75888"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 5p15c",
-        "strategy_hash": "4479b994fb9583bb"
+        "strategy_hash": "a20d79e6ee14e498"
       }
     },
     "6": {
@@ -3832,7 +3833,7 @@
             "122121"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p2c",
         "strategy_hash": "f062259609c34fd0"
       },
@@ -3847,12 +3848,12 @@
             "213211"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p3c",
         "strategy_hash": "aab9d8c7252e38da"
       },
       "4": {
-        "total_turns": 17580,
+        "total_turns": 17578,
         "max_turns": 6,
         "sample_games": [
           [
@@ -3863,12 +3864,12 @@
             "233431"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p4c",
-        "strategy_hash": "313707025f17ec8e"
+        "strategy_hash": "de46c1fe3be708e0"
       },
       "5": {
-        "total_turns": 75091,
+        "total_turns": 75092,
         "max_turns": 6,
         "sample_games": [
           [
@@ -3878,12 +3879,12 @@
             "313333"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p5c",
-        "strategy_hash": "4f007274e3e706d6"
+        "strategy_hash": "b6ff32aeec0e0ac6"
       },
       "6": {
-        "total_turns": 243157,
+        "total_turns": 243144,
         "max_turns": 7,
         "sample_games": [
           [
@@ -3894,12 +3895,12 @@
             "341526"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p6c",
-        "strategy_hash": "0a1e40c9207047f8"
+        "strategy_hash": "8fa9646404f68cb1"
       },
       "7": {
-        "total_turns": 659304,
+        "total_turns": 659237,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3911,12 +3912,12 @@
             "375137"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p7c",
-        "strategy_hash": "c3c88929f7fda315"
+        "strategy_hash": "b974f87db9eeb7c6"
       },
       "8": {
-        "total_turns": 1562640,
+        "total_turns": 1562541,
         "max_turns": 8,
         "sample_games": [
           [
@@ -3928,140 +3929,137 @@
             "438135"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p8c",
-        "strategy_hash": "b097efae022cc3a3"
+        "strategy_hash": "916c38759eddbeb9"
       },
       "9": {
-        "total_turns": 3435784,
+        "total_turns": 3346126,
         "max_turns": 9,
         "sample_games": [
           [
-            "112233",
-            "124444",
-            "542616",
-            "462575",
-            "116128",
+            "112234",
+            "135613",
+            "526232",
+            "441261",
+            "461776",
+            "461268",
             "481266"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p9c",
-        "strategy_hash": "f5c1fbf990df8e42"
+        "strategy_hash": "27acf44da8d5340e"
       },
       "10": {
-        "total_turns": 6871245,
-        "max_turns": 10,
+        "total_turns": 6606117,
+        "max_turns": 9,
         "sample_games": [
           [
-            "123456",
-            "211113",
-            "378112",
-            "431135",
+            "112234",
+            "335622",
+            "354146",
+            "447162",
+            "831855",
+            "521919",
             "531111"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p10c",
-        "strategy_hash": "5e2d1534d41775f6"
+        "strategy_hash": "a7aadbd1d41cf451"
       },
       "11": {
-        "total_turns": 12993463,
-        "max_turns": 11,
+        "total_turns": 12238568,
+        "max_turns": 9,
         "sample_games": [
           [
-            "123456",
-            "211113",
-            "232224",
-            "315578",
-            "598317",
-            "85138a",
+            "112234",
+            "156738",
+            "13389a",
+            "9b1636",
+            "86a432",
+            "57a157",
             "57a135"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p11c",
-        "strategy_hash": "691a0907762a4730"
+        "strategy_hash": "81c8e72bd2d78261"
       },
       "12": {
-        "total_turns": 23366438,
+        "total_turns": 21461415,
+        "max_turns": 10,
+        "sample_games": [
+          [
+            "112234",
+            "156738",
+            "149a3b",
+            "4c5c32",
+            "19118c",
+            "6b2a28",
+            "616a26"
+          ]
+        ],
+        "strategy_version": 2,
+        "desc": "Expected Size 6p12c",
+        "strategy_hash": "b0a60dbb6561592e"
+      },
+      "13": {
+        "total_turns": 35961187,
+        "max_turns": 10,
+        "sample_games": [
+          [
+            "112345",
+            "667789",
+            "27a78b",
+            "65989c",
+            "b69ad4",
+            "116a9d",
+            "66da91"
+          ]
+        ],
+        "strategy_version": 2,
+        "desc": "Expected Size 6p13c",
+        "strategy_hash": "710362c6f35431f2"
+      },
+      "14": {
+        "total_turns": 58005004,
         "max_turns": 11,
         "sample_games": [
           [
             "112345",
-            "126222",
-            "127668",
-            "798227",
-            "6aa2bb",
-            "a162c6",
-            "616a26"
-          ]
-        ],
-        "strategy_version": 1,
-        "desc": "Expected Size 6p12c",
-        "strategy_hash": "54e2634d485c0ab0"
-      },
-      "13": {
-        "total_turns": 39734414,
-        "max_turns": 12,
-        "sample_games": [
-          [
-            "112345",
-            "226222",
-            "333633",
-            "444464",
-            "555556",
-            "671788",
-            "6991aa",
-            "6baa1b",
-            "c6a9c1",
-            "66da91"
-          ]
-        ],
-        "strategy_version": 1,
-        "desc": "Expected Size 6p13c",
-        "strategy_hash": "745bf537d68f9dd9"
-      },
-      "14": {
-        "total_turns": 65379038,
-        "max_turns": 13,
-        "sample_games": [
-          [
-            "112345",
-            "221222",
-            "233633",
-            "327777",
-            "468297",
-            "65a7b2",
-            "cd67aa",
-            "6557a2",
+            "673859",
+            "883a5b",
+            "6752ba",
+            "6a6277",
+            "6257cd",
+            "6c57b2",
             "6d57b2"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p14c",
-        "strategy_hash": "a35f9cc32191ecd8"
+        "strategy_hash": "523f8130a09b1c88"
       },
       "15": {
-        "total_turns": 103759824,
-        "max_turns": 14,
+        "total_turns": 90535054,
+        "max_turns": 11,
         "sample_games": [
           [
             "112345",
-            "226222",
-            "333733",
-            "444474",
-            "555557",
-            "577888",
-            "75789a",
-            "71bc8d",
-            "11811e",
+            "26789a",
+            "bc3d9a",
+            "e6e477",
+            "8f5856",
+            "fe882f",
+            "151161",
             "758888"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 6p15c",
-        "strategy_hash": "2734be566e0bfde8"
+        "strategy_hash": "8fef0316ea674508"
       }
     },
     "7": {
@@ -4077,7 +4075,7 @@
             "1221212"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 7p2c",
         "strategy_hash": "68cb922f5b4402ef"
       },
@@ -4092,12 +4090,12 @@
             "2132111"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 7p3c",
-        "strategy_hash": "78eaf19ee054fa28"
+        "strategy_hash": "be52599f4077579e"
       },
       "4": {
-        "total_turns": 76953,
+        "total_turns": 76951,
         "max_turns": 6,
         "sample_games": [
           [
@@ -4107,12 +4105,12 @@
             "2334312"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 7p4c",
-        "strategy_hash": "32f4cc38551039d4"
+        "strategy_hash": "04dbb4fd3994b484"
       },
       "5": {
-        "total_turns": 408548,
+        "total_turns": 408526,
         "max_turns": 7,
         "sample_games": [
           [
@@ -4122,12 +4120,12 @@
             "3133333"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 7p5c",
-        "strategy_hash": "293276996ddd8319"
+        "strategy_hash": "a33a53d56604440c"
       },
       "6": {
-        "total_turns": 1593267,
+        "total_turns": 1593088,
         "max_turns": 8,
         "sample_games": [
           [
@@ -4139,96 +4137,104 @@
             "3415264"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 7p6c",
-        "strategy_hash": "359f3e08356b7348"
+        "strategy_hash": "2d892298648ddd29"
       },
       "7": {
-        "total_turns": 5104162,
-        "max_turns": 9,
+        "total_turns": 5150693,
+        "max_turns": 8,
         "sample_games": [
           [
-            "1112233",
-            "2221422",
-            "3355526",
-            "3777362",
-            "6363662",
-            "3751357",
+            "1234567",
+            "2111233",
+            "2442323",
+            "5357713",
+            "5113375",
+            "3177355",
             "3751375"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 7p7c",
-        "strategy_hash": "b2bd4eb7f0eada00"
+        "strategy_hash": "f007b20e01e43811"
       },
       "8": {
-        "total_turns": 13986679,
+        "total_turns": 13582447,
         "max_turns": 9,
         "sample_games": [
           [
-            "1234567",
-            "2111134",
-            "6118855",
-            "8183384",
-            "4315384",
+            "1112234",
+            "1156645",
+            "6627724",
+            "4543314",
+            "8434514",
+            "1141381",
             "4381354"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 7p8c",
-        "strategy_hash": "9e223bb508862978"
+        "strategy_hash": "50a76017933a6bab"
       },
       "9": {
-        "total_turns": 33997879,
-        "max_turns": 10,
+        "total_turns": 32628005,
+        "max_turns": 9,
         "sample_games": [
           [
-            "1234567",
-            "1111234",
-            "1322325",
-            "8232344",
-            "4294355",
-            "3181378",
+            "1122334",
+            "1133563",
+            "2223573",
+            "1788712",
+            "6644228",
+            "4811214",
             "4812662"
           ]
         ],
-        "desc": "Expected Size 7p9c"
+        "strategy_version": 2,
+        "desc": "Expected Size 7p9c",
+        "strategy_hash": "054ae4621313cbbc"
       },
       "10": {
-        "total_turns": 75438716,
-        "max_turns": 11,
+        "total_turns": 71389907,
+        "max_turns": 10,
         "sample_games": [
           [
-            "1234567",
-            "2111113",
-            "3321182",
-            "3141145",
-            "4311111",
+            "1122345",
+            "2346432",
+            "5715172",
+            "5388899",
+            "12a1a2a",
             "5311111"
           ]
         ],
-        "desc": "Expected Size 7p10c"
+        "strategy_version": 2,
+        "desc": "Expected Size 7p10c",
+        "strategy_hash": "997c5378d7560a6c"
       },
       "11": {
-        "total_turns": 155916366,
-        "max_turns": 12,
+        "total_turns": 145021746,
+        "max_turns": 10,
         "sample_games": [
           [
-            "1234567",
-            "1111234",
-            "1353356",
-            "1568655",
-            "7133857",
-            "5379757",
+            "1122345",
+            "1133678",
+            "3366945",
+            "7728862",
+            "aa98312",
+            "477bba1",
+            "571735a",
             "57a1357"
           ]
         ],
-        "desc": "Expected Size 7p11c"
+        "strategy_version": 2,
+        "desc": "Expected Size 7p11c",
+        "strategy_hash": "1349fea412f6c5d3"
       }
     },
     "8": {
       "2": {
-        "total_turns": 1121,
+        "total_turns": 1119,
         "max_turns": 6,
         "sample_games": [
           [
@@ -4239,12 +4245,12 @@
             "12212122"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 8p2c",
-        "strategy_hash": "ffaf80d1178b4db1"
+        "strategy_hash": "59a2b9e4c09633d3"
       },
       "3": {
-        "total_turns": 28932,
+        "total_turns": 28928,
         "max_turns": 6,
         "sample_games": [
           [
@@ -4255,12 +4261,12 @@
             "21321112"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 8p3c",
-        "strategy_hash": "cdcbb5f06c4baef1"
+        "strategy_hash": "eac2fa77a926fa64"
       },
       "4": {
-        "total_turns": 336536,
+        "total_turns": 336494,
         "max_turns": 7,
         "sample_games": [
           [
@@ -4271,12 +4277,12 @@
             "23343122"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 8p4c",
-        "strategy_hash": "842f676f3cc1bd95"
+        "strategy_hash": "6b4d445923987b8d"
       },
       "5": {
-        "total_turns": 2235681,
+        "total_turns": 2235271,
         "max_turns": 8,
         "sample_games": [
           [
@@ -4286,60 +4292,63 @@
             "31333333"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 8p5c",
-        "strategy_hash": "d442956178de92ad"
+        "strategy_hash": "3444ac3a3fb553eb"
       },
       "6": {
-        "total_turns": 10644968,
+        "total_turns": 10441312,
         "max_turns": 9,
         "sample_games": [
           [
-            "11112223",
-            "11224444",
-            "33441123",
-            "34132552",
-            "31612411",
-            "34152614",
+            "11122334",
+            "23523235",
+            "14336664",
+            "31156624",
+            "32115654",
+            "31216544",
             "34152641"
           ]
         ],
-        "strategy_version": 1,
+        "strategy_version": 2,
         "desc": "Expected Size 8p6c",
-        "strategy_hash": "23ae994f3376338e"
+        "strategy_hash": "1c5bd7f520d3df53"
       },
       "7": {
-        "total_turns": 39605536,
-        "max_turns": 10,
+        "total_turns": 38789601,
+        "max_turns": 9,
         "sample_games": [
           [
             "11234567",
-            "22111134",
-            "23322675",
-            "42666443",
-            "75173733",
-            "15513717",
+            "23322344",
+            "67677236",
+            "52553475",
+            "45525676",
+            "15773115",
             "37513751"
           ]
         ],
-        "desc": "Expected Size 8p7c"
+        "strategy_version": 2,
+        "desc": "Expected Size 8p7c",
+        "strategy_hash": "654afa907a186c6d"
       },
       "8": {
-        "total_turns": 122344925,
+        "total_turns": 118169586,
         "max_turns": 10,
         "sample_games": [
           [
-            "12345678",
-            "21113456",
-            "21224387",
-            "27278866",
-            "51583547",
-            "51484734",
-            "34813547",
+            "11122334",
+            "25633562",
+            "24734247",
+            "25484182",
+            "47531868",
+            "48711541",
             "43813547"
           ]
         ],
-        "desc": "Expected Size 8p8c"
+        "strategy_version": 2,
+        "desc": "Expected Size 8p8c",
+        "strategy_hash": "fddaac9a1558f066"
       }
     }
   },

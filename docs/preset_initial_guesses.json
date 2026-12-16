@@ -15,12 +15,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         }
@@ -51,48 +51,48 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 4.12245,
+          "avg_turns": 4.122448979591836,
           "max_turns": 6,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.12245,
+          "avg_turns": 4.122448979591836,
           "max_turns": 6,
           "initial_guess": "12"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 4.45312,
+          "avg_turns": 4.453125,
           "max_turns": 6,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.45312,
+          "avg_turns": 4.453125,
           "max_turns": 6,
           "initial_guess": "12"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 4.8642,
+          "avg_turns": 4.864197530864198,
           "max_turns": 7,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.8642,
+          "avg_turns": 4.864197530864198,
           "max_turns": 7,
           "initial_guess": "12"
         }
@@ -111,60 +111,60 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.58678,
+          "avg_turns": 5.586776859504132,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.58678,
+          "avg_turns": 5.586776859504132,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 5.92361,
+          "avg_turns": 5.923611111111111,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.92361,
+          "avg_turns": 5.923611111111111,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.29586,
+          "avg_turns": 6.295857988165681,
           "max_turns": 9,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.29586,
+          "avg_turns": 6.295857988165681,
           "max_turns": 9,
           "initial_guess": "12"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 6.63265,
+          "avg_turns": 6.63265306122449,
           "max_turns": 9,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.63265,
+          "avg_turns": 6.63265306122449,
           "max_turns": 9,
           "initial_guess": "12"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 6.99556,
+          "avg_turns": 6.995555555555556,
           "max_turns": 10,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.99556,
+          "avg_turns": 6.995555555555556,
           "max_turns": 10,
           "initial_guess": "12"
         }
@@ -221,12 +221,12 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 4.0463,
+          "avg_turns": 4.046296296296297,
           "max_turns": 5,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 4.0463,
+          "avg_turns": 4.046296296296297,
           "max_turns": 5,
           "initial_guess": "123"
         }
@@ -245,12 +245,12 @@
       },
       "8": {
         "best_avg": {
-          "avg_turns": 4.78711,
+          "avg_turns": 4.787109375,
           "max_turns": 6,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 4.78711,
+          "avg_turns": 4.787109375,
           "max_turns": 6,
           "initial_guess": "123"
         }
@@ -281,12 +281,12 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.81067,
+          "avg_turns": 5.810668670172802,
           "max_turns": 7,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.81067,
+          "avg_turns": 5.810668670172802,
           "max_turns": 7,
           "initial_guess": "123"
         }
@@ -415,24 +415,24 @@
       },
       "8": {
         "best_avg": {
-          "avg_turns": 5.18311,
+          "avg_turns": 5.18310546875,
           "max_turns": 6,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 5.18311,
+          "avg_turns": 5.18310546875,
           "max_turns": 6,
           "initial_guess": "1234"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 5.50526,
+          "avg_turns": 5.505258344764518,
           "max_turns": 7,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 5.50526,
+          "avg_turns": 5.505258344764518,
           "max_turns": 7,
           "initial_guess": "1234"
         }
@@ -451,55 +451,55 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 6.14077,
+          "avg_turns": 6.140769073150741,
           "max_turns": 8,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.14077,
+          "avg_turns": 6.140769073150741,
           "max_turns": 8,
           "initial_guess": "1234"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 6.41773,
+          "avg_turns": 6.41772762345679,
           "max_turns": 8,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.41773,
+          "avg_turns": 6.41772762345679,
           "max_turns": 8,
           "initial_guess": "1234"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.72228,
+          "avg_turns": 6.72227863170057,
           "max_turns": 9,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.72228,
+          "avg_turns": 6.72227863170057,
           "max_turns": 9,
           "initial_guess": "1234"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 7.00141,
+          "avg_turns": 7.001405664306539,
           "max_turns": 9,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 7.00141,
+          "avg_turns": 7.001405664306539,
           "max_turns": 9,
           "initial_guess": "1234"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 7.28109,
+          "avg_turns": 7.281086419753087,
           "max_turns": 10,
           "initial_guess": "1234"
         },
@@ -525,12 +525,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 3.40741,
+          "avg_turns": 3.4074074074074074,
           "max_turns": 4,
           "initial_guess": "11122"
         },
         "best_max": {
-          "avg_turns": 3.40741,
+          "avg_turns": 3.4074074074074074,
           "max_turns": 4,
           "initial_guess": "11122"
         }
@@ -561,48 +561,48 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 4.87719,
+          "avg_turns": 4.877186213991769,
           "max_turns": 6,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 4.87719,
+          "avg_turns": 4.877186213991769,
           "max_turns": 6,
           "initial_guess": "11223"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 5.23211,
+          "avg_turns": 5.23210567025644,
           "max_turns": 7,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 5.23211,
+          "avg_turns": 5.23210567025644,
           "max_turns": 7,
           "initial_guess": "11223"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 5.60837,
+          "avg_turns": 5.608367919921875,
           "max_turns": 7,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 5.60837,
+          "avg_turns": 5.608367919921875,
           "max_turns": 7,
           "initial_guess": "11223"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 5.95074,
+          "avg_turns": 5.950735829565276,
           "max_turns": 8,
           "initial_guess": "11234"
         },
         "best_max": {
-          "avg_turns": 5.95074,
+          "avg_turns": 5.950735829565276,
           "max_turns": 8,
           "initial_guess": "11234"
         }
@@ -621,24 +621,24 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 6.55469,
+          "avg_turns": 6.5546876455284355,
           "max_turns": 9,
           "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 6.55469,
+          "avg_turns": 6.5546876455284355,
           "max_turns": 9,
           "initial_guess": "12345"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 6.85874,
+          "avg_turns": 6.858736014660494,
           "max_turns": 9,
           "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 6.85874,
+          "avg_turns": 6.858736014660494,
           "max_turns": 9,
           "initial_guess": "12345"
         }
@@ -669,12 +669,12 @@
       },
       "15": {
         "best_avg": {
-          "avg_turns": 7.71176,
+          "avg_turns": 7.711759012345679,
           "max_turns": 10,
           "initial_guess": "11234"
         },
         "best_max": {
-          "avg_turns": 7.71176,
+          "avg_turns": 7.711759012345679,
           "max_turns": 10,
           "initial_guess": "11234"
         }
@@ -719,36 +719,36 @@
       },
       "5": {
         "best_avg": {
-          "avg_turns": 4.86957,
+          "avg_turns": 4.869568,
           "max_turns": 6,
           "initial_guess": "112233"
         },
         "best_max": {
-          "avg_turns": 4.86957,
+          "avg_turns": 4.869568,
           "max_turns": 6,
           "initial_guess": "112233"
         }
       },
       "6": {
         "best_avg": {
-          "avg_turns": 5.31863,
+          "avg_turns": 5.318629972565158,
           "max_turns": 7,
           "initial_guess": "111234"
         },
         "best_max": {
-          "avg_turns": 5.31863,
+          "avg_turns": 5.318629972565158,
           "max_turns": 7,
           "initial_guess": "111234"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 5.71514,
+          "avg_turns": 5.715135700260945,
           "max_turns": 8,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 5.71514,
+          "avg_turns": 5.715135700260945,
           "max_turns": 8,
           "initial_guess": "112234"
         }
@@ -767,36 +767,36 @@
       },
       "9": {
         "best_avg": {
-          "avg_turns": 6.42887,
+          "avg_turns": 6.428867927013535,
           "max_turns": 9,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 6.42887,
+          "avg_turns": 6.428867927013535,
           "max_turns": 9,
           "initial_guess": "112234"
         }
       },
       "10": {
         "best_avg": {
-          "avg_turns": 6.73719,
+          "avg_turns": 6.737187,
           "max_turns": 9,
           "initial_guess": "112345"
         },
         "best_max": {
-          "avg_turns": 6.73719,
+          "avg_turns": 6.737187,
           "max_turns": 9,
           "initial_guess": "112345"
         }
       },
       "11": {
         "best_avg": {
-          "avg_turns": 7.05633,
+          "avg_turns": 7.056325466636486,
           "max_turns": 9,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 7.05633,
+          "avg_turns": 7.056325466636486,
           "max_turns": 9,
           "initial_guess": "112234"
         }
@@ -865,12 +865,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 4.13672,
+          "avg_turns": 4.136716963877458,
           "max_turns": 5,
           "initial_guess": "1112233"
         },
         "best_max": {
-          "avg_turns": 4.13672,
+          "avg_turns": 4.136716963877458,
           "max_turns": 5,
           "initial_guess": "1112233"
         }
@@ -901,12 +901,12 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 5.80443,
+          "avg_turns": 5.804426726108825,
           "max_turns": 8,
           "initial_guess": "1122334"
         },
         "best_max": {
-          "avg_turns": 5.80443,
+          "avg_turns": 5.804426726108825,
           "max_turns": 8,
           "initial_guess": "1122334"
         }
@@ -937,12 +937,12 @@
       },
       "9": {
         "best_avg": {
-          "avg_turns": 6.9599,
+          "avg_turns": 6.959895621318056,
           "max_turns": 10,
           "initial_guess": "1122345"
         },
         "best_max": {
-          "avg_turns": 6.97099,
+          "avg_turns": 6.970989776433843,
           "max_turns": 9,
           "initial_guess": "1112234"
         }
@@ -999,12 +999,12 @@
     "8": {
       "2": {
         "best_avg": {
-          "avg_turns": 4.39844,
+          "avg_turns": 4.3984375,
           "max_turns": 6,
           "initial_guess": "11111222"
         },
         "best_max": {
-          "avg_turns": 4.39844,
+          "avg_turns": 4.3984375,
           "max_turns": 6,
           "initial_guess": "11111222"
         }
@@ -1111,12 +1111,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         }
@@ -1147,48 +1147,48 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 4.06122,
+          "avg_turns": 4.061224489795919,
           "max_turns": 5,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.06122,
+          "avg_turns": 4.061224489795919,
           "max_turns": 5,
           "initial_guess": "12"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 4.45312,
+          "avg_turns": 4.453125,
           "max_turns": 6,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.45312,
+          "avg_turns": 4.453125,
           "max_turns": 6,
           "initial_guess": "12"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 4.82716,
+          "avg_turns": 4.827160493827161,
           "max_turns": 6,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.82716,
+          "avg_turns": 4.827160493827161,
           "max_turns": 6,
           "initial_guess": "12"
         }
@@ -1207,60 +1207,60 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.56198,
+          "avg_turns": 5.56198347107438,
           "max_turns": 7,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.56198,
+          "avg_turns": 5.56198347107438,
           "max_turns": 7,
           "initial_guess": "12"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 5.92361,
+          "avg_turns": 5.923611111111111,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.92361,
+          "avg_turns": 5.923611111111111,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.27811,
+          "avg_turns": 6.27810650887574,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.27811,
+          "avg_turns": 6.27810650887574,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 6.63265,
+          "avg_turns": 6.63265306122449,
           "max_turns": 9,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.63265,
+          "avg_turns": 6.63265306122449,
           "max_turns": 9,
           "initial_guess": "12"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 6.98222,
+          "avg_turns": 6.982222222222222,
           "max_turns": 9,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.98222,
+          "avg_turns": 6.982222222222222,
           "max_turns": 9,
           "initial_guess": "12"
         }
@@ -1377,12 +1377,12 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.70774,
+          "avg_turns": 5.707738542449286,
           "max_turns": 8,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.70774,
+          "avg_turns": 5.707738542449286,
           "max_turns": 8,
           "initial_guess": "123"
         }
@@ -1401,12 +1401,12 @@
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.36732,
+          "avg_turns": 6.3673190714610834,
           "max_turns": 9,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 6.36732,
+          "avg_turns": 6.3673190714610834,
           "max_turns": 9,
           "initial_guess": "123"
         }
@@ -1425,12 +1425,12 @@
       },
       "15": {
         "best_avg": {
-          "avg_turns": 7.01689,
+          "avg_turns": 7.0168888888888885,
           "max_turns": 10,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 7.01689,
+          "avg_turns": 7.0168888888888885,
           "max_turns": 10,
           "initial_guess": "123"
         }
@@ -1451,24 +1451,24 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 3.03704,
+          "avg_turns": 3.037037037037037,
           "max_turns": 4,
           "initial_guess": "1123"
         },
         "best_max": {
-          "avg_turns": 3.03704,
+          "avg_turns": 3.037037037037037,
           "max_turns": 4,
           "initial_guess": "1123"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 3.55469,
+          "avg_turns": 3.5546875,
           "max_turns": 5,
           "initial_guess": "1123"
         },
         "best_max": {
-          "avg_turns": 3.55469,
+          "avg_turns": 3.5546875,
           "max_turns": 5,
           "initial_guess": "1123"
         }
@@ -1487,12 +1487,12 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 4.37346,
+          "avg_turns": 4.3734567901234565,
           "max_turns": 6,
           "initial_guess": "1123"
         },
         "best_max": {
-          "avg_turns": 4.37346,
+          "avg_turns": 4.3734567901234565,
           "max_turns": 6,
           "initial_guess": "1123"
         }
@@ -1523,12 +1523,12 @@
       },
       "9": {
         "best_avg": {
-          "avg_turns": 5.39994,
+          "avg_turns": 5.399939033683889,
           "max_turns": 7,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 5.39994,
+          "avg_turns": 5.399939033683889,
           "max_turns": 7,
           "initial_guess": "1234"
         }
@@ -1571,12 +1571,12 @@
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.70271,
+          "avg_turns": 6.702706487868072,
           "max_turns": 9,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.70271,
+          "avg_turns": 6.702706487868072,
           "max_turns": 9,
           "initial_guess": "1234"
         }
@@ -1595,12 +1595,12 @@
       },
       "15": {
         "best_avg": {
-          "avg_turns": 7.35627,
+          "avg_turns": 7.3562666666666665,
           "max_turns": 10,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 7.35627,
+          "avg_turns": 7.3562666666666665,
           "max_turns": 10,
           "initial_guess": "1234"
         }
@@ -1662,7 +1662,7 @@
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 4.83218,
+          "avg_turns": 4.832175925925926,
           "max_turns": 6,
           "initial_guess": "11122"
         }
@@ -1717,12 +1717,12 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 6.5941,
+          "avg_turns": 6.594097521903,
           "max_turns": 9,
           "initial_guess": "11234"
         },
         "best_max": {
-          "avg_turns": 6.5941,
+          "avg_turns": 6.594097521903,
           "max_turns": 9,
           "initial_guess": "11234"
         }
@@ -1753,12 +1753,12 @@
       },
       "14": {
         "best_avg": {
-          "avg_turns": 7.60139,
+          "avg_turns": 7.601386327125603,
           "max_turns": 11,
           "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 7.60139,
+          "avg_turns": 7.601386327125603,
           "max_turns": 11,
           "initial_guess": "12345"
         }
@@ -1803,12 +1803,12 @@
       },
       "4": {
         "best_avg": {
-          "avg_turns": 4.26758,
+          "avg_turns": 4.267578125,
           "max_turns": 6,
           "initial_guess": "111223"
         },
         "best_max": {
-          "avg_turns": 4.26758,
+          "avg_turns": 4.267578125,
           "max_turns": 6,
           "initial_guess": "111223"
         }
@@ -1839,12 +1839,12 @@
       },
       "7": {
         "best_avg": {
-          "avg_turns": 5.64293,
+          "avg_turns": 5.642929391665038,
           "max_turns": 9,
           "initial_guess": "112233"
         },
         "best_max": {
-          "avg_turns": 5.6554,
+          "avg_turns": 5.655398685921682,
           "max_turns": 8,
           "initial_guess": "112234"
         }
@@ -1887,24 +1887,24 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 7.09345,
+          "avg_turns": 7.093448094646472,
           "max_turns": 10,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 7.09345,
+          "avg_turns": 7.093448094646472,
           "max_turns": 10,
           "initial_guess": "112234"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 7.44254,
+          "avg_turns": 7.4425378702632035,
           "max_turns": 11,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 7.44254,
+          "avg_turns": 7.4425378702632035,
           "max_turns": 11,
           "initial_guess": "112234"
         }
@@ -1973,12 +1973,12 @@
       },
       "4": {
         "best_avg": {
-          "avg_turns": 4.67627,
+          "avg_turns": 4.67626953125,
           "max_turns": 7,
           "initial_guess": "1112223"
         },
         "best_max": {
-          "avg_turns": 4.67627,
+          "avg_turns": 4.67626953125,
           "max_turns": 7,
           "initial_guess": "1112223"
         }
@@ -1997,19 +1997,19 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 5.72532,
+          "avg_turns": 5.725315786465478,
           "max_turns": 9,
           "initial_guess": "1112233"
         },
         "best_max": {
-          "avg_turns": 5.72532,
+          "avg_turns": 5.725315786465478,
           "max_turns": 9,
           "initial_guess": "1112233"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 6.16079,
+          "avg_turns": 6.160788204137489,
           "max_turns": 10,
           "initial_guess": "1112233"
         },
@@ -2021,24 +2021,24 @@
       },
       "8": {
         "best_avg": {
-          "avg_turns": 6.55263,
+          "avg_turns": 6.5526251792907715,
           "max_turns": 10,
           "initial_guess": "1122334"
         },
         "best_max": {
-          "avg_turns": 6.55263,
+          "avg_turns": 6.5526251792907715,
           "max_turns": 10,
           "initial_guess": "1122334"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 6.92787,
+          "avg_turns": 6.927865307092729,
           "max_turns": 11,
           "initial_guess": "1122334"
         },
         "best_max": {
-          "avg_turns": 6.92787,
+          "avg_turns": 6.927865307092729,
           "max_turns": 11,
           "initial_guess": "1122334"
         }
@@ -2095,12 +2095,12 @@
     "8": {
       "2": {
         "best_avg": {
-          "avg_turns": 4.38672,
+          "avg_turns": 4.38671875,
           "max_turns": 6,
           "initial_guess": "11112222"
         },
         "best_max": {
-          "avg_turns": 4.38672,
+          "avg_turns": 4.38671875,
           "max_turns": 6,
           "initial_guess": "11112222"
         }
@@ -2119,12 +2119,12 @@
       },
       "4": {
         "best_avg": {
-          "avg_turns": 5.13199,
+          "avg_turns": 5.131988525390625,
           "max_turns": 7,
           "initial_guess": "11122233"
         },
         "best_max": {
-          "avg_turns": 5.13199,
+          "avg_turns": 5.131988525390625,
           "max_turns": 7,
           "initial_guess": "11122233"
         }
@@ -2207,12 +2207,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         }
@@ -2243,24 +2243,24 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 4.04082,
+          "avg_turns": 4.040816326530612,
           "max_turns": 5,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.04082,
+          "avg_turns": 4.040816326530612,
           "max_turns": 5,
           "initial_guess": "12"
         }
@@ -2279,12 +2279,12 @@
       },
       "9": {
         "best_avg": {
-          "avg_turns": 4.79012,
+          "avg_turns": 4.790123456790123,
           "max_turns": 6,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.79012,
+          "avg_turns": 4.790123456790123,
           "max_turns": 6,
           "initial_guess": "12"
         }
@@ -2303,60 +2303,60 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.5124,
+          "avg_turns": 5.512396694214876,
           "max_turns": 7,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.5124,
+          "avg_turns": 5.512396694214876,
           "max_turns": 7,
           "initial_guess": "12"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 5.88194,
+          "avg_turns": 5.881944444444445,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.88194,
+          "avg_turns": 5.881944444444445,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.21893,
+          "avg_turns": 6.218934911242603,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.21893,
+          "avg_turns": 6.218934911242603,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 6.58163,
+          "avg_turns": 6.581632653061225,
           "max_turns": 9,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.58163,
+          "avg_turns": 6.581632653061225,
           "max_turns": 9,
           "initial_guess": "12"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 6.91556,
+          "avg_turns": 6.915555555555556,
           "max_turns": 9,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.91556,
+          "avg_turns": 6.915555555555556,
           "max_turns": 9,
           "initial_guess": "12"
         }
@@ -2377,156 +2377,156 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 2.7037,
+          "avg_turns": 2.7037037037037037,
           "max_turns": 4,
           "initial_guess": "112"
         },
         "best_max": {
-          "avg_turns": 2.7037,
+          "avg_turns": 2.7037037037037037,
           "max_turns": 4,
           "initial_guess": "112"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 3.23438,
+          "avg_turns": 3.234375,
           "max_turns": 4,
           "initial_guess": "112"
         },
         "best_max": {
-          "avg_turns": 3.23438,
+          "avg_turns": 3.234375,
           "max_turns": 4,
           "initial_guess": "112"
         }
       },
       "5": {
         "best_avg": {
-          "avg_turns": 3.632,
-          "max_turns": 5,
-          "initial_guess": "112"
-        },
-        "best_max": {
-          "avg_turns": 3.632,
-          "max_turns": 5,
-          "initial_guess": "112"
-        }
-      },
-      "6": {
-        "best_avg": {
-          "avg_turns": 3.97685,
+          "avg_turns": 3.624,
           "max_turns": 5,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 3.97685,
+          "avg_turns": 3.624,
+          "max_turns": 5,
+          "initial_guess": "123"
+        }
+      },
+      "6": {
+        "best_avg": {
+          "avg_turns": 3.9768518518518516,
+          "max_turns": 5,
+          "initial_guess": "123"
+        },
+        "best_max": {
+          "avg_turns": 3.9768518518518516,
           "max_turns": 5,
           "initial_guess": "123"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 4.34111,
+          "avg_turns": 4.341107871720117,
           "max_turns": 6,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 4.34111,
+          "avg_turns": 4.341107871720117,
           "max_turns": 6,
           "initial_guess": "123"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 4.69336,
+          "avg_turns": 4.689453125,
           "max_turns": 6,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 4.69336,
+          "avg_turns": 4.689453125,
           "max_turns": 6,
           "initial_guess": "123"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 5.00549,
+          "avg_turns": 5.005486968449931,
           "max_turns": 7,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.00549,
+          "avg_turns": 5.005486968449931,
           "max_turns": 7,
           "initial_guess": "123"
         }
       },
       "10": {
         "best_avg": {
-          "avg_turns": 5.392,
+          "avg_turns": 5.393,
           "max_turns": 7,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.392,
+          "avg_turns": 5.393,
           "max_turns": 7,
           "initial_guess": "123"
         }
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.69947,
+          "avg_turns": 5.696468820435762,
           "max_turns": 7,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.69947,
+          "avg_turns": 5.696468820435762,
           "max_turns": 7,
           "initial_guess": "123"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 5.98322,
+          "avg_turns": 5.983217592592593,
           "max_turns": 8,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.98322,
+          "avg_turns": 5.983217592592593,
           "max_turns": 8,
           "initial_guess": "123"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.30769,
+          "avg_turns": 6.318161128812016,
           "max_turns": 8,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 6.30769,
+          "avg_turns": 6.318161128812016,
           "max_turns": 8,
           "initial_guess": "123"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 6.60168,
+          "avg_turns": 6.600218658892128,
           "max_turns": 8,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 6.60168,
+          "avg_turns": 6.600218658892128,
           "max_turns": 8,
           "initial_guess": "123"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 6.87378,
+          "avg_turns": 6.873481481481481,
           "max_turns": 9,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 6.87378,
+          "avg_turns": 6.873481481481481,
           "max_turns": 9,
           "initial_guess": "123"
         }
@@ -2547,24 +2547,24 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 3.03704,
+          "avg_turns": 3.037037037037037,
           "max_turns": 4,
           "initial_guess": "1123"
         },
         "best_max": {
-          "avg_turns": 3.03704,
+          "avg_turns": 3.037037037037037,
           "max_turns": 4,
           "initial_guess": "1123"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 3.57812,
+          "avg_turns": 3.578125,
           "max_turns": 4,
           "initial_guess": "1123"
         },
         "best_max": {
-          "avg_turns": 3.57812,
+          "avg_turns": 3.578125,
           "max_turns": 4,
           "initial_guess": "1123"
         }
@@ -2583,55 +2583,55 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 4.39506,
+          "avg_turns": 4.395061728395062,
           "max_turns": 6,
           "initial_guess": "1123"
         },
         "best_max": {
-          "avg_turns": 4.44753,
+          "avg_turns": 4.447530864197531,
           "max_turns": 5,
           "initial_guess": "1122"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 4.75302,
+          "avg_turns": 4.751770095793419,
           "max_turns": 6,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 4.75302,
+          "avg_turns": 4.751770095793419,
           "max_turns": 6,
           "initial_guess": "1234"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 5.05981,
+          "avg_turns": 5.059814453125,
           "max_turns": 7,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 5.05981,
+          "avg_turns": 5.059814453125,
           "max_turns": 7,
           "initial_guess": "1234"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 5.33958,
+          "avg_turns": 5.339277549154092,
           "max_turns": 7,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 5.33958,
+          "avg_turns": 5.339277549154092,
           "max_turns": 7,
           "initial_guess": "1234"
         }
       },
       "10": {
         "best_avg": {
-          "avg_turns": 5.6453,
+          "avg_turns": 5.6442,
           "max_turns": 8,
           "initial_guess": "1234"
         },
@@ -2643,60 +2643,60 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.93559,
+          "avg_turns": 5.935045420394782,
           "max_turns": 8,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 5.93559,
+          "avg_turns": 5.935045420394782,
           "max_turns": 8,
           "initial_guess": "1234"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 6.22444,
+          "avg_turns": 6.224054783950617,
           "max_turns": 8,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.22444,
+          "avg_turns": 6.224054783950617,
           "max_turns": 8,
           "initial_guess": "1234"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.4892,
+          "avg_turns": 6.489268583032807,
           "max_turns": 9,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.4892,
+          "avg_turns": 6.489268583032807,
           "max_turns": 9,
           "initial_guess": "1234"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 6.764,
+          "avg_turns": 6.76423885880883,
           "max_turns": 9,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.764,
+          "avg_turns": 6.76423885880883,
           "max_turns": 9,
           "initial_guess": "1234"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 7.02254,
+          "avg_turns": 7.02241975308642,
           "max_turns": 9,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 7.02254,
+          "avg_turns": 7.02241975308642,
           "max_turns": 9,
           "initial_guess": "1234"
         }
@@ -2717,12 +2717,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 3.35802,
+          "avg_turns": 3.3580246913580245,
           "max_turns": 4,
           "initial_guess": "11123"
         },
         "best_max": {
-          "avg_turns": 3.35802,
+          "avg_turns": 3.3580246913580245,
           "max_turns": 4,
           "initial_guess": "11123"
         }
@@ -2741,133 +2741,133 @@
       },
       "5": {
         "best_avg": {
-          "avg_turns": 4.36928,
+          "avg_turns": 4.36896,
           "max_turns": 6,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 4.36928,
+          "avg_turns": 4.36896,
           "max_turns": 6,
           "initial_guess": "11223"
         }
       },
       "6": {
         "best_avg": {
-          "avg_turns": 4.77585,
+          "avg_turns": 4.775462962962963,
           "max_turns": 6,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 4.77585,
+          "avg_turns": 4.775462962962963,
           "max_turns": 6,
           "initial_guess": "11223"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 5.15214,
+          "avg_turns": 5.151841494615339,
           "max_turns": 7,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 5.15214,
+          "avg_turns": 5.151841494615339,
           "max_turns": 7,
           "initial_guess": "11223"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 5.49973,
+          "avg_turns": 5.499267578125,
           "max_turns": 7,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 5.49973,
+          "avg_turns": 5.499267578125,
           "max_turns": 7,
           "initial_guess": "11223"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 5.8168,
+          "avg_turns": 5.81616962183949,
           "max_turns": 8,
           "initial_guess": "11234"
         },
         "best_max": {
-          "avg_turns": 5.8168,
+          "avg_turns": 5.81616962183949,
           "max_turns": 8,
           "initial_guess": "11234"
         }
       },
       "10": {
         "best_avg": {
-          "avg_turns": 6.11522,
+          "avg_turns": 6.11497,
           "max_turns": 8,
           "initial_guess": "11234"
         },
         "best_max": {
-          "avg_turns": 6.11522,
+          "avg_turns": 6.11497,
           "max_turns": 8,
           "initial_guess": "11234"
         }
       },
       "11": {
         "best_avg": {
-          "avg_turns": 6.53957,
-          "max_turns": 9,
-          "initial_guess": "11223"
-        },
-        "best_max": {
-          "avg_turns": 6.53957,
-          "max_turns": 9,
-          "initial_guess": "11223"
-        }
-      },
-      "12": {
-        "best_avg": {
-          "avg_turns": 6.86156,
+          "avg_turns": 6.406970462772662,
           "max_turns": 9,
           "initial_guess": "11234"
         },
         "best_max": {
-          "avg_turns": 6.86156,
+          "avg_turns": 6.406970462772662,
+          "max_turns": 9,
+          "initial_guess": "11234"
+        }
+      },
+      "12": {
+        "best_avg": {
+          "avg_turns": 6.686479230967078,
+          "max_turns": 9,
+          "initial_guess": "11234"
+        },
+        "best_max": {
+          "avg_turns": 6.686479230967078,
           "max_turns": 9,
           "initial_guess": "11234"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 7.25037,
-          "max_turns": 10,
+          "avg_turns": 6.9453019582917,
+          "max_turns": 9,
           "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 7.25037,
-          "max_turns": 10,
+          "avg_turns": 6.9453019582917,
+          "max_turns": 9,
           "initial_guess": "12345"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 7.74048,
+          "avg_turns": 7.203728357232106,
           "max_turns": 10,
-          "initial_guess": "11234"
+          "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 7.74048,
+          "avg_turns": 7.203728357232106,
           "max_turns": 10,
-          "initial_guess": "11234"
+          "initial_guess": "12345"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 8.15896,
+          "avg_turns": 7.4538350617283955,
           "max_turns": 11,
-          "initial_guess": "11234"
+          "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 8.15896,
-          "max_turns": 11,
+          "avg_turns": 7.474907654320988,
+          "max_turns": 10,
           "initial_guess": "11234"
         }
       }
@@ -2887,157 +2887,157 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 3.67078,
+          "avg_turns": 3.6707818930041154,
           "max_turns": 5,
           "initial_guess": "111223"
         },
         "best_max": {
-          "avg_turns": 3.67078,
+          "avg_turns": 3.6707818930041154,
           "max_turns": 5,
           "initial_guess": "111223"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 4.29199,
+          "avg_turns": 4.29150390625,
           "max_turns": 6,
           "initial_guess": "111234"
         },
         "best_max": {
-          "avg_turns": 4.29199,
+          "avg_turns": 4.29150390625,
           "max_turns": 6,
           "initial_guess": "111234"
         }
       },
       "5": {
         "best_avg": {
-          "avg_turns": 4.77741,
+          "avg_turns": 4.776896,
           "max_turns": 7,
           "initial_guess": "112233"
         },
         "best_max": {
-          "avg_turns": 4.80582,
+          "avg_turns": 4.805888,
           "max_turns": 6,
           "initial_guess": "111234"
         }
       },
       "6": {
         "best_avg": {
-          "avg_turns": 5.2117,
+          "avg_turns": 5.21141975308642,
           "max_turns": 7,
           "initial_guess": "112233"
         },
         "best_max": {
-          "avg_turns": 5.2117,
+          "avg_turns": 5.21141975308642,
           "max_turns": 7,
           "initial_guess": "112233"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 5.60399,
+          "avg_turns": 5.603422043536281,
           "max_turns": 8,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 5.60399,
+          "avg_turns": 5.603422043536281,
           "max_turns": 8,
           "initial_guess": "112234"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 5.961,
+          "avg_turns": 5.960620880126953,
           "max_turns": 8,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 5.961,
+          "avg_turns": 5.960620880126953,
           "max_turns": 8,
           "initial_guess": "112234"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 6.46503,
+          "avg_turns": 6.296326403119067,
           "max_turns": 9,
-          "initial_guess": "112233"
+          "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 6.46503,
+          "avg_turns": 6.296326403119067,
           "max_turns": 9,
-          "initial_guess": "112233"
+          "initial_guess": "112234"
         }
       },
       "10": {
         "best_avg": {
-          "avg_turns": 6.87125,
-          "max_turns": 10,
-          "initial_guess": "123456"
+          "avg_turns": 6.606117,
+          "max_turns": 9,
+          "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 6.87125,
-          "max_turns": 10,
-          "initial_guess": "123456"
+          "avg_turns": 6.606117,
+          "max_turns": 9,
+          "initial_guess": "112234"
         }
       },
       "11": {
         "best_avg": {
-          "avg_turns": 7.33447,
-          "max_turns": 11,
-          "initial_guess": "123456"
+          "avg_turns": 6.908352577190398,
+          "max_turns": 9,
+          "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 7.33447,
-          "max_turns": 11,
-          "initial_guess": "123456"
+          "avg_turns": 6.908352577190398,
+          "max_turns": 9,
+          "initial_guess": "112234"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 7.79731,
-          "max_turns": 12,
-          "initial_guess": "123456"
+          "avg_turns": 7.187384460198046,
+          "max_turns": 10,
+          "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 7.82537,
-          "max_turns": 11,
-          "initial_guess": "112345"
+          "avg_turns": 7.187384460198046,
+          "max_turns": 10,
+          "initial_guess": "112234"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 8.223055231727628,
-          "max_turns": 13,
-          "initial_guess": "123456"
+          "avg_turns": 7.450302466909298,
+          "max_turns": 10,
+          "initial_guess": "112345"
         },
         "best_max": {
-          "avg_turns": 8.232025340136724,
-          "max_turns": 12,
+          "avg_turns": 7.450302466909298,
+          "max_turns": 10,
           "initial_guess": "112345"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 8.64368322297682,
-          "max_turns": 14,
-          "initial_guess": "123456"
+          "avg_turns": 7.703662483319025,
+          "max_turns": 11,
+          "initial_guess": "112345"
         },
         "best_max": {
-          "avg_turns": 8.683010214706457,
-          "max_turns": 13,
+          "avg_turns": 7.703662483319025,
+          "max_turns": 11,
           "initial_guess": "112345"
         }
       },
       "15": {
         "best_avg": {
-          "avg_turns": 9.091434315500686,
-          "max_turns": 15,
-          "initial_guess": "123456"
+          "avg_turns": 7.948207758573388,
+          "max_turns": 11,
+          "initial_guess": "112345"
         },
         "best_max": {
-          "avg_turns": 9.109230090534979,
-          "max_turns": 14,
+          "avg_turns": 7.948207758573388,
+          "max_turns": 11,
           "initial_guess": "112345"
         }
       }
@@ -3045,208 +3045,208 @@
     "7": {
       "2": {
         "best_avg": {
-          "avg_turns": 3.95312,
+          "avg_turns": 3.953125,
           "max_turns": 6,
           "initial_guess": "1111222"
         },
         "best_max": {
-          "avg_turns": 3.95312,
+          "avg_turns": 3.953125,
           "max_turns": 6,
           "initial_guess": "1111222"
         }
       },
       "3": {
         "best_avg": {
-          "avg_turns": 4.03384,
+          "avg_turns": 4.033836305441244,
           "max_turns": 5,
           "initial_guess": "1112223"
         },
         "best_max": {
-          "avg_turns": 4.03384,
+          "avg_turns": 4.033836305441244,
           "max_turns": 5,
           "initial_guess": "1112223"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 4.69684,
+          "avg_turns": 4.69671630859375,
           "max_turns": 6,
           "initial_guess": "1112233"
         },
         "best_max": {
-          "avg_turns": 4.69684,
+          "avg_turns": 4.69671630859375,
           "max_turns": 6,
           "initial_guess": "1112233"
         }
       },
       "5": {
         "best_avg": {
-          "avg_turns": 5.22941,
+          "avg_turns": 5.2291328,
           "max_turns": 7,
           "initial_guess": "1112233"
         },
         "best_max": {
-          "avg_turns": 5.22941,
+          "avg_turns": 5.2291328,
           "max_turns": 7,
           "initial_guess": "1112233"
         }
       },
       "6": {
         "best_avg": {
-          "avg_turns": 5.69154,
+          "avg_turns": 5.690900777320531,
           "max_turns": 8,
           "initial_guess": "1112233"
         },
         "best_max": {
-          "avg_turns": 5.69154,
+          "avg_turns": 5.690900777320531,
           "max_turns": 8,
           "initial_guess": "1112233"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 6.19781,
+          "avg_turns": 6.098561945156477,
           "max_turns": 9,
-          "initial_guess": "1112233"
+          "initial_guess": "1122334"
         },
         "best_max": {
-          "avg_turns": 6.19781,
-          "max_turns": 9,
-          "initial_guess": "1112233"
+          "avg_turns": 6.254309732460843,
+          "max_turns": 8,
+          "initial_guess": "1234567"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 6.66242,
-          "max_turns": 10,
+          "avg_turns": 6.4766154289245605,
+          "max_turns": 9,
           "initial_guess": "1112234"
         },
         "best_max": {
-          "avg_turns": 6.66937,
+          "avg_turns": 6.4766154289245605,
           "max_turns": 9,
-          "initial_guess": "1234567"
+          "initial_guess": "1112234"
         }
       },
       "9": {
         "best_avg": {
-          "avg_turns": 7.10811,
-          "max_turns": 10,
-          "initial_guess": "1234567"
+          "avg_turns": 6.821705304801265,
+          "max_turns": 9,
+          "initial_guess": "1122334"
         },
         "best_max": {
-          "avg_turns": 7.10811,
-          "max_turns": 10,
-          "initial_guess": "1234567"
+          "avg_turns": 6.821705304801265,
+          "max_turns": 9,
+          "initial_guess": "1122334"
         }
       },
       "10": {
         "best_avg": {
-          "avg_turns": 7.5438716,
-          "max_turns": 11,
-          "initial_guess": "1234567"
+          "avg_turns": 7.1389907,
+          "max_turns": 10,
+          "initial_guess": "1122345"
         },
         "best_max": {
-          "avg_turns": 7.5438716,
-          "max_turns": 11,
-          "initial_guess": "1234567"
+          "avg_turns": 7.1389907,
+          "max_turns": 10,
+          "initial_guess": "1122345"
         }
       },
       "11": {
         "best_avg": {
-          "avg_turns": 8.000974897793014,
-          "max_turns": 12,
-          "initial_guess": "1234567"
+          "avg_turns": 7.441908627989153,
+          "max_turns": 10,
+          "initial_guess": "1122345"
         },
         "best_max": {
-          "avg_turns": 8.000974897793014,
-          "max_turns": 12,
-          "initial_guess": "1234567"
+          "avg_turns": 7.441908627989153,
+          "max_turns": 10,
+          "initial_guess": "1122345"
         }
       }
     },
     "8": {
       "2": {
         "best_avg": {
-          "avg_turns": 4.37891,
+          "avg_turns": 4.37109375,
           "max_turns": 6,
           "initial_guess": "11111222"
         },
         "best_max": {
-          "avg_turns": 4.37891,
+          "avg_turns": 4.37109375,
           "max_turns": 6,
           "initial_guess": "11111222"
         }
       },
       "3": {
         "best_avg": {
-          "avg_turns": 4.40969,
+          "avg_turns": 4.409083981100442,
           "max_turns": 6,
           "initial_guess": "11122233"
         },
         "best_max": {
-          "avg_turns": 4.40969,
+          "avg_turns": 4.409083981100442,
           "max_turns": 6,
           "initial_guess": "11122233"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 5.13513,
+          "avg_turns": 5.134490966796875,
           "max_turns": 7,
           "initial_guess": "11122233"
         },
         "best_max": {
-          "avg_turns": 5.13513,
+          "avg_turns": 5.134490966796875,
           "max_turns": 7,
           "initial_guess": "11122233"
         }
       },
       "5": {
         "best_avg": {
-          "avg_turns": 5.72334,
+          "avg_turns": 5.72229376,
           "max_turns": 8,
           "initial_guess": "11122334"
         },
         "best_max": {
-          "avg_turns": 5.72334,
+          "avg_turns": 5.72229376,
           "max_turns": 8,
           "initial_guess": "11122334"
         }
       },
       "6": {
         "best_avg": {
-          "avg_turns": 6.33774,
+          "avg_turns": 6.216487578113092,
           "max_turns": 9,
-          "initial_guess": "11112223"
+          "initial_guess": "11122334"
         },
         "best_max": {
-          "avg_turns": 6.33774,
+          "avg_turns": 6.216487578113092,
           "max_turns": 9,
-          "initial_guess": "11112223"
+          "initial_guess": "11122334"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 6.87023,
+          "avg_turns": 6.651920855550781,
           "max_turns": 10,
-          "initial_guess": "11234567"
+          "initial_guess": "11122334"
         },
         "best_max": {
-          "avg_turns": 6.87023,
-          "max_turns": 10,
+          "avg_turns": 6.728697313229025,
+          "max_turns": 9,
           "initial_guess": "11234567"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 7.292325794696808,
+          "avg_turns": 7.043456196784973,
           "max_turns": 10,
-          "initial_guess": "12345678"
+          "initial_guess": "11122334"
         },
         "best_max": {
-          "avg_turns": 7.292325794696808,
+          "avg_turns": 7.043456196784973,
           "max_turns": 10,
-          "initial_guess": "12345678"
+          "initial_guess": "11122334"
         }
       }
     }
@@ -3267,12 +3267,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 2.33333,
+          "avg_turns": 2.3333333333333335,
           "max_turns": 3,
           "initial_guess": "12"
         }
@@ -3303,24 +3303,24 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 3.66667,
+          "avg_turns": 3.6666666666666665,
           "max_turns": 5,
           "initial_guess": "12"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 4.04082,
+          "avg_turns": 4.040816326530612,
           "max_turns": 5,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.04082,
+          "avg_turns": 4.040816326530612,
           "max_turns": 5,
           "initial_guess": "12"
         }
@@ -3339,12 +3339,12 @@
       },
       "9": {
         "best_avg": {
-          "avg_turns": 4.79012,
+          "avg_turns": 4.790123456790123,
           "max_turns": 6,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 4.79012,
+          "avg_turns": 4.790123456790123,
           "max_turns": 6,
           "initial_guess": "12"
         }
@@ -3363,48 +3363,48 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.5124,
+          "avg_turns": 5.512396694214876,
           "max_turns": 7,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.5124,
+          "avg_turns": 5.512396694214876,
           "max_turns": 7,
           "initial_guess": "12"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 5.88194,
+          "avg_turns": 5.881944444444445,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 5.88194,
+          "avg_turns": 5.881944444444445,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.21893,
+          "avg_turns": 6.218934911242603,
           "max_turns": 8,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.21893,
+          "avg_turns": 6.218934911242603,
           "max_turns": 8,
           "initial_guess": "12"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 6.58673,
+          "avg_turns": 6.586734693877551,
           "max_turns": 9,
           "initial_guess": "12"
         },
         "best_max": {
-          "avg_turns": 6.58673,
+          "avg_turns": 6.586734693877551,
           "max_turns": 9,
           "initial_guess": "12"
         }
@@ -3449,12 +3449,12 @@
       },
       "4": {
         "best_avg": {
-          "avg_turns": 3.23438,
+          "avg_turns": 3.234375,
           "max_turns": 4,
           "initial_guess": "112"
         },
         "best_max": {
-          "avg_turns": 3.23438,
+          "avg_turns": 3.234375,
           "max_turns": 4,
           "initial_guess": "112"
         }
@@ -3485,12 +3485,12 @@
       },
       "7": {
         "best_avg": {
-          "avg_turns": 4.33528,
+          "avg_turns": 4.335276967930029,
           "max_turns": 6,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 4.33528,
+          "avg_turns": 4.335276967930029,
           "max_turns": 6,
           "initial_guess": "123"
         }
@@ -3533,24 +3533,24 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 5.64388,
+          "avg_turns": 5.643876784372652,
           "max_turns": 7,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.64388,
+          "avg_turns": 5.643876784372652,
           "max_turns": 7,
           "initial_guess": "123"
         }
       },
       "12": {
         "best_avg": {
-          "avg_turns": 5.93403,
+          "avg_turns": 5.934027777777778,
           "max_turns": 8,
           "initial_guess": "123"
         },
         "best_max": {
-          "avg_turns": 5.93403,
+          "avg_turns": 5.934027777777778,
           "max_turns": 8,
           "initial_guess": "123"
         }
@@ -3607,12 +3607,12 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 3.03704,
+          "avg_turns": 3.037037037037037,
           "max_turns": 4,
           "initial_guess": "1123"
         },
         "best_max": {
-          "avg_turns": 3.03704,
+          "avg_turns": 3.037037037037037,
           "max_turns": 4,
           "initial_guess": "1123"
         }
@@ -3679,12 +3679,12 @@
       },
       "9": {
         "best_avg": {
-          "avg_turns": 5.32541,
+          "avg_turns": 5.325407712238988,
           "max_turns": 7,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 5.32541,
+          "avg_turns": 5.325407712238988,
           "max_turns": 7,
           "initial_guess": "1234"
         }
@@ -3715,12 +3715,12 @@
       },
       "12": {
         "best_avg": {
-          "avg_turns": 6.18191,
+          "avg_turns": 6.181905864197531,
           "max_turns": 8,
           "initial_guess": "1234"
         },
         "best_max": {
-          "avg_turns": 6.18191,
+          "avg_turns": 6.181905864197531,
           "max_turns": 8,
           "initial_guess": "1234"
         }
@@ -3789,12 +3789,12 @@
       },
       "4": {
         "best_avg": {
-          "avg_turns": 3.88477,
+          "avg_turns": 3.884765625,
           "max_turns": 5,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 3.88477,
+          "avg_turns": 3.884765625,
           "max_turns": 5,
           "initial_guess": "11223"
         }
@@ -3825,24 +3825,24 @@
       },
       "7": {
         "best_avg": {
-          "avg_turns": 5.14143,
+          "avg_turns": 5.141429166418754,
           "max_turns": 7,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 5.14143,
+          "avg_turns": 5.141429166418754,
           "max_turns": 7,
           "initial_guess": "11223"
         }
       },
       "8": {
         "best_avg": {
-          "avg_turns": 5.48557,
+          "avg_turns": 5.485565185546875,
           "max_turns": 7,
           "initial_guess": "11223"
         },
         "best_max": {
-          "avg_turns": 5.48557,
+          "avg_turns": 5.485565185546875,
           "max_turns": 7,
           "initial_guess": "11223"
         }
@@ -3873,12 +3873,12 @@
       },
       "11": {
         "best_avg": {
-          "avg_turns": 6.38231,
+          "avg_turns": 6.382307467820753,
           "max_turns": 9,
           "initial_guess": "11234"
         },
         "best_max": {
-          "avg_turns": 6.38231,
+          "avg_turns": 6.382307467820753,
           "max_turns": 9,
           "initial_guess": "11234"
         }
@@ -3897,24 +3897,24 @@
       },
       "13": {
         "best_avg": {
-          "avg_turns": 6.90544,
+          "avg_turns": 6.905438561998206,
           "max_turns": 10,
           "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 6.90544,
+          "avg_turns": 6.905438561998206,
           "max_turns": 10,
           "initial_guess": "12345"
         }
       },
       "14": {
         "best_avg": {
-          "avg_turns": 7.15248,
+          "avg_turns": 7.152475531028738,
           "max_turns": 10,
           "initial_guess": "12345"
         },
         "best_max": {
-          "avg_turns": 7.15248,
+          "avg_turns": 7.152475531028738,
           "max_turns": 10,
           "initial_guess": "12345"
         }
@@ -3947,24 +3947,24 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 3.65844,
+          "avg_turns": 3.6584362139917697,
           "max_turns": 5,
           "initial_guess": "111223"
         },
         "best_max": {
-          "avg_turns": 3.65844,
+          "avg_turns": 3.6584362139917697,
           "max_turns": 5,
           "initial_guess": "111223"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 4.25879,
+          "avg_turns": 4.2587890625,
           "max_turns": 6,
           "initial_guess": "111223"
         },
         "best_max": {
-          "avg_turns": 4.25879,
+          "avg_turns": 4.2587890625,
           "max_turns": 6,
           "initial_guess": "111223"
         }
@@ -3983,12 +3983,12 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 5.19721,
+          "avg_turns": 5.197209362139918,
           "max_turns": 7,
           "initial_guess": "111223"
         },
         "best_max": {
-          "avg_turns": 5.19721,
+          "avg_turns": 5.197209362139918,
           "max_turns": 7,
           "initial_guess": "111223"
         }
@@ -4019,12 +4019,12 @@
       },
       "9": {
         "best_avg": {
-          "avg_turns": 6.28473,
+          "avg_turns": 6.284725867970292,
           "max_turns": 9,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 6.28473,
+          "avg_turns": 6.284725867970292,
           "max_turns": 9,
           "initial_guess": "112234"
         }
@@ -4055,12 +4055,12 @@
       },
       "12": {
         "best_avg": {
-          "avg_turns": 7.16694,
+          "avg_turns": 7.1669389387217075,
           "max_turns": 10,
           "initial_guess": "112234"
         },
         "best_max": {
-          "avg_turns": 7.16694,
+          "avg_turns": 7.1669389387217075,
           "max_turns": 10,
           "initial_guess": "112234"
         }
@@ -4117,24 +4117,24 @@
       },
       "3": {
         "best_avg": {
-          "avg_turns": 4.02698,
+          "avg_turns": 4.026977594878829,
           "max_turns": 5,
           "initial_guess": "1112223"
         },
         "best_max": {
-          "avg_turns": 4.02698,
+          "avg_turns": 4.026977594878829,
           "max_turns": 5,
           "initial_guess": "1112223"
         }
       },
       "4": {
         "best_avg": {
-          "avg_turns": 4.67383,
+          "avg_turns": 4.673828125,
           "max_turns": 6,
           "initial_guess": "1112233"
         },
         "best_max": {
-          "avg_turns": 4.67383,
+          "avg_turns": 4.673828125,
           "max_turns": 6,
           "initial_guess": "1112233"
         }
@@ -4153,12 +4153,12 @@
       },
       "6": {
         "best_avg": {
-          "avg_turns": 5.67647,
+          "avg_turns": 5.676465334933699,
           "max_turns": 8,
           "initial_guess": "1112233"
         },
         "best_max": {
-          "avg_turns": 5.67647,
+          "avg_turns": 5.676465334933699,
           "max_turns": 8,
           "initial_guess": "1112233"
         }
@@ -4251,48 +4251,48 @@
       },
       "4": {
         "best_avg": {
-          "avg_turns": 5.11107,
+          "avg_turns": 5.1110687255859375,
           "max_turns": 7,
           "initial_guess": "11122233"
         },
         "best_max": {
-          "avg_turns": 5.11107,
+          "avg_turns": 5.1110687255859375,
           "max_turns": 7,
           "initial_guess": "11122233"
         }
       },
       "5": {
         "best_avg": {
-          "avg_turns": 5.69381,
+          "avg_turns": 5.69380608,
           "max_turns": 8,
           "initial_guess": "11122334"
         },
         "best_max": {
-          "avg_turns": 5.69381,
+          "avg_turns": 5.69380608,
           "max_turns": 8,
           "initial_guess": "11122334"
         }
       },
       "6": {
         "best_avg": {
-          "avg_turns": 6.19506,
+          "avg_turns": 6.195057679850633,
           "max_turns": 9,
           "initial_guess": "11122334"
         },
         "best_max": {
-          "avg_turns": 6.19506,
+          "avg_turns": 6.195057679850633,
           "max_turns": 9,
           "initial_guess": "11122334"
         }
       },
       "7": {
         "best_avg": {
-          "avg_turns": 6.63012,
+          "avg_turns": 6.630118715286096,
           "max_turns": 10,
           "initial_guess": "11122334"
         },
         "best_max": {
-          "avg_turns": 6.63012,
+          "avg_turns": 6.630118715286096,
           "max_turns": 10,
           "initial_guess": "11122334"
         }

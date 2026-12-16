@@ -12,7 +12,7 @@ All runs have all gameplay optimizations enabled, like small fully discriminatin
 
 *Times reported are from the first system unless otherwise marked.* *Raw data is in the .json files in subdirectories here.*
 
-† *From an older version of the strategy, and not re-run yet. The latest versions are: Knuth v1, Most Parts v1, Expected Size v1, Entropy v1.*
+† *From an older version of the strategy, and not re-run yet. The latest versions are: Knuth v1, Most Parts v1, Expected Size v2, Entropy v1.*
 
 ## Average turns over all games
 
@@ -45,12 +45,12 @@ All runs have all gameplay optimizations enabled, like small fully discriminatin
 | |2c|3c|4c|5c|6c|7c|8c|9c|10c|11c|12c|13c|14c|15c|
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |2p|2.0000|2.3333|2.8125|3.2400|3.6667|4.0408|4.4375|4.7901|5.1700|5.5124|5.8819|6.2189|6.5816|6.9156|
-|3p|2.2500|2.7037|3.2344|3.6320|3.9769|4.3411|4.6934|5.0055|5.3920|5.6995|5.9832|6.3077|6.6017|6.8738|
-|4p|2.7500|3.0370|3.5781|3.9760|4.4475|4.7530|5.0598|5.3396|5.6940|5.9356|6.2244|6.4892|6.7640|7.0225|
-|5p|3.0312|3.3580|3.9062|4.3693|4.7759|5.1521|5.4997|5.8168|6.1152|6.5396|6.8616|7.2504|7.7405|8.1590|
-|6p|3.5000|3.6708|4.2920|4.8058|5.2117|5.6040|5.9610|6.4650|6.8712|7.3345|7.8254|8.2320|8.6830|9.1092|
-|7p|3.9531|4.0338|4.6968|5.2294|5.6915|6.1978|6.6694|7.1081†|7.5439†|8.0010†| | | | |
-|8p|4.3789|4.4097|5.1351|5.7233|6.3377|6.8702†|7.2923†| | | | | | | |
+|3p|2.2500|2.7037|3.2344|3.6240|3.9769|4.3411|4.6894|5.0055|5.3930|5.6965|5.9832|6.3182|6.6002|6.8735|
+|4p|2.7500|3.0370|3.5781|3.9760|4.4475|4.7518|5.0598|5.3393|5.6940|5.9351|6.2241|6.4893|6.7642|7.0224|
+|5p|3.0312|3.3580|3.9062|4.3690|4.7755|5.1518|5.4993|5.8162|6.1150|6.4070|6.6865|6.9453|7.2037|7.4749|
+|6p|3.5000|3.6708|4.2915|4.8059|5.2114|5.6034|5.9606|6.2963|6.6061|6.9084|7.1874|7.4503|7.7037|7.9482|
+|7p|3.9531|4.0338|4.6967|5.2291|5.6909|6.2543|6.4766|6.8217|7.1390|7.4419| | | | |
+|8p|4.3711|4.4091|5.1345|5.7223|6.2165|6.7287|7.0435| | | | | | | |
 
 ### Entropy
 
@@ -97,10 +97,10 @@ All runs have all gameplay optimizations enabled, like small fully discriminatin
 |2p|3|3|4|4|5|5|6|6|7|7|8|8|9|9|
 |3p|3|4|4|5|5|6|6|7|7|7|8|8|8|9|
 |4p|4|4|4|5|5|6|7|7|7|8|8|9|9|9|
-|5p|4|4|5|6|6|7|7|8|8|9|9|10|10|11|
-|6p|5|5|6|6|7|8|8|9|10|11|11|12|13|14|
-|7p|6|5|6|7|8|9|9|10†|11†|12†| | | | |
-|8p|6|6|7|8|9|10†|10†| | | | | | | |
+|5p|4|4|5|6|6|7|7|8|8|9|9|9|10|10|
+|6p|5|5|6|6|7|8|8|9|9|9|10|10|11|11|
+|7p|6|5|6|7|8|8|9|9|10|10| | | | |
+|8p|6|6|7|8|9|9|10| | | | | | | |
 
 ### Entropy
 
@@ -144,13 +144,13 @@ All runs have all gameplay optimizations enabled, like small fully discriminatin
 
 | |2c|3c|4c|5c|6c|7c|8c|9c|10c|11c|12c|13c|14c|15c|
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|2p|12µs<sup>(3)</sup>|19µs<sup>(3)</sup>|16µs<sup>(3)</sup>|9µs<sup>(3)</sup>|27µs<sup>(3)</sup>|39µs<sup>(3)</sup>|52µs<sup>(3)</sup>|86µs<sup>(3)</sup>|133µs<sup>(3)</sup>|179µs<sup>(3)</sup>|271µs<sup>(3)</sup>|370µs<sup>(3)</sup>|536µs<sup>(3)</sup>|689µs<sup>(3)</sup>|
-|3p|10µs<sup>(3)</sup>|9µs<sup>(3)</sup>|41µs<sup>(3)</sup>|82µs<sup>(3)</sup>|293µs<sup>(3)</sup>|335µs<sup>(3)</sup>|5.8ms|1.1ms<sup>(3)</sup>|1.4ms<sup>(3)</sup>|4.8ms|7.8ms|5.0ms|8.1ms|9.5ms|
-|4p|19µs<sup>(3)</sup>|51µs<sup>(3)</sup>|173µs<sup>(3)</sup>|1.3ms<sup>(3)</sup>|2.8ms<sup>(3)</sup>|6.7ms|6.6ms|6.5ms|11ms|10ms|17ms|23ms|32ms|49ms|
-|5p|24µs<sup>(3)</sup>|283µs<sup>(3)</sup>|3.3ms|4.3ms|4.9ms|7.9ms|14ms|43ms|105ms|267ms|636ms|1.499s|1.778s|2.561s|
-|6p|66µs<sup>(3)</sup>|2.3ms<sup>(3)</sup>|6.3ms|6.9ms|23ms|89ms|381ms|979ms|3.549s|6.686s|12.863s|26.844s|56.962s|125s|
-|7p|229µs<sup>(3)</sup>|4.4ms|9.5ms|47ms|421ms|1.976s|21.011s|122s<sup>(2)</sup>†|344s<sup>(2)</sup>†|802s<sup>(2)</sup>†| | | | |
-|8p|3.4ms|4.5ms|38ms|920ms|12.627s|184s<sup>(2)</sup>†|1,538s<sup>(2)</sup>†| | | | | | | |
+|2p|2µs<sup>(3)</sup>|3µs<sup>(3)</sup>|6µs<sup>(3)</sup>|9µs<sup>(3)</sup>|15µs<sup>(3)</sup>|23µs<sup>(3)</sup>|43µs<sup>(3)</sup>|63µs<sup>(3)</sup>|94µs<sup>(3)</sup>|139µs<sup>(3)</sup>|200µs<sup>(3)</sup>|314µs<sup>(3)</sup>|462µs<sup>(3)</sup>|633µs<sup>(3)</sup>|
+|3p|2µs<sup>(3)</sup>|6µs<sup>(3)</sup>|17µs<sup>(3)</sup>|44µs<sup>(3)</sup>|154µs<sup>(3)</sup>|212µs<sup>(3)</sup>|394µs<sup>(3)</sup>|731µs<sup>(3)</sup>|1.1ms<sup>(3)</sup>|1.5ms<sup>(3)</sup>|2.2ms<sup>(3)</sup>|3.1ms<sup>(3)</sup>|4.1ms<sup>(3)</sup>|4.9ms|
+|4p|6µs<sup>(3)</sup>|24µs<sup>(3)</sup>|122µs<sup>(3)</sup>|746µs<sup>(3)</sup>|1.7ms<sup>(3)</sup>|3.2ms|3.8ms|4.5ms|10ms|8.1ms|14ms|21ms|29ms|45ms|
+|5p|12µs<sup>(3)</sup>|161µs<sup>(3)</sup>|2.4ms|2.9ms|3.6ms|6.8ms|12ms|72ms|103ms|256ms|612ms|1.421s|2.179s|2.910s|
+|6p|42µs<sup>(3)</sup>|1.3ms<sup>(3)</sup>|3.6ms|5.8ms|21ms|90ms|389ms|1.308s|3.352s|9.776s|26.907s|77.114s|175s|365s|
+|7p|133µs<sup>(3)</sup>|3.4ms|6.8ms|41ms|426ms|3.489s|12.704s|89.963s|399s|1,448s| | | | |
+|8p|722µs<sup>(3)</sup>|3.8ms|36ms|904ms|14.446s|183s|989s| | | | | | | |
 
 ### Entropy
 
@@ -197,12 +197,12 @@ These were determined by running all unique initial guesses and selecting the on
 | |2c|3c|4c|5c|6c|7c|8c|9c|10c|11c|12c|13c|14c|15c|
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |2p|12|12|12|12|12|12|12|12|12|12|12|12|12|12|
-|3p|112|112|112|112|123|123|123|123|123|123|123|123|123|123|
+|3p|112|112|112|123|123|123|123|123|123|123|123|123|123|123|
 |4p|1112|1123|1123|1123|1122|1234|1234|1234|1123|1234|1234|1234|1234|1234|
-|5p|11122|11123|11223|11223|11223|11223|11223|11234|11234|11223|11234|12345|11234|11234|
-|6p|111122|111223|111234|111234|112233|112234|112234|112233|123456|123456|112345|112345|112345|112345|
-|7p|1111222|1112223|1112233|1112233|1112233|1112233|1234567|1234567†|1234567†|1234567†| | | | |
-|8p|11111222|11122233|11122233|11122334|11112223|11234567†|12345678†| | | | | | | |
+|5p|11122|11123|11223|11223|11223|11223|11223|11234|11234|11234|11234|12345|12345|11234|
+|6p|111122|111223|111234|111234|112233|112234|112234|112234|112234|112234|112234|112345|112345|112345|
+|7p|1111222|1112223|1112233|1112233|1112233|1234567|1112234|1122334|1122345|1122345| | | | |
+|8p|11111222|11122233|11122233|11122334|11122334|11234567|11122334| | | | | | | |
 
 ### Entropy
 
@@ -247,12 +247,12 @@ These were determined by running all unique initial guesses and selecting the on
 | |2c|3c|4c|5c|6c|7c|8c|9c|10c|11c|12c|13c|14c|15c|
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |2p|8<sup>(3)</sup>|37<sup>(3)</sup>|237<sup>(3)</sup>|729<sup>(3)</sup>|2,142<sup>(3)</sup>|4,759<sup>(3)</sup>|9,888<sup>(3)</sup>|17,951<sup>(3)</sup>|31,511<sup>(3)</sup>|50,705<sup>(3)</sup>|80,215<sup>(3)</sup>|119,229<sup>(3)</sup>|175,652<sup>(3)</sup>|246,819<sup>(3)</sup>|
-|3p|27<sup>(3)</sup>|348<sup>(3)</sup>|4,108<sup>(3)</sup>|18,762<sup>(3)</sup>|80,030<sup>(3)</sup>|80,143<sup>(3)</sup>|645,654|256,571<sup>(3)</sup>|360,309<sup>(3)</sup>|6,120,529|11,164,205|19,602,641|32,673,475|52,519,289|
-|4p|295<sup>(3)</sup>|5,478<sup>(3)</sup>|65,813<sup>(3)</sup>|427,113<sup>(3)</sup>|997,726<sup>(3)</sup>|13,943,407|45,652,480|129,723,306|339,204,689|782,091,005|1,689,882,163|3,435,613,183|6,639,130,529|12,168,202,360|
-|5p|1,146<sup>(3)</sup>|59,842<sup>(3)</sup>|1,705,150|19,655,689|145,002,496|788,677,783|3,358,602,869|12,111,253,903|37,711,653,297|108,629,719,737|279,857,499,313|678,186,317,197|83,320,978,338|127,159,880,291|
-|6p|6,315<sup>(3)</sup>|630,734<sup>(3)</sup>|32,432,560|592,871,529|6,188,149,187|44,610,788,824|246,812,861,651|275,708,427,535|1,504,549,849,624|2,863,387,679,682|4,262,149,789,918|7,865,731,904,423|13,464,528,036,793|23,321,531,102,914|
-|7p|30,505<sup>(3)</sup>|8,279,821|629,713,290|17,524,870,209|260,398,373,052|1,092,172,939,382|17,016,283,283,955|66,068,747,261,859†|184,234,347,122,086†|411,275,065,012,046†| | | | |
-|8p|156,400|88,589,231|11,891,779,695|511,534,385,555|6,886,477,705,836|138,534,093,924,209†|1,240,207,360,811,578†| | | | | | | |
+|3p|27<sup>(3)</sup>|348<sup>(3)</sup>|4,108<sup>(3)</sup>|17,674<sup>(3)</sup>|80,030<sup>(3)</sup>|80,143<sup>(3)</sup>|141,362<sup>(3)</sup>|256,571<sup>(3)</sup>|362,184<sup>(3)</sup>|531,949<sup>(3)</sup>|777,772<sup>(3)</sup>|1,039,587<sup>(3)</sup>|1,402,552<sup>(3)</sup>|52,519,288|
+|4p|295<sup>(3)</sup>|5,478<sup>(3)</sup>|65,813<sup>(3)</sup>|427,113<sup>(3)</sup>|997,726<sup>(3)</sup>|13,943,404|45,677,076|129,723,304|339,344,735|781,856,842|1,690,732,272|3,436,584,264|6,641,090,024|12,168,809,949|
+|5p|1,146<sup>(3)</sup>|59,842<sup>(3)</sup>|1,705,150|19,655,697|144,971,373|788,677,774|3,358,439,054|12,110,309,469|37,713,752,832|105,385,961,088|269,479,400,565|637,390,367,026|252,231,280,235|309,274,674,758|
+|6p|6,315<sup>(3)</sup>|630,734<sup>(3)</sup>|32,432,558|593,059,028|6,188,382,491|44,614,553,596|246,827,803,395|472,288,750,002|1,446,677,025,588|4,641,019,262,377|12,407,144,554,517|37,127,722,647,437|83,430,248,174,302|166,468,549,726,783|
+|7p|30,505<sup>(3)</sup>|8,279,821|630,139,240|17,525,104,624|260,402,291,976|2,484,548,486,547|9,253,883,397,798|45,590,261,439,944|209,936,726,104,677|774,527,150,475,314| | | | |
+|8p|153,087<sup>(3)</sup>|88,602,355|11,896,563,979|511,490,246,876|8,988,402,355,128|135,082,046,078,960|721,417,811,599,541| | | | | | | |
 
 ### Entropy
 
@@ -276,7 +276,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|2.0000 |3 |11µs |12 |8 |
 |Most Parts|CPU Faster|2.0000 |3 |11µs |12 |8 |
-|Expected Size|CPU Faster|2.0000 |3 |12µs |12 |8 |
+|Expected Size|CPU Faster|2.0000 |3 |2µs |12 |8 |
 |Entropy|CPU Faster|2.0000 |3 |1µs |12 |8 |
 
 ### 2p3c
@@ -285,7 +285,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|2.3333 |3 |2µs |12 |37 |
 |Most Parts|CPU Faster|2.3333 |3 |11µs |12 |37 |
-|Expected Size|CPU Faster|2.3333 |3 |19µs |12 |37 |
+|Expected Size|CPU Faster|2.3333 |3 |3µs |12 |37 |
 |Entropy|CPU Faster|2.3333 |3 |2µs |12 |37 |
 
 ### 2p4c
@@ -294,7 +294,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|2.8125 |4 |14µs |12 |237 |
 |Most Parts|CPU Faster|2.8125 |4 |19µs |12 |237 |
-|Expected Size|CPU Faster|2.8125 |4 |16µs |12 |237 |
+|Expected Size|CPU Faster|2.8125 |4 |6µs |12 |237 |
 |Entropy|CPU Faster|2.8125 |4 |6µs |12 |237 |
 
 ### 2p5c
@@ -312,7 +312,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.6667 |5 |22µs |12 |2,224 |
 |Most Parts|CPU Faster|3.6667 |5 |15µs |12 |2,224 |
-|Expected Size|CPU Faster|3.6667 |5 |27µs |12 |2,142 |
+|Expected Size|CPU Faster|3.6667 |5 |15µs |12 |2,142 |
 |Entropy|CPU Faster|3.6667 |5 |19µs |12 |2,142 |
 
 ### 2p7c
@@ -321,7 +321,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.1224 |6 |34µs |12 |5,209 |
 |Most Parts|CPU Faster|4.0612 |5 |30µs |12 |4,994 |
-|Expected Size|CPU Faster|4.0408 |5 |39µs |12 |4,759 |
+|Expected Size|CPU Faster|4.0408 |5 |23µs |12 |4,759 |
 |Entropy|CPU Faster|4.0408 |5 |32µs |12 |4,759 |
 
 ### 2p8c
@@ -330,7 +330,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.4531 |6 |54µs |12 |10,197 |
 |Most Parts|CPU Faster|4.4531 |6 |37µs |12 |10,197 |
-|Expected Size|CPU Faster|4.4375 |6 |52µs |12 |9,888 |
+|Expected Size|CPU Faster|4.4375 |6 |43µs |12 |9,888 |
 |Entropy|CPU Faster|4.4375 |6 |56µs |12 |9,888 |
 
 ### 2p9c
@@ -339,7 +339,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.8642 |7 |108µs |12 |19,066 |
 |Most Parts|CPU Faster|4.8272 |6 |44µs |12 |18,723 |
-|Expected Size|CPU Faster|4.7901 |6 |86µs |12 |17,951 |
+|Expected Size|CPU Faster|4.7901 |6 |63µs |12 |17,951 |
 |Entropy|CPU Faster|4.7901 |6 |80µs |12 |17,951 |
 
 ### 2p10c
@@ -348,7 +348,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|5.2000 |7 |136µs |12 |32,324 |
 |Most Parts|CPU Faster|5.2000 |7 |81µs |12 |32,324 |
-|Expected Size|CPU Faster|5.1700 |7 |133µs |12 |31,511 |
+|Expected Size|CPU Faster|5.1700 |7 |94µs |12 |31,511 |
 |Entropy|CPU Faster|5.1700 |7 |124µs |12 |31,511 |
 
 ### 2p11c
@@ -357,7 +357,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|5.5868 |8 |205µs |12 |53,071 |
 |Most Parts|CPU Faster|5.5620 |7 |113µs |12 |52,568 |
-|Expected Size|CPU Faster|5.5124 |7 |179µs |12 |50,705 |
+|Expected Size|CPU Faster|5.5124 |7 |139µs |12 |50,705 |
 |Entropy|CPU Faster|5.5124 |7 |178µs |12 |50,705 |
 
 ### 2p12c
@@ -366,7 +366,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|5.9236 |8 |295µs |12 |81,989 |
 |Most Parts|CPU Faster|5.9236 |8 |138µs |12 |81,989 |
-|Expected Size|CPU Faster|5.8819 |8 |271µs |12 |80,215 |
+|Expected Size|CPU Faster|5.8819 |8 |200µs |12 |80,215 |
 |Entropy|CPU Faster|5.8819 |8 |267µs |12 |80,215 |
 
 ### 2p13c
@@ -375,7 +375,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|6.2959 |9 |426µs |12 |123,696 |
 |Most Parts|CPU Faster|6.2781 |8 |208µs |12 |123,001 |
-|Expected Size|CPU Faster|6.2189 |8 |370µs |12 |119,229 |
+|Expected Size|CPU Faster|6.2189 |8 |314µs |12 |119,229 |
 |Entropy|CPU Faster|6.2189 |8 |366µs |12 |119,229 |
 
 ### 2p14c
@@ -384,7 +384,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|6.6326 |9 |582µs |12 |179,072 |
 |Most Parts|CPU Faster|6.6326 |9 |278µs |12 |179,072 |
-|Expected Size|CPU Faster|6.5816 |9 |536µs |12 |175,652 |
+|Expected Size|CPU Faster|6.5816 |9 |462µs |12 |175,652 |
 |Entropy|CPU Faster|6.5867 |9 |543µs |12 |175,653 |
 
 ### 2p15c
@@ -393,7 +393,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|6.9956 |10 |825µs |12 |254,549 |
 |Most Parts|CPU Faster|6.9822 |9 |375µs |12 |253,630 |
-|Expected Size|CPU Faster|6.9156 |9 |689µs |12 |246,819 |
+|Expected Size|CPU Faster|6.9156 |9 |633µs |12 |246,819 |
 |Entropy|CPU Faster|6.9200 |9 |668µs |12 |246,820 |
 
 ### 3p2c
@@ -402,7 +402,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|2.2500 |3 |3µs |112 |27 |
 |Most Parts|CPU Faster|2.2500 |3 |10µs |112 |27 |
-|Expected Size|CPU Faster|2.2500 |3 |10µs |112 |27 |
+|Expected Size|CPU Faster|2.2500 |3 |2µs |112 |27 |
 |Entropy|CPU Faster|2.2500 |3 |2µs |112 |27 |
 
 ### 3p3c
@@ -411,7 +411,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|2.7407 |4 |8µs |112 |349 |
 |Most Parts|CPU Faster|2.7037 |4 |14µs |112 |348 |
-|Expected Size|CPU Faster|2.7037 |4 |9µs |112 |348 |
+|Expected Size|CPU Faster|2.7037 |4 |6µs |112 |348 |
 |Entropy|CUDA|2.7037 |4 |4.1ms |112 |348 |
 
 ### 3p4c
@@ -420,7 +420,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.2656 |4 |28µs |112 |4,192 |
 |Most Parts|CPU Faster|3.2188 |4 |15µs |112 |4,116 |
-|Expected Size|CPU Faster|3.2344 |4 |41µs |112 |4,108 |
+|Expected Size|CPU Faster|3.2344 |4 |17µs |112 |4,108 |
 |Entropy|CUDA|3.2344 |4 |4.6ms |112 |4,379 |
 
 ### 3p5c
@@ -429,7 +429,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.6400 |5 |76µs |112 |18,763 |
 |Most Parts|CPU Faster|3.6240 |5 |52µs |123 |19,345 |
-|Expected Size|CPU Faster|3.6320 |5 |82µs |112 |18,762 |
+|Expected Size|CPU Faster|3.6240 |5 |44µs |123 |17,674 |
 |Entropy|CUDA|3.6240 |5 |5.1ms |123 |19,696 |
 
 ### 3p6c
@@ -438,7 +438,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.0463 |5 |286µs |123 |79,986 |
 |Most Parts|CPU Faster|3.9769 |5 |160µs |123 |79,742 |
-|Expected Size|CPU Faster|3.9769 |5 |293µs |123 |80,030 |
+|Expected Size|CPU Faster|3.9769 |5 |154µs |123 |80,030 |
 |Entropy|CUDA|3.9861 |5 |3.8ms |123 |85,102 |
 
 ### 3p7c
@@ -447,7 +447,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.4140 |6 |366µs |123 |74,958 |
 |Most Parts|CPU Faster|4.3498 |6 |204µs |123 |83,913 |
-|Expected Size|CPU Faster|4.3411 |6 |335µs |123 |80,143 |
+|Expected Size|CPU Faster|4.3411 |6 |212µs |123 |80,143 |
 |Entropy|CUDA|4.3353 |6 |6.5ms |123 |240,659 |
 
 ### 3p8c
@@ -456,7 +456,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.7871 |6 |612µs |123 |133,636 |
 |Most Parts|CPU Faster|4.7012 |6 |391µs |123 |150,733 |
-|Expected Size|CUDA|4.6934 |6 |5.8ms |123 |645,654 |
+|Expected Size|CPU Faster|4.6894 |6 |394µs |123 |141,362 |
 |Entropy|CUDA|4.6777 |6 |5.2ms |123 |648,610 |
 
 ### 3p9c
@@ -465,7 +465,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|5.1824 |7 |1.1ms |123 |223,193 |
 |Most Parts|CPU Faster|5.0316 |7 |648µs |123 |266,109 |
-|Expected Size|CPU Faster|5.0055 |7 |1.1ms |123 |256,571 |
+|Expected Size|CPU Faster|5.0055 |7 |731µs |123 |256,571 |
 |Entropy|CUDA|5.0014 |7 |5.2ms |123 |1,490,245 |
 
 ### 3p10c
@@ -474,7 +474,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|5.5050 |7 |1.5ms |123 |346,815 |
 |Most Parts|CPU Faster|5.3770 |7 |892µs |123 |402,569 |
-|Expected Size|CPU Faster|5.3920 |7 |1.4ms |123 |360,309 |
+|Expected Size|CPU Faster|5.3930 |7 |1.1ms |123 |362,184 |
 |Entropy|CUDA|5.3090 |7 |4.5ms |123 |3,066,171 |
 
 ### 3p11c
@@ -483,7 +483,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|5.8107 |7 |2.2ms |123 |507,841 |
 |Most Parts|CPU Faster|5.7077 |8 |1.3ms |123 |592,924 |
-|Expected Size|CUDA|5.6995 |7 |4.8ms |123 |6,120,529 |
+|Expected Size|CPU Faster|5.6965 |7 |1.5ms |123 |531,949 |
 |Entropy|CUDA|5.6439 |7 |4.7ms |123 |6,098,395 |
 
 ### 3p12c
@@ -492,7 +492,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|6.1291 |8 |3.1ms |123 |731,509 |
 |Most Parts|CPU Faster|6.0347 |8 |2.0ms |123 |843,306 |
-|Expected Size|CUDA|5.9832 |8 |7.8ms |123 |11,164,205 |
+|Expected Size|CPU Faster|5.9832 |8 |2.2ms |123 |777,772 |
 |Entropy|CUDA|5.9340 |8 |5.2ms |123 |11,050,237 |
 
 ### 3p13c
@@ -501,7 +501,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|6.4329 |8 |4.5ms |123 |1,016,114 |
 |Most Parts|CPU Faster|6.3673 |9 |2.6ms |123 |1,144,049 |
-|Expected Size|CUDA|6.3077 |8 |5.0ms |123 |19,602,641 |
+|Expected Size|CPU Faster|6.3182 |8 |3.1ms |123 |1,039,587 |
 |Entropy|CUDA|6.2813 |8 |5.3ms |123 |19,481,846 |
 
 ### 3p14c
@@ -510,7 +510,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|6.7085 |8 |5.8ms |123 |1,347,154 |
 |Most Parts|CPU Faster|6.6928 |9 |4.4ms |123 |1,514,892 |
-|Expected Size|CUDA|6.6017 |8 |8.1ms |123 |32,673,475 |
+|Expected Size|CPU Faster|6.6002 |8 |4.1ms |123 |1,402,552 |
 |Entropy|CUDA|6.5758 |8 |6.1ms |123 |32,610,998 |
 
 ### 3p15c
@@ -519,7 +519,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.0006 |9 |7.3ms |123 |54,072,587 |
 |Most Parts|CPU Faster|7.0169 |10 |5.2ms |123 |1,971,193 |
-|Expected Size|CUDA|6.8738 |9 |9.5ms |123 |52,519,289 |
+|Expected Size|CUDA|6.8735 |9 |4.9ms |123 |52,519,288 |
 |Entropy|CUDA|6.8495 |9 |6.2ms |123 |52,326,875 |
 
 ### 4p2c
@@ -528,7 +528,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|2.7500 |4 |9µs |1112 |295 |
 |Most Parts|CPU Faster|2.7500 |4 |6µs |1112 |295 |
-|Expected Size|CPU Faster|2.7500 |4 |19µs |1112 |295 |
+|Expected Size|CPU Faster|2.7500 |4 |6µs |1112 |295 |
 |Entropy|CPU Faster|2.7500 |4 |7µs |1112 |295 |
 
 ### 4p3c
@@ -537,7 +537,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.0741 |4 |34µs |1123 |5,481 |
 |Most Parts|CPU Faster|3.0370 |4 |29µs |1123 |5,478 |
-|Expected Size|CPU Faster|3.0370 |4 |51µs |1123 |5,478 |
+|Expected Size|CPU Faster|3.0370 |4 |24µs |1123 |5,478 |
 |Entropy|CPU Faster|3.0370 |4 |50µs |1123 |5,478 |
 
 ### 4p4c
@@ -546,7 +546,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.5898 |4 |184µs |1123 |66,391 |
 |Most Parts|CPU Faster|3.5547 |5 |120µs |1123 |74,084 |
-|Expected Size|CPU Faster|3.5781 |4 |173µs |1123 |65,813 |
+|Expected Size|CPU Faster|3.5781 |4 |122µs |1123 |65,813 |
 |Entropy|CPU Faster|3.5586 |4 |209µs |1123 |66,203 |
 
 ### 4p5c
@@ -555,7 +555,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.0336 |5 |1.3ms |1123 |444,111 |
 |Most Parts|CPU Faster|3.9568 |5 |623µs |1123 |437,780 |
-|Expected Size|CPU Faster|3.9760 |5 |1.3ms |1123 |427,113 |
+|Expected Size|CPU Faster|3.9760 |5 |746µs |1123 |427,113 |
 |Entropy|CUDA|3.9616 |5 |4.6ms |1123 |661,683 |
 
 ### 4p6c
@@ -564,7 +564,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.4761 |5 |2.7ms |1122 |994,304 |
 |Most Parts|CPU Faster|4.3735 |6 |2.2ms |1123 |1,718,355 |
-|Expected Size|CPU Faster|4.4475 |5 |2.8ms |1122 |997,726 |
+|Expected Size|CPU Faster|4.4475 |5 |1.7ms |1122 |997,726 |
 |Entropy|CUDA|4.3850 |6 |3.9ms |1123 |3,416,360 |
 
 ### 4p7c
@@ -573,7 +573,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.8367 |6 |4.4ms |1234 |14,504,604 |
 |Most Parts|CUDA|4.7430 |6 |5.6ms |1123 |14,270,384 |
-|Expected Size|CUDA|4.7530 |6 |6.7ms |1234 |13,943,407 |
+|Expected Size|CUDA|4.7518 |6 |3.2ms |1234 |13,943,404 |
 |Entropy|CUDA|4.7372 |6 |4.4ms |1123 |13,902,154 |
 
 ### 4p8c
@@ -582,7 +582,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.1831 |6 |4.5ms |1234 |47,191,496 |
 |Most Parts|CUDA|5.0874 |7 |7.5ms |1234 |47,208,015 |
-|Expected Size|CUDA|5.0598 |7 |6.6ms |1234 |45,652,480 |
+|Expected Size|CUDA|5.0598 |7 |3.8ms |1234 |45,677,076 |
 |Entropy|CUDA|5.0525 |7 |4.8ms |1234 |45,715,242 |
 
 ### 4p9c
@@ -591,7 +591,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.5053 |7 |6.1ms |1234 |136,110,862 |
 |Most Parts|CUDA|5.3999 |7 |5.3ms |1234 |135,472,446 |
-|Expected Size|CUDA|5.3396 |7 |6.5ms |1234 |129,723,306 |
+|Expected Size|CUDA|5.3393 |7 |4.5ms |1234 |129,723,304 |
 |Entropy|CUDA|5.3254 |7 |5.8ms |1234 |130,339,726 |
 
 ### 4p10c
@@ -600,7 +600,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.8103 |7 |14ms |1234 |350,326,688 |
 |Most Parts|CUDA|5.7320 |8 |11ms |1234 |350,464,893 |
-|Expected Size|CUDA|5.6940 |7 |11ms |1123 |339,204,689 |
+|Expected Size|CUDA|5.6940 |7 |10ms |1123 |339,344,735 |
 |Entropy|CUDA|5.6225 |8 |12ms |1234 |332,329,994 |
 
 ### 4p11c
@@ -609,7 +609,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.1408 |8 |11ms |1234 |822,324,322 |
 |Most Parts|CUDA|6.3312 |8 |12ms |1122 |878,817,869 |
-|Expected Size|CUDA|5.9356 |8 |10ms |1234 |782,091,005 |
+|Expected Size|CUDA|5.9351 |8 |8.1ms |1234 |781,856,842 |
 |Entropy|CUDA|5.9115 |8 |9.7ms |1234 |779,981,695 |
 
 ### 4p12c
@@ -618,7 +618,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.4177 |8 |20ms |1234 |1,766,777,678 |
 |Most Parts|CUDA|6.3777 |9 |18ms |1234 |1,797,140,727 |
-|Expected Size|CUDA|6.2244 |8 |17ms |1234 |1,689,882,163 |
+|Expected Size|CUDA|6.2241 |8 |14ms |1234 |1,690,732,272 |
 |Entropy|CUDA|6.1819 |8 |18ms |1234 |1,675,611,376 |
 
 ### 4p13c
@@ -627,7 +627,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.7223 |9 |25ms |1234 |3,613,004,214 |
 |Most Parts|CUDA|6.7027 |9 |24ms |1234 |3,680,119,986 |
-|Expected Size|CUDA|6.4892 |9 |23ms |1234 |3,435,613,183 |
+|Expected Size|CUDA|6.4893 |9 |21ms |1234 |3,436,584,264 |
 |Entropy|CUDA|6.4456 |9 |22ms |1234 |3,405,477,137 |
 
 ### 4p14c
@@ -636,7 +636,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.0014 |9 |35ms |1234 |6,946,645,908 |
 |Most Parts|CUDA|7.0294 |10 |34ms |1234 |7,174,306,215 |
-|Expected Size|CUDA|6.7640 |9 |32ms |1234 |6,639,130,529 |
+|Expected Size|CUDA|6.7642 |9 |29ms |1234 |6,641,090,024 |
 |Entropy|CUDA|6.7133 |9 |33ms |1234 |6,569,120,811 |
 
 ### 4p15c
@@ -645,7 +645,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.3959 |9 |52ms |1123 |13,054,792,086 |
 |Most Parts|CUDA|7.3563 |10 |52ms |1234 |13,312,144,408 |
-|Expected Size|CUDA|7.0225 |9 |49ms |1234 |12,168,202,360 |
+|Expected Size|CUDA|7.0224 |9 |45ms |1234 |12,168,809,949 |
 |Entropy|CUDA|6.9750 |9 |76ms |1234 |12,084,250,313 |
 
 ### 5p2c
@@ -654,7 +654,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.0312 |4 |16µs |11122 |1,146 |
 |Most Parts|CPU Faster|3.0312 |4 |21µs |11122 |1,146 |
-|Expected Size|CPU Faster|3.0312 |4 |24µs |11122 |1,146 |
+|Expected Size|CPU Faster|3.0312 |4 |12µs |11122 |1,146 |
 |Entropy|CPU Faster|3.0312 |4 |18µs |11122 |1,146 |
 
 ### 5p3c
@@ -663,7 +663,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.4074 |4 |243µs |11122 |59,463 |
 |Most Parts|CPU Faster|3.3580 |4 |132µs |11123 |59,947 |
-|Expected Size|CPU Faster|3.3580 |4 |283µs |11123 |59,842 |
+|Expected Size|CPU Faster|3.3580 |4 |161µs |11123 |59,842 |
 |Entropy|CPU Faster|3.3580 |4 |236µs |11123 |59,908 |
 
 ### 5p4c
@@ -672,7 +672,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|3.9824 |5 |3.4ms |11223 |1,742,819 |
 |Most Parts|CPU Faster|3.8799 |5 |1.9ms |11223 |1,488,763 |
-|Expected Size|CUDA|3.9062 |5 |3.3ms |11223 |1,705,150 |
+|Expected Size|CUDA|3.9062 |5 |2.4ms |11223 |1,705,150 |
 |Entropy|CUDA|3.8848 |5 |3.3ms |11223 |1,601,576 |
 
 ### 5p5c
@@ -681,7 +681,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.4374 |6 |4.9ms |11223 |19,962,957 |
 |Most Parts|CUDA|4.3514 |6 |4.3ms |11223 |19,550,530 |
-|Expected Size|CUDA|4.3693 |6 |4.3ms |11223 |19,655,689 |
+|Expected Size|CUDA|4.3690 |6 |2.9ms |11223 |19,655,697 |
 |Entropy|CUDA|4.3514 |6 |4.2ms |11223 |19,527,248 |
 
 ### 5p6c
@@ -690,7 +690,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.8772 |6 |6.0ms |11223 |151,389,136 |
 |Most Parts|CUDA|4.8322 |6 |5.0ms |11122 |152,135,569 |
-|Expected Size|CUDA|4.7759 |6 |4.9ms |11223 |145,002,496 |
+|Expected Size|CUDA|4.7755 |6 |3.6ms |11223 |144,971,373 |
 |Entropy|CUDA|4.8268 |6 |5.0ms |11122 |149,702,727 |
 
 ### 5p7c
@@ -699,7 +699,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.2321 |7 |11ms |11223 |806,379,304 |
 |Most Parts|CUDA|5.1686 |7 |7.7ms |11223 |806,052,142 |
-|Expected Size|CUDA|5.1521 |7 |7.9ms |11223 |788,677,783 |
+|Expected Size|CUDA|5.1518 |7 |6.8ms |11223 |788,677,774 |
 |Entropy|CUDA|5.1414 |7 |8.6ms |11223 |787,883,746 |
 
 ### 5p8c
@@ -708,7 +708,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.6084 |7 |15ms |11223 |3,455,514,359 |
 |Most Parts|CUDA|5.5491 |8 |14ms |11223 |3,472,351,604 |
-|Expected Size|CUDA|5.4997 |7 |14ms |11223 |3,358,602,869 |
+|Expected Size|CUDA|5.4993 |7 |12ms |11223 |3,358,439,054 |
 |Entropy|CUDA|5.4856 |7 |15ms |11223 |3,359,885,206 |
 
 ### 5p9c
@@ -717,7 +717,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.9507 |8 |45ms |11234 |12,492,630,435 |
 |Most Parts|CUDA|5.9035 |8 |46ms |11234 |12,614,051,942 |
-|Expected Size|CUDA|5.8168 |8 |43ms |11234 |12,111,253,903 |
+|Expected Size|CUDA|5.8162 |8 |72ms |11234 |12,110,309,469 |
 |Entropy|CUDA|5.8073 |8 |44ms |11234 |12,087,333,783 |
 
 ### 5p10c
@@ -726,7 +726,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.2656 |8 |147ms |12345 |38,804,382,440 |
 |Most Parts|CUDA|6.2502 |9 |108ms |11234 |39,772,670,331 |
-|Expected Size|CUDA|6.1152 |8 |105ms |11234 |37,711,653,297 |
+|Expected Size|CUDA|6.1150 |8 |103ms |11234 |37,713,752,832 |
 |Entropy|CUDA|6.1075 |8 |104ms |11234 |37,778,545,052 |
 
 ### 5p11c
@@ -735,7 +735,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.5547 |9 |268ms |12345 |108,709,981,374 |
 |Most Parts|CUDA|6.5941 |9 |273ms |11234 |112,444,933,934 |
-|Expected Size|CUDA|6.5396 |9 |267ms |11223 |108,629,719,737 |
+|Expected Size|CUDA|6.4070 |9 |256ms |11234 |105,385,961,088 |
 |Entropy|CUDA|6.3823 |9 |260ms |11234 |105,292,045,887 |
 
 ### 5p12c
@@ -744,7 +744,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.8587 |9 |638ms |12345 |279,019,798,351 |
 |Most Parts|CUDA|6.9381 |10 |658ms |11234 |290,373,086,196 |
-|Expected Size|CUDA|6.8616 |9 |636ms |11234 |279,857,499,313 |
+|Expected Size|CUDA|6.6865 |9 |612ms |11234 |269,479,400,565 |
 |Entropy|CUDA|6.6487 |9 |620ms |11234 |267,744,752,466 |
 
 ### 5p13c
@@ -753,7 +753,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.1615 |9 |1.488s |12345 |664,458,801,621 |
 |Most Parts|CUDA|7.2716 |10 |1.542s |12345 |694,294,146,799 |
-|Expected Size|CUDA|7.2504 |10 |1.499s |12345 |678,186,317,197 |
+|Expected Size|CUDA|6.9453 |9 |1.421s |12345 |637,390,367,026 |
 |Entropy|CUDA|6.9054 |10 |1.419s |12345 |632,934,443,503 |
 
 ### 5p14c
@@ -762,7 +762,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.4602 |10 |2.486s |12345 |221,997,737,749 |
 |Most Parts|CUDA|7.6014 |11 |1.554s |12345 |90,988,224,939 |
-|Expected Size|CUDA|7.7405 |10 |1.778s |11234 |83,320,978,338 |
+|Expected Size|CUDA|7.2037 |10 |2.179s |12345 |252,231,280,235 |
 |Entropy|CUDA|7.1525 |10 |2.203s |12345 |317,908,538,869 |
 
 ### 5p15c
@@ -771,7 +771,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.7118 |10 |2.689s |11234 |192,694,591,994 |
 |Most Parts|CUDA|7.9318 |11 |2.096s |12345 |136,084,491,252 |
-|Expected Size|CUDA|8.1590 |11 |2.561s |11234 |127,159,880,291 |
+|Expected Size|CUDA|7.4749 |10 |2.910s |11234 |309,274,674,758 |
 |Entropy|CUDA|7.4905 |10 |2.960s |11223 |346,134,520,308 |
 
 ### 6p2c
@@ -780,7 +780,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.5156 |5 |65µs |111222 |6,871 |
 |Most Parts|CPU Faster|3.5000 |5 |43µs |111122 |7,119 |
-|Expected Size|CPU Faster|3.5000 |5 |66µs |111122 |6,315 |
+|Expected Size|CPU Faster|3.5000 |5 |42µs |111122 |6,315 |
 |Entropy|CUDA|3.5312 |5 |3.9ms |111122 |6,317 |
 
 ### 6p3c
@@ -789,7 +789,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|3.7435 |5 |2.3ms |111223 |625,556 |
 |Most Parts|CPU Faster|3.6653 |5 |1.0ms |111223 |626,614 |
-|Expected Size|CPU Faster|3.6708 |5 |2.3ms |111223 |630,734 |
+|Expected Size|CPU Faster|3.6708 |5 |1.3ms |111223 |630,734 |
 |Entropy|CUDA|3.6584 |5 |5.4ms |111223 |703,901 |
 
 ### 6p4c
@@ -798,7 +798,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.3787 |6 |6.8ms |112233 |33,492,304 |
 |Most Parts|CUDA|4.2676 |6 |4.3ms |111223 |33,027,100 |
-|Expected Size|CUDA|4.2920 |6 |6.3ms |111234 |32,432,560 |
+|Expected Size|CUDA|4.2915 |6 |3.6ms |111234 |32,432,558 |
 |Entropy|CUDA|4.2588 |6 |6.5ms |111223 |33,015,522 |
 
 ### 6p5c
@@ -807,7 +807,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.8696 |6 |8.2ms |112233 |603,953,600 |
 |Most Parts|CUDA|4.7807 |7 |8.8ms |111223 |595,258,454 |
-|Expected Size|CUDA|4.8058 |6 |6.9ms |111234 |592,871,529 |
+|Expected Size|CUDA|4.8059 |6 |5.8ms |111234 |593,059,028 |
 |Entropy|CUDA|4.7818 |6 |6.8ms |112234 |588,525,525 |
 
 ### 6p6c
@@ -816,7 +816,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.3186 |7 |24ms |111234 |6,350,988,508 |
 |Most Parts|CUDA|5.2336 |8 |23ms |112233 |6,341,359,719 |
-|Expected Size|CUDA|5.2117 |7 |23ms |112233 |6,188,149,187 |
+|Expected Size|CUDA|5.2114 |7 |21ms |112233 |6,188,382,491 |
 |Entropy|CUDA|5.1972 |7 |23ms |111223 |6,190,771,615 |
 
 ### 6p7c
@@ -825,7 +825,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.7151 |8 |94ms |112234 |45,982,760,423 |
 |Most Parts|CUDA|5.6554 |8 |89ms |112234 |46,072,975,414 |
-|Expected Size|CUDA|5.6040 |8 |89ms |112234 |44,610,788,824 |
+|Expected Size|CUDA|5.6034 |8 |90ms |112234 |44,614,553,596 |
 |Entropy|CUDA|5.5954 |8 |100ms |112234 |44,686,332,233 |
 
 ### 6p8c
@@ -834,7 +834,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.0867 |8 |391ms |112234 |253,759,838,005 |
 |Most Parts|CUDA|6.0275 |9 |372ms |112233 |255,246,785,068 |
-|Expected Size|CUDA|5.9610 |8 |381ms |112234 |246,812,861,651 |
+|Expected Size|CUDA|5.9606 |8 |389ms |112234 |246,827,803,395 |
 |Entropy|CUDA|5.9535 |8 |396ms |112233 |247,164,602,609 |
 
 ### 6p9c
@@ -843,7 +843,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.4289 |9 |1.224s |112234 |391,185,522,015 |
 |Most Parts|CUDA|6.3920 |9 |1.129s |112234 |383,523,838,927 |
-|Expected Size|CUDA|6.4650 |9 |979ms |112233 |275,708,427,535 |
+|Expected Size|CUDA|6.2963 |9 |1.308s |112234 |472,288,750,002 |
 |Entropy|CUDA|6.2847 |9 |1.485s |112234 |543,555,521,863 |
 
 ### 6p10c
@@ -852,7 +852,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.7372 |9 |3.746s |112345 |1,656,721,118,522 |
 |Most Parts|CUDA|6.7433 |10 |2.641s |112234 |1,046,858,939,830 |
-|Expected Size|CUDA|6.8712 |10 |3.549s |123456 |1,504,549,849,624 |
+|Expected Size|CUDA|6.6061 |9 |3.352s |112234 |1,446,677,025,588 |
 |Entropy|CUDA|6.5971 |9 |4.234s |112234 |1,864,615,331,489 |
 
 ### 6p11c
@@ -861,7 +861,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.0563 |9 |7.114s |112234 |3,199,457,315,883 |
 |Most Parts|CUDA|7.0934 |10 |5.723s |112234 |2,459,853,019,348 |
-|Expected Size|CUDA|7.3345 |11 |6.686s |123456 |2,863,387,679,682 |
+|Expected Size|CUDA|6.9084 |9 |9.776s |112234 |4,641,019,262,377 |
 |Entropy|CUDA|6.8904 |10 |11.391s |112234 |5,499,350,695,255 |
 
 ### 6p12c
@@ -870,7 +870,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.3499 |10 |23.727s |112345 |10,858,425,592,971 |
 |Most Parts|CUDA|7.4425 |11 |13.237s |112234 |5,087,144,152,500 |
-|Expected Size|CUDA|7.8254 |11 |12.863s |112345 |4,262,149,789,918 |
+|Expected Size|CUDA|7.1874 |10 |26.907s |112234 |12,407,144,554,517 |
 |Entropy|CUDA|7.1669 |10 |30.605s |112234 |14,318,938,189,045 |
 
 ### 6p13c
@@ -879,7 +879,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.6248 |10 |69.319s |123456 |32,889,665,862,260 |
 |Most Parts|CUDA|7.8573 |11 |21.484s |112233 |6,734,551,527,982 |
-|Expected Size|CUDA|8.2320 |12 |26.844s |112345 |7,865,731,904,423 |
+|Expected Size|CUDA|7.4503 |10 |77.114s |112345 |37,127,722,647,437 |
 |Entropy|CUDA|7.4254 |10 |85.348s |112345 |41,345,836,241,048 |
 
 ### 6p14c
@@ -888,7 +888,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.9085† |10† |134s† |123456† |62,472,732,590,695† |
 |Most Parts|CUDA|8.1291 |12 |59.886s |112345 |19,841,112,296,443 |
-|Expected Size|CUDA|8.6830 |13 |56.962s |112345 |13,464,528,036,793 |
+|Expected Size|CUDA|7.7037 |11 |175s |112345 |83,430,248,174,302 |
 |Entropy|CUDA|7.6785† |11† |188s† |112345† |94,618,989,667,561† |
 
 ### 6p15c
@@ -897,7 +897,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|8.1726† |11† |201s† |112345† |83,261,167,884,700† |
 |Most Parts|CUDA|8.5658 |12 |91.699s |111234 |23,280,249,903,990 |
-|Expected Size|CUDA|9.1092 |14 |125s |112345 |23,321,531,102,914 |
+|Expected Size|CUDA|7.9482 |11 |365s |112345 |166,468,549,726,783 |
 |Entropy|CUDA|7.9200† |11† |388s† |112345† |192,025,742,386,105† |
 
 ### 7p2c
@@ -906,7 +906,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.0000 |6 |263µs |1111222 |33,040 |
 |Most Parts|CPU Faster|3.9531 |6 |112µs |1111222 |35,009 |
-|Expected Size|CPU Faster|3.9531 |6 |229µs |1111222 |30,505 |
+|Expected Size|CPU Faster|3.9531 |6 |133µs |1111222 |30,505 |
 |Entropy|CUDA|3.9375 |6 |5.5ms |1111222 |30,941 |
 
 ### 7p3c
@@ -915,7 +915,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.1367 |5 |5.0ms |1112233 |8,430,875 |
 |Most Parts|CUDA|4.0210 |6 |5.1ms |1111223 |8,459,920 |
-|Expected Size|CUDA|4.0338 |5 |4.4ms |1112223 |8,279,821 |
+|Expected Size|CUDA|4.0338 |5 |3.4ms |1112223 |8,279,821 |
 |Entropy|CUDA|4.0270 |5 |5.5ms |1112223 |8,256,099 |
 
 ### 7p4c
@@ -924,7 +924,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.7997 |6 |10ms |1112233 |658,538,021 |
 |Most Parts|CUDA|4.6763 |7 |7.7ms |1112223 |637,840,915 |
-|Expected Size|CUDA|4.6968 |6 |9.5ms |1112233 |629,713,290 |
+|Expected Size|CUDA|4.6967 |6 |6.8ms |1112233 |630,139,240 |
 |Entropy|CUDA|4.6738 |6 |8.2ms |1112233 |625,605,978 |
 
 ### 7p5c
@@ -933,7 +933,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.3401 |7 |48ms |1112234 |18,024,115,236 |
 |Most Parts|CUDA|5.2409 |8 |45ms |1112233 |17,927,773,941 |
-|Expected Size|CUDA|5.2294 |7 |47ms |1112233 |17,524,870,209 |
+|Expected Size|CUDA|5.2291 |7 |41ms |1112233 |17,525,104,624 |
 |Entropy|CUDA|5.2128 |7 |47ms |1112233 |17,490,706,992 |
 
 ### 7p6c
@@ -942,7 +942,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.8044 |8 |418ms |1122334 |267,526,288,124 |
 |Most Parts|CUDA|5.7253 |9 |397ms |1112233 |267,261,019,920 |
-|Expected Size|CUDA|5.6915 |8 |421ms |1112233 |260,398,373,052 |
+|Expected Size|CUDA|5.6909 |8 |426ms |1112233 |260,402,291,976 |
 |Entropy|CUDA|5.6765 |8 |441ms |1112233 |259,734,446,561 |
 
 ### 7p7c
@@ -951,7 +951,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.2222 |8 |2.541s |1122334 |1,688,549,605,473 |
 |Most Parts|CUDA|6.3962 |9 |3.234s |1234567 |2,601,990,666,174 |
-|Expected Size|CUDA|6.1978 |9 |1.976s |1112233 |1,092,172,939,382 |
+|Expected Size|CUDA|6.2543 |8 |3.489s |1234567 |2,484,548,486,547 |
 |Entropy|CUDA|6.0880 |9 |2.740s |1122334 |1,683,004,716,928 |
 
 ### 7p8c
@@ -960,7 +960,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.6100 |9 |15.227s |1122345 |12,071,528,765,135 |
 |Most Parts|CUDA|6.5526 |10 |11.227s |1122334 |8,880,122,701,504 |
-|Expected Size|CUDA|6.6694 |9 |21.011s |1234567 |17,016,283,283,955 |
+|Expected Size|CUDA|6.4766 |9 |12.704s |1112234 |9,253,883,397,798 |
 |Entropy|CUDA|6.4661 |9 |14.065s |1122334 |10,009,426,166,809 |
 
 ### 7p9c
@@ -969,7 +969,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.9710 |9 |83.044s |1112234 |43,526,479,577,075 |
 |Most Parts|CUDA|6.9279 |11 |71.762s |1122334 |38,504,450,538,551 |
-|Expected Size|CUDA|7.1081† |10† |122s† |1234567† |66,068,747,261,859† |
+|Expected Size|CUDA|6.8217 |9 |89.963s |1122334 |45,590,261,439,944 |
 |Entropy|CUDA|6.8075 |10 |100s |1122334 |50,340,716,513,854 |
 
 ### 7p10c
@@ -978,7 +978,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.2908† |10† |372s† |1122345† |202,563,623,599,338† |
 |Most Parts|CUDA|7.2910† |11† |253s† |1122334† |133,497,278,948,495† |
-|Expected Size|CUDA|7.5439† |11† |344s† |1234567† |184,234,347,122,086† |
+|Expected Size|CUDA|7.1390 |10 |399s |1122345 |209,936,726,104,677 |
 |Entropy|CUDA|7.1291† |10† |414s† |1122334† |217,263,812,165,510† |
 
 ### 7p11c
@@ -987,7 +987,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.6011† |10† |848s† |1122334† |454,226,266,052,537† |
 |Most Parts|CUDA|7.6484† |12† |725s† |1122334† |386,646,879,778,684† |
-|Expected Size|CUDA|8.0010† |12† |802s† |1234567† |411,275,065,012,046† |
+|Expected Size|CUDA|7.4419 |10 |1,448s |1122345 |774,527,150,475,314 |
 |Entropy|CUDA|7.4309† |11† |1,597s† |1122345† |861,938,290,687,204† |
 
 ### 7p12c
@@ -1010,7 +1010,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CPU Faster|4.3984 |6 |1.7ms |11111222 |150,682 |
 |Most Parts|CPU Faster|4.3867 |6 |456µs |11112222 |159,411 |
-|Expected Size|CUDA|4.3789 |6 |3.4ms |11111222 |156,400 |
+|Expected Size|CPU Faster|4.3711 |6 |722µs |11111222 |153,087 |
 |Entropy|CUDA|4.3711 |6 |3.6ms |11112222 |150,395 |
 
 ### 8p3c
@@ -1019,7 +1019,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|4.5138 |6 |4.8ms |11122233 |93,497,904 |
 |Most Parts|CUDA|4.3976 |6 |5.8ms |11112223 |93,044,769 |
-|Expected Size|CUDA|4.4097 |6 |4.5ms |11122233 |88,589,231 |
+|Expected Size|CUDA|4.4091 |6 |3.8ms |11122233 |88,602,355 |
 |Entropy|CUDA|4.3856 |6 |4.3ms |11122233 |88,589,586 |
 
 ### 8p4c
@@ -1028,7 +1028,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.2406 |7 |39ms |11122334 |12,270,461,992 |
 |Most Parts|CUDA|5.1320 |7 |56ms |11122233 |12,180,822,787 |
-|Expected Size|CUDA|5.1351 |7 |38ms |11122233 |11,891,779,695 |
+|Expected Size|CUDA|5.1345 |7 |36ms |11122233 |11,896,563,979 |
 |Entropy|CUDA|5.1111 |7 |38ms |11122233 |11,837,060,563 |
 
 ### 8p5c
@@ -1037,7 +1037,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|5.8407 |8 |947ms |11122334 |526,976,844,351 |
 |Most Parts|CUDA|5.7528 |9 |880ms |11122233 |527,293,108,359 |
-|Expected Size|CUDA|5.7233 |8 |920ms |11122334 |511,534,385,555 |
+|Expected Size|CUDA|5.7223 |8 |904ms |11122334 |511,490,246,876 |
 |Entropy|CUDA|5.6938 |8 |940ms |11122334 |508,673,859,696 |
 
 ### 8p6c
@@ -1046,7 +1046,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.3456 |9 |14.514s |11122334 |9,068,132,002,615 |
 |Most Parts|CUDA|6.2755 |10 |11.937s |11122233 |7,485,302,242,714 |
-|Expected Size|CUDA|6.3377 |9 |12.627s |11112223 |6,886,477,705,836 |
+|Expected Size|CUDA|6.2165 |9 |14.446s |11122334 |8,988,402,355,128 |
 |Entropy|CUDA|6.1951 |9 |14.956s |11122334 |8,962,484,316,997 |
 
 ### 8p7c
@@ -1055,7 +1055,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|6.7802† |9† |141s† |11223344† |97,720,579,295,094† |
 |Most Parts|CUDA|6.7353† |11† |127s† |11122334† |92,083,690,331,092† |
-|Expected Size|CUDA|6.8702† |10† |184s† |11234567† |138,534,093,924,209† |
+|Expected Size|CUDA|6.7287 |9 |183s |11234567 |135,082,046,078,960 |
 |Entropy|CUDA|6.6301† |10† |146s† |11122334† |98,143,129,935,191† |
 
 ### 8p8c
@@ -1064,7 +1064,7 @@ The same metrics grouped by game, to easily compare algorithms.
 |:---|:---|---:|---:|---:|---:|---:|
 |Knuth|CUDA|7.1810† |10† |959s† |11223344† |701,717,829,399,382† |
 |Most Parts|CUDA|7.1544† |12† |844s† |11122334† |643,575,570,820,001† |
-|Expected Size|CUDA|7.2923† |10† |1,538s† |12345678† |1,240,207,360,811,578† |
+|Expected Size|CUDA|7.0435 |10 |989s |11122334 |721,417,811,599,541 |
 |Entropy|CUDA|7.1621† |10† |1,584s† |12345678† |1,227,502,324,546,207† |
 
 ### 8p9c
