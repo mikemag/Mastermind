@@ -7,7 +7,7 @@
 #include <immintrin.h>  // For SSE/AVX support
 #endif
 
-#if defined(__ARM_NEON__)
+#if defined(__ARM_NEON)
 #include <arm_neon.h>
 #endif
 
@@ -167,10 +167,17 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingHandVec(const Codeword &gue
   int allHits = _mm_extract_epi16(vsum, 0) + _mm_extract_epi16(vsum, 4);
 #endif
 
-#if (__ARM_NEON__)
+#if defined(__ARM_NEON)
   // Load the 128-bit color counts into vector registers. Each one is 16 8-bit counters.
-  uint8x16_t secretColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&this->colorCounts));
-  uint8x16_t guessColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&guess.colorCounts));
+  uint8x16_t secretColorsVec, guessColorsVec;
+  if constexpr (isSize4()) {
+    secretColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&this->colorCounts));
+    guessColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&guess.colorCounts));
+  } else {
+    // CUDA builds have just 8 counters for up to 8 colors. Load only those, and zero the rest.
+    secretColorsVec = vcombine_u8(vld1_u8(reinterpret_cast<const unsigned char *>(&this->colorCounts)), vdup_n_u8(0));
+    guessColorsVec = vcombine_u8(vld1_u8(reinterpret_cast<const unsigned char *>(&guess.colorCounts)), vdup_n_u8(0));
+  }
 
   // Find the minimum of each pair of 8-bit counters in one instruction.
   uint8x16_t minColorsVec = vminq_u8(secretColorsVec, guessColorsVec);

@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <iostream>
 
 // Represents the result of scoring two Codewords.
