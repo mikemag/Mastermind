@@ -502,6 +502,18 @@ __global__ void nextGuessTiny(const uint32_t* __restrict__ regionIDsAsIndex, uin
   }
 }
 
+// Picks the codewords which represent their class given the Zero and Free colors, to build an ACr.
+template <typename CodewordT>
+struct IsClassRepresentative {
+  const CodewordT* allCodewords;
+  uint32_t zero;
+  uint32_t free;
+  CUDA_HOST_AND_DEVICE bool operator()(uint32_t i) const { return allCodewords[i].isClassRepresentative(zero, free); }
+};
+
+// Bytes at the start of the ACr temp storage for the count of codewords selected, which nothing reads.
+constexpr static size_t acrSelectedCountBytes = 256;
+
 // See the overview of the algorithm in solver_cuda.hpp.
 //
 // This builds all the buffers we need on-device for gameplay state, then loops playing all games a turn at a time
@@ -567,6 +579,15 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   }
   thrust::device_vector<uint32_t> dACrBuffer(ACR_BUFFER_SIZE);
   auto pdACrBuffer = thrust::raw_pointer_cast(dACrBuffer.data());
+  // Temp storage for CUB to build each ACr, sized once so building them needs no allocations or syncs
+  thrust::device_vector<uint8_t> dACrTempStorage;
+  if constexpr (applySymOpt) {
+    size_t bytes = 0;
+    CubDebug(cub::DeviceSelect::If(nullptr, bytes, cuda::counting_iterator<uint32_t>(0), pdACrBuffer,
+                                   static_cast<uint32_t*>(nullptr), dAllCodewords.size(),
+                                   IsClassRepresentative<CodewordT>{}));
+    dACrTempStorage.resize(acrSelectedCountBytes + bytes);
+  }
   thrust::device_vector<ZFColors> dZFColors(dRegionIDs.size());
   // The colors each game has played so far, with bit `color` set if played. Starts empty.
   thrust::device_vector<uint32_t> dPlayedColors(applySymOpt ? dRegionIDs.size() : 0);
@@ -752,7 +773,8 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
       auto end = regionCount;
       if constexpr (applySymOpt) {
         // Build as many ACr as will fit within our fixed buffer.
-        end = buildSomeACr(offset, hZFColors, dAllCodewords, regionCount, dACrBuffer, hACrStarts, hACrLengths);
+        end = buildSomeACr(offset, hZFColors, dAllCodewords, regionCount, dACrBuffer, dACrTempStorage, hACrStarts,
+                           hACrLengths);
       }
 
       // Kickoff the full subsetting kernel for these regions. Each launch takes up to concurrentSubsettingKernels
@@ -925,6 +947,7 @@ template <typename SolverConfig>
 uint32_t SolverCUDA<SolverConfig>::buildSomeACr(uint32_t start, thrust::host_vector<ZFColors>& hZFColors,
                                                 thrust::device_vector<CodewordT>& dAllCodewords, uint32_t regionCount,
                                                 thrust::device_vector<uint32_t>& dACrBuffer,
+                                                thrust::device_vector<uint8_t>& dACrTempStorage,
                                                 thrust::host_vector<uint32_t>& hACrStarts,
                                                 thrust::host_vector<uint32_t>& hACrLengths) {
   auto& acrCache = getACrCache();
@@ -966,13 +989,16 @@ uint32_t SolverCUDA<SolverConfig>::buildSomeACr(uint32_t start, thrust::host_vec
       break;  // Out of buffer space
     }
 
-    // @TODO: this would slap if it were async. I could fill the entire stream with work, but this is the only sync
-    //   point right now. I would need to populate starts and lengths on-device, too.
-    auto acrEnd = thrust::copy_if(
-        thrust::make_counting_iterator((uint32_t)0), thrust::make_counting_iterator((uint32_t)dAllCodewords.size()),
-        dAllCodewords.begin(), dACrBuffer.begin() + currentACrStart,
-        [c] __device__(const CodewordT& cw) { return cw.isClassRepresentative(c.zero, c.free); });
-    assert(acrEnd - (dACrBuffer.begin() + currentACrStart) == currentACrLength);
+    // Select the ACr straight into the buffer. Its length is already known from the cache, so nothing waits for the
+    // selected count, and the temp storage is reused, so these just queue up ahead of the searches.
+    auto tempStorage = thrust::raw_pointer_cast(dACrTempStorage.data());
+    auto selectedCount = reinterpret_cast<uint32_t*>(tempStorage);
+    size_t tempBytes = dACrTempStorage.size() - acrSelectedCountBytes;
+    CubDebug(cub::DeviceSelect::If(
+        tempStorage + acrSelectedCountBytes, tempBytes, cuda::counting_iterator<uint32_t>(0),
+        thrust::raw_pointer_cast(dACrBuffer.data()) + currentACrStart, selectedCount, dAllCodewords.size(),
+        IsClassRepresentative<CodewordT>{thrust::raw_pointer_cast(dAllCodewords.data()), c.zero, c.free}));
+    assert(*thrust::device_pointer_cast(selectedCount) == currentACrLength);
     hACrStarts[i] = currentACrStart;
     hACrLengths[i] = currentACrLength;
     counters[Counters<SolverConfig>::ACR_COUNT] += 1;
