@@ -271,7 +271,6 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
                                       const __grid_constant__ SubsettingRegions regions,
                                       typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
                                           perBlockSolutions,
-                                      unsigned long long int* __restrict__ deviceCounters,
                                       const uint32_t* __restrict__ acrBuffer, uint32_t acrLength) {
   __shared__ typename SubsettingAlgosKernelConfig::SharedMemLayout sharedMem;
 
@@ -282,10 +281,6 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
   perBlockSolutions += gridDim.x * blockIdx.y;
 
   const uint tidGrid = blockDim.x * blockIdx.x + threadIdx.x;
-  if (tidGrid == 0) {
-    atomicAdd(&deviceCounters[Counters<typename SubsettingAlgosKernelConfig::SolverConfig>::SCORES],
-              static_cast<uint64_t>(acrLength) * regionLength);
-  }
 
   bool isPossibleSolution = false;
   using ALGO = typename SubsettingAlgosKernelConfig::SolverConfig::ALGO;
@@ -381,7 +376,6 @@ void launchSubsettingKernel(const CodewordT* __restrict__ allCodewords,
                             const uint32_t* __restrict__ regionIDsAsIndex, uint32_t* __restrict__ nextMoves,
                             const SubsettingRegions& regions, const uint32_t regionCount,
                             typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__ perBlockSolutions,
-                            unsigned long long int* __restrict__ deviceCounters,
                             const uint32_t* __restrict__ acrBuffer, uint32_t acrLength) {
   // There's a constant def for blocks, threads, and shared mem layout based on |AC|. With the case equivalence opt,
   // those values are too large as |ACr| < |AC|, often by quite a lot. Adjust the number of blocks here. The threads per
@@ -394,7 +388,7 @@ void launchSubsettingKernel(const CodewordT* __restrict__ allCodewords,
 
   subsettingAlgosKernel<SubsettingAlgosKernelConfig>
       <<<dim3(numBlocks, regionCount), SubsettingAlgosKernelConfig::THREADS_PER_BLOCK>>>(
-          allCodewords, regionIDsAsCodeword, regions, perBlockSolutions, deviceCounters, acrBuffer, acrLength);
+          allCodewords, regionIDsAsCodeword, regions, perBlockSolutions, acrBuffer, acrLength);
   CubDebug(cudaGetLastError());
 
   // nb: block size on this one must be a power of 2
@@ -447,8 +441,7 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ regionIDsAs
                                        const uint32_t* __restrict__ regionIDsAsIndex,
                                        const uint32_t* __restrict__ regionStarts,
                                        const uint32_t* __restrict__ regionLengths, const uint32_t offset,
-                                       uint32_t* __restrict__ nextMoves,
-                                       unsigned long long int* __restrict__ deviceCounters, uint8_t* __restrict__ found) {
+                                       uint32_t* __restrict__ nextMoves, uint8_t* __restrict__ found) {
   assert(blockDim.x == 32);  // Single warp
 
   const uint32_t regionStart = regionStarts[offset + blockIdx.x];
@@ -483,7 +476,6 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ regionIDsAs
                           .Reduce(result, [](uint a, uint b) { return min(a, b); });
 
   if (threadIdx.x == 0) {
-    atomicAdd(&deviceCounters[Counters<SolverConfig>::SCORES], regionLength * regionLength);
     found[blockIdx.x] = bestSolution < cuda::std::numeric_limits<uint>::max();
     if (bestSolution < cuda::std::numeric_limits<uint>::max()) {
       for (int i = 0; i < regionLength; i++) {
@@ -579,11 +571,6 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   // The colors each game has played so far, with bit `color` set if played. Starts empty.
   thrust::device_vector<uint32_t> dPlayedColors(applySymOpt ? dRegionIDs.size() : 0);
   auto pdPlayedColors = thrust::raw_pointer_cast(dPlayedColors.data());
-
-  // A little space for some counters
-  thrust::host_vector<unsigned long long int> hDeviceCounters(counters.size(), 0);
-  thrust::device_vector<unsigned long long int> dDeviceCounters = hDeviceCounters;
-  unsigned long long int* pdDeviceCounters = thrust::raw_pointer_cast(dDeviceCounters.data());
 
   int depth = 0;
   auto dRegionIDsEnd = dRegionIDs.end();  // The set of active games contracts as we go
@@ -713,6 +700,7 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
     for (uint32_t i = tinyRegionCount; i < regionCount && hRegionLengths[i] < SolverConfig::TOTAL_PACKED_SCORES; i++) {
       fdGameCount += hRegionLengths[i];
       fdRegionCount++;
+      counters[Counters<SolverConfig>::SCORES] += static_cast<uint64_t>(hRegionLengths[i]) * hRegionLengths[i];
     }
 
     // Look for a fully discriminating guess for each of them, a block per region. The regions which have one are done,
@@ -722,7 +710,7 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
       using configFDOpt = FDOptKernelConfig<SolverConfig>;
       fullyDiscriminatingOpt<configFDOpt><<<fdRegionCount, configFDOpt::THREADS_PER_BLOCK>>>(
           pdRegionsAsCodeword, pdRegionsAsIndex, pdRegionStarts, pdRegionLengths, tinyRegionCount, pdNextMoves,
-          pdDeviceCounters, thrust::raw_pointer_cast(dFDFound.data()));
+          thrust::raw_pointer_cast(dFDFound.data()));
       CubDebug(cudaGetLastError());
 
       auto begin = thrust::make_zip_iterator(dRegionStarts.begin() + tinyRegionCount,
@@ -777,6 +765,7 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
           acrLength = hACrLengths[i];
         }
         batches[{subsetSizeBytes(hRegionLengths[i]), acrLength}].push_back(i);
+        counters[Counters<SolverConfig>::SCORES] += static_cast<uint64_t>(acrLength) * hRegionLengths[i];
       }
 
       auto pdPerBlockSolutions = thrust::raw_pointer_cast(dPerBlockSolutions.data());
@@ -793,13 +782,13 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
 
           if (bytes == 1) {
             launchSubsettingKernel<config8>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
-                                            regionsToDo, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer, acrLength);
+                                            regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
           } else if (bytes == 2) {
             launchSubsettingKernel<config16>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
-                                             regionsToDo, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer, acrLength);
+                                             regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
           } else {
             launchSubsettingKernel<config32>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
-                                             regionsToDo, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer, acrLength);
+                                             regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
           }
         }
       }
@@ -843,11 +832,6 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   auto overallEndTime = chrono::high_resolution_clock::now();
 
   if (LOG) cout << "Last actual depth: " << depth << endl;
-
-  hDeviceCounters = dDeviceCounters;
-  for (int i = 0; i < counterDescs.descs.size(); i++) {
-    counters[i] += hDeviceCounters[i];
-  }
 
   // Post-process for stats
   hRegionIDs = dRegionIDs;
