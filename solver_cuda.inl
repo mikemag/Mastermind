@@ -25,6 +25,7 @@
 #include <cuda/barrier>
 #include <cuda/functional>
 #include <cuda/iterator>
+#include <map>
 #include <new>
 #include <vector>
 
@@ -237,11 +238,15 @@ static_assert(testConfig::numBlocks(testConfig::CodewordT::TOTAL_CODEWORDS,
 // Most regions given to one launch of the full subsetting kernel.
 constexpr static uint32_t concurrentSubsettingKernels = 256;
 
-// Where each region's blocks are in one launch of the full subsetting kernel. Region i of the launch has blocks
-// [start[i], start[i + 1]), and they leave their best guesses in the same slots of perBlockSolutions. It's passed to the
-// kernels by value.
-struct SubsettingBlocks {
-  uint32_t start[concurrentSubsettingKernels + 1];
+// The regions given to one launch of the full subsetting kernel, passed to the kernels by value. They all use the same
+// subset size type and the same AC or ACr length, so they all get the same number of blocks. Region i of the launch is
+// blockIdx.y == i.
+struct SubsettingRegions {
+  struct Region {
+    uint32_t start;
+    uint32_t length;
+    uint32_t acrStart;  // Where its ACr is in the ACr buffer, or max() if it uses all of AC
+  } regions[concurrentSubsettingKernels];
 };
 
 // This takes two sets of codewords: the "all codewords" set, which is every possible codeword, and the "possible
@@ -258,46 +263,25 @@ struct SubsettingBlocks {
 // Finally, there's shared block memory for each thread with enough room for all the intermediate subset sizes,
 // reduction space, etc.
 //
-// One launch handles a batch of regions, each with as many blocks as its AC or ACr needs. Blocks find their region in
-// the batch from the block starts.
+// One launch handles a batch of regions, one per blockIdx.y. Each region's blocks leave their best guesses in their own
+// row of perBlockSolutions.
 template <typename SubsettingAlgosKernelConfig, typename CodewordT>
 __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords,
                                       const CodewordT* __restrict__ regionIDsAsCodeword,
-                                      const uint32_t* __restrict__ regionStarts,
-                                      const uint32_t* __restrict__ regionLengths, const uint32_t offset,
-                                      const uint32_t regionCount, const __grid_constant__ SubsettingBlocks blocks,
+                                      const __grid_constant__ SubsettingRegions regions,
                                       typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
                                           perBlockSolutions,
                                       unsigned long long int* __restrict__ deviceCounters,
-                                      const uint32_t* __restrict__ acrBuffer, const uint32_t* __restrict__ acrStarts,
-                                      const uint32_t* __restrict__ acrLengths) {
+                                      const uint32_t* __restrict__ acrBuffer, uint32_t acrLength) {
   __shared__ typename SubsettingAlgosKernelConfig::SharedMemLayout sharedMem;
 
-  // Find this block's region: the last one starting at or before this block.
-  uint32_t r = 0;
-  for (uint32_t hi = regionCount; hi - r > 1;) {
-    uint32_t mid = (r + hi) / 2;
-    if (blocks.start[mid] <= blockIdx.x) {
-      r = mid;
-    } else {
-      hi = mid;
-    }
-  }
-  const uint32_t regionStart = regionStarts[offset + r];
-  const uint32_t regionLength = regionLengths[offset + r];
+  const uint32_t regionStart = regions.regions[blockIdx.y].start;
+  const uint32_t regionLength = regions.regions[blockIdx.y].length;
+  const uint32_t acrStart = regions.regions[blockIdx.y].acrStart;
+  const uint32_t* acr = acrStart == cuda::std::numeric_limits<uint32_t>::max() ? nullptr : &acrBuffer[acrStart];
+  perBlockSolutions += gridDim.x * blockIdx.y;
 
-  // If we have ACr data then resolve the location of ACr in the buffer and its length.
-  const uint32_t* acr = nullptr;
-  uint32_t acrLength = CodewordT::TOTAL_CODEWORDS;
-  if (acrStarts != nullptr) {
-    auto acrStart = acrStarts[offset + r];
-    if (acrStart != cuda::std::numeric_limits<uint32_t>::max()) {
-      acr = &acrBuffer[acrStart];
-      acrLength = acrLengths[offset + r];
-    }
-  }
-
-  const uint tidGrid = blockDim.x * (blockIdx.x - blocks.start[r]) + threadIdx.x;
+  const uint tidGrid = blockDim.x * blockIdx.x + threadIdx.x;
   if (tidGrid == 0) {
     atomicAdd(&deviceCounters[Counters<typename SubsettingAlgosKernelConfig::SolverConfig>::SCORES],
               static_cast<uint64_t>(acrLength) * regionLength);
@@ -358,15 +342,12 @@ __global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords
 // Reduce the per-block best guesses from subsettingAlgosKernel to generate a single, best guess. This is then set
 // as the next move for the region. One block per region.
 template <uint32_t blockSize, typename RankT>
-__global__ void reduceBestGuess(IndexAndRank<RankT>* __restrict__ perBlockSolutions,
-                                const __grid_constant__ SubsettingBlocks blocks,
+__global__ void reduceBestGuess(IndexAndRank<RankT>* __restrict__ perBlockSolutions, const uint32_t solutionsCount,
                                 const uint32_t* __restrict__ regionIDsAsIndex, uint32_t* __restrict__ nextMoves,
-                                const uint32_t* __restrict__ regionStarts, const uint32_t* __restrict__ regionLengths,
-                                const uint32_t offset) {
-  perBlockSolutions += blocks.start[blockIdx.x];
-  const uint32_t solutionsCount = blocks.start[blockIdx.x + 1] - blocks.start[blockIdx.x];
-  const uint32_t regionStart = regionStarts[offset + blockIdx.x];
-  const uint32_t regionLength = regionLengths[offset + blockIdx.x];
+                                const __grid_constant__ SubsettingRegions regions) {
+  perBlockSolutions += solutionsCount * blockIdx.x;
+  const uint32_t regionStart = regions.regions[blockIdx.x].start;
+  const uint32_t regionLength = regions.regions[blockIdx.x].length;
 
   uint32_t idx = threadIdx.x;
   IndexAndRankReducer<RankT> reduce;
@@ -391,43 +372,34 @@ __global__ void reduceBestGuess(IndexAndRank<RankT>* __restrict__ perBlockSoluti
   }
 }
 
-// Runs the full kernel for all the subsetting algorithms, plus the reducer afterwards, for regionCount regions in a row
-// starting at offset, all using this config's subset size type. Results in nextMoves populated with the best guess for
-// each region.
+// Runs the full kernel for all the subsetting algorithms, plus the reducer afterwards, for regionCount regions which all
+// use this config's subset size type and the same AC or ACr length. Results in nextMoves populated with the best guess
+// for each region.
 template <typename SubsettingAlgosKernelConfig, typename CodewordT>
 void launchSubsettingKernel(const CodewordT* __restrict__ allCodewords,
                             const CodewordT* __restrict__ regionIDsAsCodeword,
                             const uint32_t* __restrict__ regionIDsAsIndex, uint32_t* __restrict__ nextMoves,
-                            const uint32_t* __restrict__ regionStarts, const uint32_t* __restrict__ regionLengths,
-                            const uint32_t offset, const uint32_t regionCount,
+                            const SubsettingRegions& regions, const uint32_t regionCount,
                             typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__ perBlockSolutions,
                             unsigned long long int* __restrict__ deviceCounters,
-                            const uint32_t* __restrict__ acrBuffer, const uint32_t* __restrict__ acrStarts,
-                            const uint32_t* __restrict__ acrLengths, const thrust::host_vector<uint32_t>& hACrLengths) {
+                            const uint32_t* __restrict__ acrBuffer, uint32_t acrLength) {
   // There's a constant def for blocks, threads, and shared mem layout based on |AC|. With the case equivalence opt,
   // those values are too large as |ACr| < |AC|, often by quite a lot. Adjust the number of blocks here. The threads per
   // block and shared mem size won't change, and they're too large, but that's not the end of the world. Ideally I'd
   // switch to dynamic shared memory, but I'm lazy.
-  SubsettingBlocks blocks;
-  blocks.start[0] = 0;
-  for (uint32_t i = 0; i < regionCount; i++) {
-    auto numBlocks = SubsettingAlgosKernelConfig::NUM_BLOCKS;
-    if (acrStarts != nullptr && hACrLengths[offset + i] != cuda::std::numeric_limits<uint32_t>::max()) {
-      numBlocks =
-          SubsettingAlgosKernelConfig::numBlocks(hACrLengths[offset + i], SubsettingAlgosKernelConfig::THREADS_PER_BLOCK);
-    }
-    blocks.start[i + 1] = blocks.start[i] + numBlocks;
+  auto numBlocks = SubsettingAlgosKernelConfig::NUM_BLOCKS;
+  if (acrLength != CodewordT::TOTAL_CODEWORDS) {
+    numBlocks = SubsettingAlgosKernelConfig::numBlocks(acrLength, SubsettingAlgosKernelConfig::THREADS_PER_BLOCK);
   }
 
   subsettingAlgosKernel<SubsettingAlgosKernelConfig>
-      <<<blocks.start[regionCount], SubsettingAlgosKernelConfig::THREADS_PER_BLOCK>>>(
-          allCodewords, regionIDsAsCodeword, regionStarts, regionLengths, offset, regionCount, blocks,
-          perBlockSolutions, deviceCounters, acrBuffer, acrStarts, acrLengths);
+      <<<dim3(numBlocks, regionCount), SubsettingAlgosKernelConfig::THREADS_PER_BLOCK>>>(
+          allCodewords, regionIDsAsCodeword, regions, perBlockSolutions, deviceCounters, acrBuffer, acrLength);
   CubDebug(cudaGetLastError());
 
   // nb: block size on this one must be a power of 2
-  reduceBestGuess<128, typename SubsettingAlgosKernelConfig::ALGO::RankT><<<regionCount, 128>>>(
-      perBlockSolutions, blocks, regionIDsAsIndex, nextMoves, regionStarts, regionLengths, offset);
+  reduceBestGuess<128, typename SubsettingAlgosKernelConfig::ALGO::RankT>
+      <<<regionCount, 128>>>(perBlockSolutions, numBlocks, regionIDsAsIndex, nextMoves, regions);
   CubDebug(cudaGetLastError());
 }
 
@@ -580,6 +552,7 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   thrust::device_vector<uint32_t> dRegionStarts(dRegionIDs.size());
   thrust::device_vector<uint32_t> dRegionLengths(dRegionIDs.size());
   thrust::host_vector<uint32_t> hRegionLengths(dRegionIDs.size());
+  thrust::host_vector<uint32_t> hRegionStarts(dRegionIDs.size());
 
   // Space for the intermediate reduction results out of the main subsetting algos kernel. We need a chunk of space for
   // every region in a launch, and we more or less blocks depending on the subset sizes. So allocate the max number of
@@ -602,8 +575,6 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   }
   thrust::device_vector<uint32_t> dACrBuffer(ACR_BUFFER_SIZE);
   auto pdACrBuffer = thrust::raw_pointer_cast(dACrBuffer.data());
-  thrust::device_vector<uint32_t> dACrStarts;
-  thrust::device_vector<uint32_t> dACrLengths;
   thrust::device_vector<ZFColors> dZFColors(dRegionIDs.size());
   // The colors each game has played so far, with bit `color` set if played. Starts empty.
   thrust::device_vector<uint32_t> dPlayedColors(applySymOpt ? dRegionIDs.size() : 0);
@@ -764,8 +735,6 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
     uint32_t searchStart = tinyRegionCount + fdFoundCount;
 
     thrust::host_vector<ZFColors> hZFColors;
-    uint32_t* pdACrStarts = nullptr;
-    uint32_t* pdACrLengths = nullptr;
     if constexpr (applySymOpt) {
       // Sort the remaining regions by Zero/Free colors, so we can share ACr among them. nb: skipping the tiny and fully
       // discriminated regions, and keeping region starts and lengths associated with the Zero and Free data.
@@ -775,7 +744,9 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
       hZFColors = dZFColors;
     }
 
-    // The remaining regions have moved, so pull their lengths back again to pick the subset size type for each.
+    // The remaining regions have moved, so pull their starts and lengths back again to group them for the launches.
+    thrust::copy(dRegionStarts.begin() + searchStart, dRegionStarts.begin() + regionCount,
+                 hRegionStarts.begin() + searchStart);
     thrust::copy(dRegionLengths.begin() + searchStart, dRegionLengths.begin() + regionCount,
                  hRegionLengths.begin() + searchStart);
 
@@ -786,45 +757,53 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
       return config8::shouldUseType(regionLength) ? 1 : config16::shouldUseType(regionLength) ? 2 : 4;
     };
 
+    thrust::host_vector<uint32_t> hACrStarts;
     thrust::host_vector<uint32_t> hACrLengths;
     uint32_t offset = searchStart;
     while (offset < regionCount) {
       auto end = regionCount;
       if constexpr (applySymOpt) {
         // Build as many ACr as will fit within our fixed buffer.
-        end = buildSomeACr(offset, hZFColors, dAllCodewords, regionCount, dACrBuffer, dACrStarts, dACrLengths,
-                           hACrLengths);
-        pdACrStarts = thrust::raw_pointer_cast(dACrStarts.data());
-        pdACrLengths = thrust::raw_pointer_cast(dACrLengths.data());
+        end = buildSomeACr(offset, hZFColors, dAllCodewords, regionCount, dACrBuffer, hACrStarts, hACrLengths);
       }
 
-      // Kickoff the full subsetting kernel for the remaining regions, each launch taking up to
-      // concurrentSubsettingKernels regions in a row which use the same subset size type. This is where all the time is
-      // spent.
+      // Kickoff the full subsetting kernel for these regions. Each launch takes up to concurrentSubsettingKernels
+      // regions which use the same subset size type and the same AC or ACr length, so they all get the same number of
+      // blocks. This is where all the time is spent.
+      std::map<std::pair<int, uint32_t>, std::vector<uint32_t>> batches;  // By subset size type and AC or ACr length
+      for (uint32_t i = offset; i < end; i++) {
+        uint32_t acrLength = CodewordT::TOTAL_CODEWORDS;
+        if (applySymOpt && hACrStarts[i] != cuda::std::numeric_limits<uint32_t>::max()) {
+          acrLength = hACrLengths[i];
+        }
+        batches[{subsetSizeBytes(hRegionLengths[i]), acrLength}].push_back(i);
+      }
+
       auto pdPerBlockSolutions = thrust::raw_pointer_cast(dPerBlockSolutions.data());
-      while (offset < end) {
-        auto bytes = subsetSizeBytes(hRegionLengths[offset]);
-        uint32_t regionsToDo = 1;
-        while (regionsToDo < concurrentSubsettingKernels && offset + regionsToDo < end &&
-               subsetSizeBytes(hRegionLengths[offset + regionsToDo]) == bytes) {
-          regionsToDo++;
-        }
+      for (auto& [batch, regionIndices] : batches) {
+        auto [bytes, acrLength] = batch;
+        for (size_t j = 0; j < regionIndices.size(); j += concurrentSubsettingKernels) {
+          uint32_t regionsToDo = std::min<size_t>(concurrentSubsettingKernels, regionIndices.size() - j);
+          SubsettingRegions regions;
+          for (uint32_t k = 0; k < regionsToDo; k++) {
+            auto i = regionIndices[j + k];
+            regions.regions[k] = {hRegionStarts[i], hRegionLengths[i],
+                                  applySymOpt ? hACrStarts[i] : cuda::std::numeric_limits<uint32_t>::max()};
+          }
 
-        if (bytes == 1) {
-          launchSubsettingKernel<config8>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves,
-                                          pdRegionStarts, pdRegionLengths, offset, regionsToDo, pdPerBlockSolutions,
-                                          pdDeviceCounters, pdACrBuffer, pdACrStarts, pdACrLengths, hACrLengths);
-        } else if (bytes == 2) {
-          launchSubsettingKernel<config16>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves,
-                                           pdRegionStarts, pdRegionLengths, offset, regionsToDo, pdPerBlockSolutions,
-                                           pdDeviceCounters, pdACrBuffer, pdACrStarts, pdACrLengths, hACrLengths);
-        } else {
-          launchSubsettingKernel<config32>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves,
-                                           pdRegionStarts, pdRegionLengths, offset, regionsToDo, pdPerBlockSolutions,
-                                           pdDeviceCounters, pdACrBuffer, pdACrStarts, pdACrLengths, hACrLengths);
+          if (bytes == 1) {
+            launchSubsettingKernel<config8>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
+                                            regionsToDo, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer, acrLength);
+          } else if (bytes == 2) {
+            launchSubsettingKernel<config16>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
+                                             regionsToDo, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer, acrLength);
+          } else {
+            launchSubsettingKernel<config32>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
+                                             regionsToDo, pdPerBlockSolutions, pdDeviceCounters, pdACrBuffer, acrLength);
+          }
         }
-        offset += regionsToDo;
       }
+      offset = end;
     }
 
     counters[Counters<SolverConfig>::TINY_REGIONS] += tinyRegionCount;
@@ -956,17 +935,16 @@ void SolverCUDA<SolverConfig>::buildZerosAndFrees(const CodewordT* pdAllCodeword
       }));
 }
 
-// Build as many ACr as will fit in the fixed-size buffer, and leave their locations in device memory, associated with
-// each region.
+// Build as many ACr as will fit in the fixed-size buffer, and leave their locations and lengths in hACrStarts and
+// hACrLengths, associated with each region.
 template <typename SolverConfig>
 uint32_t SolverCUDA<SolverConfig>::buildSomeACr(uint32_t start, thrust::host_vector<ZFColors>& hZFColors,
                                                 thrust::device_vector<CodewordT>& dAllCodewords, uint32_t regionCount,
                                                 thrust::device_vector<uint32_t>& dACrBuffer,
-                                                thrust::device_vector<uint32_t>& dACrStarts,
-                                                thrust::device_vector<uint32_t>& dACrLengths,
+                                                thrust::host_vector<uint32_t>& hACrStarts,
                                                 thrust::host_vector<uint32_t>& hACrLengths) {
   auto& acrCache = getACrCache();
-  thrust::host_vector<uint32_t> hACrStarts(hZFColors.size());
+  hACrStarts.resize(hZFColors.size());
   hACrLengths.resize(hZFColors.size());
   ZFColors lastColors{0, 0};
   uint32_t currentACrStart = 0;
@@ -1016,9 +994,6 @@ uint32_t SolverCUDA<SolverConfig>::buildSomeACr(uint32_t start, thrust::host_vec
     counters[Counters<SolverConfig>::ACR_COUNT] += 1;
     counters[Counters<SolverConfig>::ACR_SIZE] += currentACrLength;
   }
-
-  dACrStarts = hACrStarts;
-  dACrLengths = hACrLengths;
 
   return i;
 }

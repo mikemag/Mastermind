@@ -132,8 +132,8 @@ class SolverCUDA : public Solver {
 
   uint32_t buildSomeACr(uint32_t start, thrust::host_vector<ZFColors>& dZFColors,
                         thrust::device_vector<CodewordT>& dAllCodewords, uint32_t regionCount,
-                        thrust::device_vector<uint32_t>& dACrBuffer, thrust::device_vector<uint32_t>& dACrStarts,
-                        thrust::device_vector<uint32_t>& dACrLengths, thrust::host_vector<uint32_t>& hACrLengths);
+                        thrust::device_vector<uint32_t>& dACrBuffer, thrust::host_vector<uint32_t>& hACrStarts,
+                        thrust::host_vector<uint32_t>& hACrLengths);
 };
 
 #include "solver_cuda.inl"
