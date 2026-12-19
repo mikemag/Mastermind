@@ -266,12 +266,11 @@ struct SubsettingRegions {
 // One launch handles a batch of regions, one per blockIdx.y. Each region's blocks leave their best guesses in their own
 // row of perBlockSolutions.
 template <typename SubsettingAlgosKernelConfig, typename CodewordT>
-__global__ void subsettingAlgosKernel(const CodewordT* __restrict__ allCodewords,
-                                      const CodewordT* __restrict__ regionIDsAsCodeword,
-                                      const __grid_constant__ SubsettingRegions regions,
-                                      typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__
-                                          perBlockSolutions,
-                                      const uint32_t* __restrict__ acrBuffer, uint32_t acrLength) {
+__global__ void subsettingAlgosKernel(
+    const CodewordT* __restrict__ allCodewords, const CodewordT* __restrict__ regionIDsAsCodeword,
+    const __grid_constant__ SubsettingRegions regions,
+    typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__ perBlockSolutions,
+    const uint32_t* __restrict__ acrBuffer, uint32_t acrLength) {
   __shared__ typename SubsettingAlgosKernelConfig::SharedMemLayout sharedMem;
 
   const uint32_t regionStart = regions.regions[blockIdx.y].start;
@@ -367,9 +366,9 @@ __global__ void reduceBestGuess(IndexAndRank<RankT>* __restrict__ perBlockSoluti
   }
 }
 
-// Runs the full kernel for all the subsetting algorithms, plus the reducer afterwards, for regionCount regions which all
-// use this config's subset size type and the same AC or ACr length. Results in nextMoves populated with the best guess
-// for each region.
+// Runs the full kernel for all the subsetting algorithms, plus the reducer afterwards, for regionCount regions which
+// all use this config's subset size type and the same AC or ACr length. Results in nextMoves populated with the best
+// guess for each region.
 template <typename SubsettingAlgosKernelConfig, typename CodewordT>
 void launchSubsettingKernel(const CodewordT* __restrict__ allCodewords,
                             const CodewordT* __restrict__ regionIDsAsCodeword,
@@ -504,7 +503,8 @@ __global__ void nextGuessTiny(const uint32_t* __restrict__ regionIDsAsIndex, uin
 
 // The Zero and Free colors of each ACr to build in one pass over AC, and where it goes in the ACr buffer. Passed to the
 // kernel by value.
-constexpr static uint32_t acrPerBuildLaunch = 2048;
+constexpr static uint32_t acrPerBuildLaunch = 2048;  // Largest power of two within the 32 KB kernel parameter limit
+constexpr static uint32_t acrBuildThreadsPerBlock = 256;  // Arbitrary: 64-256 give the same occupancy
 struct ACrBuildList {
   struct ACr {
     uint32_t zero;
@@ -527,11 +527,11 @@ __global__ void buildACr(const CodewordT* __restrict__ allCodewords, const __gri
   for (uint32_t k = 0; k < buildCount; k++) {
     const bool isRepresentative = isCodeword && cw.isClassRepresentative(builds.acr[k].zero, builds.acr[k].free);
     const uint32_t representatives = __ballot_sync(0xFFFFFFFF, isRepresentative);
-    if (representatives == 0) continue;
+    if (representatives == 0) continue;  // none in this warp!
 
     const int leader = __ffs(representatives) - 1;
     uint32_t base = 0;
-    if (lane == leader) base = atomicAdd(&acrFill[k], __popc(representatives));
+    if (lane == leader) base = atomicAdd(&acrFill[k], __popc(representatives));  // space for this warp's results
     base = __shfl_sync(0xFFFFFFFF, base, leader);
     if (isRepresentative) {
       acrBuffer[builds.acr[k].start + base + __popc(representatives & ((1u << lane) - 1))] = index;
@@ -623,25 +623,25 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
     // Score all games against their next guess, if any, which was given per-region. Append the score to the game's
     // region id, and note the colors played if we'll need them to find Free below.
     auto pdAllCodewords = thrust::raw_pointer_cast(dAllCodewords.data());
-    thrust::for_each(
-        dRegionIDs.begin(), dRegionIDsEnd,
-        [depth, pdAllCodewords, pdNextMoves, pdPlayedColors] __device__(RegionID & regionID) {
-          auto cwi = regionID.index;
-          uint8_t s = scoreCodewords<SolverConfig>(
-              pdAllCodewords[cwi].packedCodeword(), pdAllCodewords[cwi].packedColorsCUDA(),
-              pdAllCodewords[pdNextMoves[cwi]].packedCodeword(), pdAllCodewords[pdNextMoves[cwi]].packedColorsCUDA());
-          regionID.append(s, depth);
+    thrust::for_each(dRegionIDs.begin(), dRegionIDsEnd,
+                     [depth, pdAllCodewords, pdNextMoves, pdPlayedColors] __device__(RegionID & regionID) {
+                       auto cwi = regionID.index;
+                       uint8_t s = scoreCodewords<SolverConfig>(pdAllCodewords[cwi].packedCodeword(),
+                                                                pdAllCodewords[cwi].packedColorsCUDA(),
+                                                                pdAllCodewords[pdNextMoves[cwi]].packedCodeword(),
+                                                                pdAllCodewords[pdNextMoves[cwi]].packedColorsCUDA());
+                       regionID.append(s, depth);
 
-          if constexpr (applySymOpt) {
-            auto guessColors = pdAllCodewords[pdNextMoves[cwi]].packedColors();
-            for (uint8_t color = 1; color <= SolverConfig::COLOR_COUNT; color++) {
-              if ((guessColors & 0xFF) != 0) {
-                pdPlayedColors[cwi] |= (1 << color);
-              }
-              guessColors >>= 8;
-            }
-          }
-        });
+                       if constexpr (applySymOpt) {
+                         auto guessColors = pdAllCodewords[pdNextMoves[cwi]].packedColors();
+                         for (uint8_t color = 1; color <= SolverConfig::COLOR_COUNT; color++) {
+                           if ((guessColors & 0xFF) != 0) {
+                             pdPlayedColors[cwi] |= (1 << color);
+                           }
+                           guessColors >>= 8;
+                         }
+                       }
+                     });
     counters[Counters<SolverConfig>::SCORES] += dRegionIDsEnd - dRegionIDs.begin();
 
     // Push won games to the end and focus on the remaining games
@@ -752,9 +752,9 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
           thrust::raw_pointer_cast(dFDFound.data()));
       CubDebug(cudaGetLastError());
 
-      auto begin = thrust::make_zip_iterator(dRegionStarts.begin() + tinyRegionCount,
-                                             dRegionLengths.begin() + tinyRegionCount,
-                                             dZFColors.begin() + tinyRegionCount);
+      auto begin =
+          thrust::make_zip_iterator(dRegionStarts.begin() + tinyRegionCount, dRegionLengths.begin() + tinyRegionCount,
+                                    dZFColors.begin() + tinyRegionCount);
       fdFoundCount = thrust::partition(begin, begin + fdRegionCount, dFDFound.begin(),
                                        [] __device__(uint8_t found) { return found != 0; }) -
                      begin;
@@ -791,8 +791,8 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
       auto end = regionCount;
       if constexpr (applySymOpt) {
         // Build as many ACr as will fit within our fixed buffer.
-        end = buildSomeACr(offset, hZFColors, dAllCodewords, regionCount, dACrBuffer, dACrFill, hACrStarts,
-                           hACrLengths);
+        end =
+            buildSomeACr(offset, hZFColors, dAllCodewords, regionCount, dACrBuffer, dACrFill, hACrStarts, hACrLengths);
       }
 
       // Kickoff the full subsetting kernel for these regions. Each launch takes up to concurrentSubsettingKernels
@@ -824,11 +824,11 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
             launchSubsettingKernel<config8>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
                                             regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
           } else if (bytes == 2) {
-            launchSubsettingKernel<config16>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
-                                             regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
+            launchSubsettingKernel<config16>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves,
+                                             regions, regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
           } else {
-            launchSubsettingKernel<config32>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves, regions,
-                                             regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
+            launchSubsettingKernel<config32>(pdAllCodewords, pdRegionsAsCodeword, pdRegionsAsIndex, pdNextMoves,
+                                             regions, regionsToDo, pdPerBlockSolutions, pdACrBuffer, acrLength);
           }
         }
       }
@@ -974,21 +974,24 @@ uint32_t SolverCUDA<SolverConfig>::buildSomeACr(uint32_t start, thrust::host_vec
   // the builds, they just queue up ahead of the searches.
   ACrBuildList builds;
   uint32_t buildCount = 0;
+#ifndef NDEBUG
   std::vector<uint32_t> buildLengths;  // Only to check the builds in debug builds
+#endif
   auto pdACrFill = thrust::raw_pointer_cast(dACrFill.data());
+
   auto launchBuilds = [&]() {
     if (buildCount == 0) return;
     CubDebug(cudaMemsetAsync(pdACrFill, 0, buildCount * sizeof(uint32_t)));
-    buildACr<<<(CodewordT::TOTAL_CODEWORDS + 255) / 256, 256>>>(thrust::raw_pointer_cast(dAllCodewords.data()),
-                                                                builds, buildCount, pdACrFill,
-                                                                thrust::raw_pointer_cast(dACrBuffer.data()));
+    const uint32_t blocks = (CodewordT::TOTAL_CODEWORDS + acrBuildThreadsPerBlock - 1) / acrBuildThreadsPerBlock;
+    buildACr<<<blocks, acrBuildThreadsPerBlock>>>(thrust::raw_pointer_cast(dAllCodewords.data()), builds, buildCount,
+                                                  pdACrFill, thrust::raw_pointer_cast(dACrBuffer.data()));
     CubDebug(cudaGetLastError());
 #ifndef NDEBUG
     thrust::host_vector<uint32_t> fill(dACrFill.begin(), dACrFill.begin() + buildCount);
     for (uint32_t k = 0; k < buildCount; k++) assert(fill[k] == buildLengths[k]);
+    buildLengths.clear();
 #endif
     buildCount = 0;
-    buildLengths.clear();
   };
 
   hACrStarts.resize(hZFColors.size());
@@ -1030,7 +1033,9 @@ uint32_t SolverCUDA<SolverConfig>::buildSomeACr(uint32_t start, thrust::host_vec
     }
 
     builds.acr[buildCount++] = {c.zero, c.free, currentACrStart};
+#ifndef NDEBUG
     buildLengths.push_back(currentACrLength);
+#endif
     if (buildCount == acrPerBuildLaunch) launchBuilds();
     hACrStarts[i] = currentACrStart;
     hACrLengths[i] = currentACrLength;
