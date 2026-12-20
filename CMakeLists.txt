@@ -93,16 +93,13 @@ if (CMAKE_CUDA_COMPILER)
             CXX_STANDARD 20
             CUDA_STANDARD 20
             CUDA_STANDARD_REQUIRED ON
-            CUDA_SEPARABLE_COMPILATION ON
             CUDA_ARCHITECTURES "89")
     target_compile_options(mastermind PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:
             --generate-line-info
             --use_fast_math
-            --relocatable-device-code=true
             --default-stream per-thread
             -fno-omit-frame-pointer
             --extended-lambda
-            -dc
             --std=c++20
             --forward-unknown-to-host-compiler -march=native
             >)
