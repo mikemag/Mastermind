@@ -27,25 +27,25 @@ The current algorithm executes in 14.2s.
 
 Games are named by their size, so 4p6c has 4 pins and 6 colors.
 
-| Symbol                 | Meaning                                                                             |
-|:-----------------------|:------------------------------------------------------------------------------------|
-| $p$, $c$               | The number of pins and colors                                                       |
-| $n = c^p$              | The number of codewords, and so the number of games                                 |
-| $\mathrm{AC}$          | All codewords                                                                       |
-| $\mathrm{PS}$          | The possible solutions for a game, given its guesses and scores so far              |
-| $x$, $y$               | Any two codewords                                                                   |
-| $g$                    | A game, which is identified by its secret                                           |
-| $G$                    | The games which are still being played                                              |
-| $q$                    | A guess. $q_i$ is the one played on turn $i$                                        |
-| $b$, $w$               | The number of black and white hits                                                  |
-| $s$                    | A score, which is a pair $(b, w)$                                                   |
-| $\mathrm{score}(x, y)$ | The [score](Scoring_Functions.md#scoring) for $x$ and $y$, in either order          |
-| $t$                    | The number of different scores, $p(p + 3)/2$                                        |
-| $h$                    | A history: a sequence of scores. $h(g)$ is the history of game $g$                  |
-| $R_h$                  | A region: the set of all games with history $h$                                     |
-| $N(g)$                 | The next guess for game $g$                                                         |
-| $m_s$                  | How many codewords in $\mathrm{PS}$ have the score $s$ for some guess               |
-| $\mathrm{AC_r}$        | The codewords left to consider after case equivalence                               |
+| Symbol                 | Meaning                                                                    |
+|:-----------------------|:---------------------------------------------------------------------------|
+| $p$, $c$               | The number of pins and colors                                              |
+| $n = c^p$              | The number of codewords, and so the number of games                        |
+| $\mathrm{AC}$          | All codewords                                                              |
+| $\mathrm{PS}$          | The possible solutions for a game, given its guesses and scores so far     |
+| $x$, $y$               | Any two codewords                                                          |
+| $g$                    | A game, which is identified by its secret                                  |
+| $G$                    | The games which are still being played                                     |
+| $q$                    | A guess. $q_i$ is the one played on turn $i$                               |
+| $b$, $w$               | The number of black and white hits                                         |
+| $s$                    | A score, which is a pair $(b, w)$                                          |
+| $\mathrm{score}(x, y)$ | The [score](Scoring_Functions.md#scoring) for $x$ and $y$, in either order |
+| $t$                    | The number of different scores, $p(p + 3)/2$                               |
+| $h$                    | A history: a sequence of scores. $h(g)$ is the history of game $g$         |
+| $R_h$                  | A region: the set of all games with history $h$                            |
+| $N(g)$                 | The next guess for game $g$                                                |
+| $m_s$                  | How many codewords in $\mathrm{PS}$ have the score $s$ for some guess      |
+| $\mathrm{AC_r}$        | The codewords left to consider after case equivalence                      |
 
 # Prior Approaches
 
@@ -120,11 +120,11 @@ and next guesses for a game.
 2. For each game $g$ in $G$, set its next guess $N(g) = q_1$, the precomputed starting guess, and its history
    $h(g) = ()$
 3. While there are games in $G$:
-   1. For each $g$ in $G$, append $\mathrm{score}(N(g), g)$ to $h(g)$
-   2. Remove any game just won from $G$, i.e., where $N(g) = g$
-   3. For each different history $h$ of the games left in $G$:
-      1. Using $\mathrm{PS} = R_h$, compute a new guess $q$
-      2. Set $N(g) = q$ for each $g$ in $R_h$
+1. For each $g$ in $G$, append $\mathrm{score}(N(g), g)$ to $h(g)$
+2. Remove any game just won from $G$, i.e., where $N(g) = g$
+3. For each different history $h$ of the games left in $G$:
+1. Using $\mathrm{PS} = R_h$, compute a new guess $q$
+2. Set $N(g) = q$ for each $g$ in $R_h$
 
 This algorithm has a few important properties:
 
@@ -147,7 +147,8 @@ and it's what lets the case equivalence optimization below skip codewords withou
 ## Reference CPU Implementation
 
 A simple, serial, CPU-only, C++ implementation of this algorithm is given
-in [`solver_cpu_reference.inl`](https://github.com/mikemag/Mastermind/blob/178bebe5765c98d13e3053f8a9b5949a51c7fec3/solver_cpu_reference.inl#L37).
+in [
+`solver_cpu_reference.inl`](https://github.com/mikemag/Mastermind/blob/178bebe5765c98d13e3053f8a9b5949a51c7fec3/solver_cpu_reference.inl#L37).
 There are no optimizations, and it should be fairly readable and easily proved correct, if a little slow.
 
 # Translation to CUDA
@@ -163,9 +164,12 @@ might have capabilities which would suggest different tuning.
 Every game gets a stable index, which is the same as the index for its winning secret in $\mathrm{AC}$. $\mathrm{AC}$ is
 held in a single device vector, and game indexes are used in a variety of places.
 
-There is a single device vector of next moves, $N$, which is a parallel vector to $\mathrm{AC}$ and is pre-filled with the
-initial guess appropriate for the game configuration. I use $N_i$ to mean the contents of $N$ for turn $i$; each turn the
-new guesses $N_{i+1}$ overwrite $N_i$ in place, after $N_i$ has been scored. At the end of each turn $N$ is copied back to
+There is a single device vector of next moves, $N$, which is a parallel vector to $\mathrm{AC}$ and is pre-filled with
+the
+initial guess appropriate for the game configuration. I use $N_i$ to mean the contents of $N$ for turn $i$; each turn
+the
+new guesses $N_{i+1}$ overwrite $N_i$ in place, after $N_i$ has been scored. At the end of each turn $N$ is copied back
+to
 the host, which keeps the sequence of $N_i$ for post-processing into per-game moves and strategy output. We don't need a
 set of used codewords on the device: a codeword which has already been played can never be chosen again. Every possible
 solution got the same score from it, so it puts them all in a single subset, which is the worst possible rank, while any
@@ -214,7 +218,8 @@ I have chosen to ignore all of them.
 
 ## Phase 2
 
-Next, we search for a new guess for every active region, and record those guesses in the $N_{i+1}$ vector to be played on
+Next, we search for a new guess for every active region, and record those guesses in the $N_{i+1}$ vector to be played
+on
 the next round.
 
 We consider regions of size 1 and 2 "tiny", and these are all handled at once by a single kernel. This
@@ -227,19 +232,23 @@ regions no larger than the number of possible scores for a game (e.g., $t = 14$ 
 different optimizations and custom kernels for each of these cases and tested them all, and much like all of Phase 1 the
 gains are insignificant vs. the work done on larger regions. Again, I've left them all out in favor of simplicity.
 
-If the case equivalence optimization is enabled, discussed below, the big regions are sorted by Zero/Free colors. This
-allows us to generate $\mathrm{AC_r}$ for multiple regions at once and share them well. A fixed-sized $\mathrm{AC_r}$
-buffer is used to keep memory bounded, and the buffer is filled eagerly.
+Big regions no larger than the total number of possible scores might have a fully discriminating guess, discussed
+below. Regions are sorted by length, so these are the ones right after the tiny regions. The `fullyDiscriminatingOpt`
+kernel is launched once for all of them, with a block of just 32 threads per region. Each thread considers a single
+codeword from $\mathrm{PS}$ and does the work to score it against every other codeword in $\mathrm{PS}$, computing the
+number of subsets. If a codeword is found which fully discriminates the possibilities in $\mathrm{PS}$ then that is used
+as the best guess and $N_{i+1}$ is updated appropriately. Each region is flagged with whether a guess was found, and a
+partition on those flags moves the regions which are done in front of the rest. The rest need the full search, along
+with all the larger regions.
 
-All big regions are handled in chunks of 256 at a time. A simple kernel `nextGuessForRegions` is launched which uses the
-region size to decide which kernels to use to search for the best next guess. Only the regions which have an
-$\mathrm{AC_r}$ generated are processed, and once those are done we iterate and build more $\mathrm{AC_r}$, and keep
-going with the next group of big regions until they're all done.
+If the case equivalence optimization is enabled, discussed below, the regions which still need the full search are
+sorted by Zero/Free colors. This allows regions to share each $\mathrm{AC_r}$, and lets us build them in groups. The
+starts and lengths of these regions are returned to the CPU, along with their Zero/Free colors.
 
-The main kernel, `subsettingAlgosKernel`, is launched when no other optimization can be performed, and we must consider
-every codeword in $\mathrm{AC}$ as a possible next guess. This is launched with maximum parallelism and is specialized
-for GPU occupancy based on the size of the region (and thus $\mathrm{PS}$). See the discussion of subset sizes below for
-more details.
+The main kernel, `subsettingAlgosKernel`, is used when no other optimization can be performed, and we must consider
+every codeword in $\mathrm{AC}$ (or $\mathrm{AC_r}$) as a possible next guess. It's launched with maximum parallelism
+and is specialized for GPU occupancy based on the size of the region (and thus $\mathrm{PS}$). See the discussion of
+subset sizes below for more details.
 
 Each thread considers a single codeword from $\mathrm{AC}$ (or $\mathrm{AC_r}$) and does the work to score it against
 every codeword in $\mathrm{PS}$ (aka $R_h$) to accumulate subset sizes. The thread's codeword is given a rank based on
@@ -248,18 +257,36 @@ guess for the block. Each block deposits the per-block best guess into temporary
 kernel, `reduceBestGuess`, is used to reduce these to the single best guess. This is written to $N_{i+1}$ in parallel by
 the reduction threads.
 
-If the region size is less than or equal to the total number of possible scores then we have the opportunity to perform
-the fully discriminating optimization discussed below. The `fullyDiscriminatingOpt` kernel is launched for these regions
-with just 32 threads. Each thread considers a single codeword from $\mathrm{PS}$ and does the work to score it against
-every other codeword in $\mathrm{PS}$, computing the number of subsets. If a codeword is found which fully discriminates
-the possibilities in $\mathrm{PS}$ then that is used as the best guess and $N_{i+1}$ is updated appropriately. If no
-such codeword is found, it launches `subsettingAlgosKernel`.
+The CPU launches these searches directly, since it already has the length of every region. It groups the regions by
+the subset size type they need and by the length of the $\mathrm{AC}$ or $\mathrm{AC_r}$ they search, so every region in
+a group needs the same number of blocks. Each group is launched in batches of up to 256 regions, with the batch's
+regions passed to the kernel by value as a `__grid_constant__` parameter. The grid is two dimensional: `blockIdx.y`
+picks the region, and `blockIdx.x` picks a slice of its $\mathrm{AC}$ or $\mathrm{AC_r}$. `reduceBestGuess` then
+runs with a block for each region in the batch.
 
-The chunks of big regions are stacked up into the same CUDA stream so that a fixed temporary space can be used for the
-storage between `subsettingAlgosKernel` and `reduceBestGuess`.
+All of these launches go into the same CUDA stream, so a fixed temporary space for 256 regions can be used for the
+storage between `subsettingAlgosKernel` and `reduceBestGuess`. The CPU never waits on the GPU while it queues them.
 
 Once all kernels are launched we synchronize for the last time this round, waiting for all next guesses to be computed.
 We now have next guesses updated for all active games in the $N_{i+1}$ vector.
+
+Launch overhead is negligible. On a 4090, the median gap between search kernels is under a microsecond, and in games
+taking 20 to 50 seconds the GPU sits idle within the searches for only 2 to 5 ms per game. In the busy turns, nearly all
+launches carry a full 256 regions.
+
+### Dynamic Parallelism
+
+Earlier versions made these decisions on the GPU with CUDA dynamic parallelism. We looked at the size of each big region
+in parallel and launched `fullyDiscriminatingOpt` or `subsettingAlgosKernel` for it from the device,
+and `fullyDiscriminatingOpt` launched `subsettingAlgosKernel` itself when it found no fully discriminating guess. This
+was superior to my CPU launch implementation at the time, but it made every big region a separate launch. Recent
+versions of CUDA dynamic parallelism developed a bug which also caused these kernels to randomly stall, which ultimately
+motivated me to move away from it.
+
+The CPU already has the length of every region after Phase 1, and it gets the fully discriminating results back with
+one partition, so it can size and batch every launch itself. The host-launched version is simpler, 3% to 10% faster on
+its own, and it made room for building $\mathrm{AC_r}$ in groups, below, which made the 6p13c and 6p14c games 12% to 44%
+faster.
 
 # Computing Subset Sizes
 
@@ -316,8 +343,8 @@ games will be won on the subsequent turn. This is only possible if $\lvert \math
 possible scores.
 
 A separate kernel, `fullyDiscriminatingOpt`, is launched for such regions which is optimized for small sizes. If it
-identifies a fully discriminating codeword, it is used as the next guess for the region, otherwise the larger subsetting
-kernel is launched to perform a complete search.
+identifies a fully discriminating codeword, it is used as the next guess for the region, otherwise the region goes on to
+the larger subsetting kernel for a complete search.
 
 A previous CPU implementation also looked for fully discriminating codewords in the full subsetting kernel, and
 performed a simple reduction to select the lexically first such codeword and play that. This saved significant CPU time
@@ -338,20 +365,30 @@ Currently, this optimization is only applied when $c^p > 400{,}000$. Games small
 second, and in such fast games the extra overhead isn't really worth it. A fun comparison is the cutoff for
 `SolverCPUFaster`: 256.
 
-Also note that this is applied *after* the fully discriminating optimization described above. But, because it's not
-clear ahead of time if the FD opt will apply, $\mathrm{AC_r}$ is generated for each FD region even though it may not be
-used. This kept the code simple, but is likely quite wasteful and an obvious point for improvement.
+Also note that this is applied *after* the fully discriminating optimization described above, and only to the regions
+where it found no guess. Earlier versions couldn't know ahead of time if the FD opt would apply, so they built
+$\mathrm{AC_r}$ for every FD region even though it might not be used.
 
 The work done to both compute the Zero and Free sets, and to build every necessary $\mathrm{AC_r}$ sounds large, but in
 fact is almost trivial vs the work to compute the next guess. I originally did it all in its own phase between 1 and 2
 to measure the extra time, but it honestly wasn't worth noting. Much like the work done in Phase 1, it is such a tiny
 fraction of the real work needed that it's not worth measuring. It also parallelizes on a GPU easily.
 
+An earlier version had a poor implementation of this, though, with too much host synchronization which left the GPU idle
+for significant time on large games. The switch to building them in groups, described below, brought it back to the
+trivial time noted above.
+
 While each $\mathrm{AC_r}$ is much smaller than $\mathrm{AC}$, there can be a large number of regions in play mid-game,
 and thus a large number of $\mathrm{AC_r}$ needed for those rounds. For games up to a few million codewords, all
 necessary $\mathrm{AC_r}$ were able to fit into device memory on a single 4090 w/ 24GB memory, but larger games
 exhausted the RAM on this system. Thus, a fixed-sized buffer is used for the $\mathrm{AC_r}$, and when it's full the big
 kernels are launched to consume them, then the buffer is filled again, and we rinse and repeat until the round is done.
+
+The buffer holds 128 of the largest $\mathrm{AC_r}$, which is the one for no Zero colors and 2 Free colors: the
+codewords using neither Free color, plus half of the rest, or $(c^p + (c-2)^p)/2$. This ensures at least
+one $\mathrm{AC_r}$ fits in the empty buffer. That's 1.6GiB for 6p13c and 2.5GiB for 6p14c. Each extra fill costs a few
+partly filled search launches, well under a millisecond, and in timing runs everything from 64 to 256 of the
+largest $\mathrm{AC_r}$, or a fixed 8 or 16GiB, played the same games within 0.1% of each other.
 
 The pre-computed $\mathrm{AC_r}$ sizes (see [Symmetry and Case Equivalence in
 Mastermind](Symmetry_and_Case_Equivalence.ipynb)) are used to determine how the sets can pack into the fixed buffer, so
@@ -360,11 +397,17 @@ class representatives is used to filter $\mathrm{AC}$ into $\mathrm{AC_r}$ for a
 The sets are represented with bit fields, and we can determine if a codeword is a class representative by exploiting the
 fact that we use the lexically first codeword as the representative. See [isClassRepresentative](../codeword.inl).
 
-The current implementation takes a fairly straightforward approach to completing big regions with their $\mathrm{AC_r}$.
-They are completed in order sorted by Zero/Free set, then region length. However, this is likely not optimal. The work
-done is $\lvert \mathrm{AC_r} \rvert \cdot \lvert \mathrm{PS} \rvert$ for each region, and that is essentially random
-given the current sorting. It's likely better to batch regions based on total work schedulable instead, but this
-presents a challenge for sharing $\mathrm{AC_r}$ and generating each one only once. More experimentation is necessary.
+The `buildACr` kernel builds up to 2,048 $\mathrm{AC_r}$ in one pass over $\mathrm{AC}$, with the Zero and Free colors
+of each and where it goes in the buffer passed to the kernel by value. 2,048 is the largest power of two whose list fits
+within the 32KB limit on kernel parameters. Each thread checks one codeword against every $\mathrm{AC_r}$ in the list.
+For each one, a warp gathers its class representatives with a ballot and takes space for them all with a single atomic
+add, so the order of codewords within each $\mathrm{AC_r}$ can differ from run to run. That doesn't change any results,
+since the reduction breaks ties by codeword index. Nothing waits for the builds: they're queued in the same stream, just
+ahead of the searches which use them.
+
+Within each fill of the buffer, the regions are grouped for launching by subset size type and $\mathrm{AC_r}$ length,
+as described in Phase 2. The work done is $\lvert \mathrm{AC_r} \rvert \cdot \lvert \mathrm{PS} \rvert$ for each
+region, so the regions in a batch still do different amounts of work, but the GPU stays busy throughout.
 
 It's also possible, if not likely, that this optimization isn't necessary for $\mathrm{PS}$ of size 3, and maybe even 4
 or 5. Those experiments have also not yet been done.
@@ -390,8 +433,8 @@ many games they impact in terms of scoring operations or time.
 |  CE Opt  |   955    |  701,717,829,399,382  |      2.49      |
 | Speedup  |  2.07x   |         1.92x         |                |
 
-And here are log scale plots of the scores performed in all games to-date, with and without this optimization. 
-Recall that the optimization is only enabled when $c^p > 400{,}000$. 
+And here are log scale plots of the scores performed in all games to-date, with and without this optimization.
+Recall that the optimization is only enabled when $c^p > 400{,}000$.
 
 ![Scores, Knuth, CE opt, all games](images/scores_knuth_ce_all.jpg)
 
@@ -442,7 +485,6 @@ which shows what sequence guesses to make for any game played.
 
 There are other interesting stats as a byproduct of the implementation, e.g. number of scoring operations, time spent,
 region counts at each level, etc. These are accumulated in device memory and extracted afterward as well.
-
 
 [^1]: D.E. Knuth. The computer as Master Mind. Journal of Recreational Mathematics, 9(1):1–6, 1976.
 
