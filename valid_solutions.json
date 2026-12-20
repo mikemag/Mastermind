@@ -1116,7 +1116,9 @@
             "6d57b2"
           ]
         ],
-        "desc": "Knuth 6p14c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p14c",
+        "strategy_hash": "60cb0254b4e1f3ed"
       },
       "15": {
         "total_turns": 93090994,
@@ -1133,7 +1135,9 @@
             "758888"
           ]
         ],
-        "desc": "Knuth 6p15c"
+        "strategy_version": 1,
+        "desc": "Knuth 6p15c",
+        "strategy_hash": "db944853d7f707c9"
       }
     },
     "7": {
@@ -1282,7 +1286,9 @@
             "5311111"
           ]
         ],
-        "desc": "Knuth 7p10c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p10c",
+        "strategy_hash": "ee9203ffb3c1d757"
       },
       "11": {
         "total_turns": 148124381,
@@ -1431,7 +1437,9 @@
             "37513751"
           ]
         ],
-        "desc": "Knuth 8p7c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p7c",
+        "strategy_hash": "5cd38307f7c778d3"
       },
       "8": {
         "total_turns": 120477136,
@@ -2745,7 +2753,9 @@
             "5311111"
           ]
         ],
-        "desc": "Most Parts 7p10c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p10c",
+        "strategy_hash": "8f1a0581a9c0ee97"
       },
       "11": {
         "total_turns": 149046017,
@@ -2894,7 +2904,9 @@
             "37513751"
           ]
         ],
-        "desc": "Most Parts 8p7c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p7c",
+        "strategy_hash": "a1a18e322b4ff784"
       },
       "8": {
         "total_turns": 120031735,
@@ -5456,7 +5468,9 @@
             "6d57b2"
           ]
         ],
-        "desc": "Entropy 6p14c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p14c",
+        "strategy_hash": "6524800a72953f2e"
       },
       "15": {
         "total_turns": 90213707,
@@ -5474,7 +5488,9 @@
             "758888"
           ]
         ],
-        "desc": "Entropy 6p15c"
+        "strategy_version": 1,
+        "desc": "Entropy 6p15c",
+        "strategy_hash": "dff83097a2e6142c"
       }
     },
     "7": {
@@ -5620,7 +5636,9 @@
             "5311111"
           ]
         ],
-        "desc": "Entropy 7p10c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p10c",
+        "strategy_hash": "42e59095a7eea20c"
       },
       "11": {
         "total_turns": 144806198,
@@ -5734,7 +5752,9 @@
             "37513751"
           ]
         ],
-        "desc": "Entropy 8p7c"
+        "strategy_version": 1,
+        "desc": "Entropy 8p7c",
+        "strategy_hash": "12d6c78ff8a6af1b"
       },
       "8": {
         "total_turns": 120160686,
