@@ -80,7 +80,8 @@ static constexpr bool shouldTimestampResults = false;
 //   1: Strategy hash and versions recorded, CUDA 13.5
 //   2: No used-codeword check, and less GPU memory used
 //   3: Faster scoring on the GPU via sum of differences with a real hardware SIMD instruction
-static constexpr int systemVersion = 3;
+//   4: Searches launched from the host with no dynamic parallelism, and ACr built many at a time
+static constexpr int systemVersion = 4;
 
 static constexpr auto statsFilenamePrefix = "mastermind_run_stats";
 static constexpr auto pinCountTag = "Pin Count";
