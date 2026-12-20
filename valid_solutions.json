@@ -1305,7 +1305,9 @@
             "57a1357"
           ]
         ],
-        "desc": "Knuth 7p11c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p11c",
+        "strategy_hash": "4eae0006fcbb618e"
       },
       "12": {
         "total_turns": 282859852,
@@ -1322,7 +1324,9 @@
             "616a264"
           ]
         ],
-        "desc": "Knuth 7p12c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p12c",
+        "strategy_hash": "c7859b7f87aade22"
       },
       "13": {
         "total_turns": 512992049,
@@ -1339,7 +1343,9 @@
             "66da91b"
           ]
         ],
-        "desc": "Knuth 7p13c"
+        "strategy_version": 1,
+        "desc": "Knuth 7p13c",
+        "strategy_hash": "1370124448494f27"
       }
     },
     "8": {
@@ -1455,7 +1461,9 @@
             "43813547"
           ]
         ],
-        "desc": "Knuth 8p8c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p8c",
+        "strategy_hash": "dffc8fb563dceca7"
       },
       "9": {
         "total_turns": 325181635,
@@ -1472,7 +1480,9 @@
             "48126629"
           ]
         ],
-        "desc": "Knuth 8p9c"
+        "strategy_version": 1,
+        "desc": "Knuth 8p9c",
+        "strategy_hash": "a0fa8a68d5e8f7d4"
       }
     }
   },
@@ -2772,7 +2782,9 @@
             "57a1357"
           ]
         ],
-        "desc": "Most Parts 7p11c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p11c",
+        "strategy_hash": "680fefda34207c7c"
       },
       "12": {
         "total_turns": 287431410,
@@ -2788,7 +2800,9 @@
             "616a264"
           ]
         ],
-        "desc": "Most Parts 7p12c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p12c",
+        "strategy_hash": "1d27c1b2eae1fafd"
       },
       "13": {
         "total_turns": 524037922,
@@ -2807,7 +2821,9 @@
             "66da91b"
           ]
         ],
-        "desc": "Most Parts 7p13c"
+        "strategy_version": 1,
+        "desc": "Most Parts 7p13c",
+        "strategy_hash": "8aa5a0a0bd86ed6f"
       }
     },
     "8": {
@@ -2923,7 +2939,9 @@
             "43813547"
           ]
         ],
-        "desc": "Most Parts 8p8c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p8c",
+        "strategy_hash": "1dfc984177f777e6"
       },
       "9": {
         "total_turns": 324779559,
@@ -2939,7 +2957,9 @@
             "48126629"
           ]
         ],
-        "desc": "Most Parts 8p9c"
+        "strategy_version": 1,
+        "desc": "Most Parts 8p9c",
+        "strategy_hash": "3ebdd186e8764873"
       }
     }
   },
@@ -5655,7 +5675,9 @@
             "57a1357"
           ]
         ],
-        "desc": "Entropy 7p11c"
+        "strategy_version": 1,
+        "desc": "Entropy 7p11c",
+        "strategy_hash": "b95f99c7d524f9ad"
       }
     },
     "8": {
@@ -5770,7 +5792,9 @@
             "43813547"
           ]
         ],
-        "desc": "Entropy 8p8c"
+        "strategy_version": 1,
+        "desc": "Entropy 8p8c",
+        "strategy_hash": "d8e788094b81160e"
       }
     }
   }
