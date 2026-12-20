@@ -506,6 +506,7 @@ __global__ void nextGuessTiny(const uint32_t* __restrict__ regionIDsAsIndex, uin
 constexpr static uint32_t acrPerBuildLaunch = 2048;  // Largest power of two within the 32 KB kernel parameter limit
 constexpr static uint32_t acrBuildThreadsPerBlock = 256;  // Arbitrary: 64-256 give the same occupancy
 constexpr static uint32_t acrBufferMaxACrs = 128;         // ACr buffer size, in the game's largest ACr
+constexpr static uint64_t acrBufferMaxBytes = 8ull << 30;  // Cap, so the biggest games still fit in GPU memory
 struct ACrBuildList {
   struct ACr {
     uint32_t zero;
@@ -607,13 +608,15 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   auto pdPlayedColors = thrust::raw_pointer_cast(dPlayedColors.data());
 
   // The ACr buffer holds acrBufferMaxACrs of the largest ACr, which is the one for no Zero and 2 Free colors: the
-  // codewords using neither Free color, plus half of the rest. So any ACr fits in an empty buffer. ACr starts are
-  // uint32_t, which caps it at 16 GiB.
+  // codewords using neither Free color, plus half of the rest. So any ACr fits in an empty buffer. It's capped at
+  // acrBufferMaxBytes, which still holds the largest ACr of any game.
   uint32_t ACR_BUFFER_SIZE = 0;
   if constexpr (applySymOpt) {
     constexpr uint64_t neitherFree = constPow<uint64_t>(SolverConfig::COLOR_COUNT - 2, SolverConfig::PIN_COUNT);
     constexpr uint64_t largestACr = (CodewordT::TOTAL_CODEWORDS + neitherFree) / 2;
-    ACR_BUFFER_SIZE = std::min<uint64_t>(largestACr * acrBufferMaxACrs, cuda::std::numeric_limits<uint32_t>::max());
+    constexpr uint64_t maxSize = acrBufferMaxBytes / sizeof(uint32_t);
+    static_assert(largestACr <= maxSize);
+    ACR_BUFFER_SIZE = std::min<uint64_t>(largestACr * acrBufferMaxACrs, maxSize);
   }
   thrust::device_vector<uint32_t> dACrBuffer(ACR_BUFFER_SIZE);
   auto pdACrBuffer = thrust::raw_pointer_cast(dACrBuffer.data());
