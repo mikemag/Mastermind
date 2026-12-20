@@ -505,6 +505,7 @@ __global__ void nextGuessTiny(const uint32_t* __restrict__ regionIDsAsIndex, uin
 // kernel by value.
 constexpr static uint32_t acrPerBuildLaunch = 2048;  // Largest power of two within the 32 KB kernel parameter limit
 constexpr static uint32_t acrBuildThreadsPerBlock = 256;  // Arbitrary: 64-256 give the same occupancy
+constexpr static uint32_t acrBufferMaxACrs = 128;         // ACr buffer size, in the game's largest ACr
 struct ACrBuildList {
   struct ACr {
     uint32_t zero;
@@ -598,18 +599,24 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
   thrust::device_vector<CodewordT> dRegionIDsAsCodeword(dRegionIDs.size());
 
   // Space for the Case Equivalence opts
-  uint32_t ACR_BUFFER_SIZE = 0;
-  if constexpr (applySymOpt) {
-    ACR_BUFFER_SIZE = 1u << 31;  // Arbitrary, and larger than max |ACr|
-  }
-  thrust::device_vector<uint32_t> dACrBuffer(ACR_BUFFER_SIZE);
-  auto pdACrBuffer = thrust::raw_pointer_cast(dACrBuffer.data());
   // How full each ACr being built is, for the ones built together in one pass over AC
   thrust::device_vector<uint32_t> dACrFill(applySymOpt ? acrPerBuildLaunch : 0);
   thrust::device_vector<ZFColors> dZFColors(dRegionIDs.size());
   // The colors each game has played so far, with bit `color` set if played. Starts empty.
   thrust::device_vector<uint32_t> dPlayedColors(applySymOpt ? dRegionIDs.size() : 0);
   auto pdPlayedColors = thrust::raw_pointer_cast(dPlayedColors.data());
+
+  // The ACr buffer holds acrBufferMaxACrs of the largest ACr, which is the one for no Zero and 2 Free colors: the
+  // codewords using neither Free color, plus half of the rest. So any ACr fits in an empty buffer. ACr starts are
+  // uint32_t, which caps it at 16 GiB.
+  uint32_t ACR_BUFFER_SIZE = 0;
+  if constexpr (applySymOpt) {
+    constexpr uint64_t neitherFree = constPow<uint64_t>(SolverConfig::COLOR_COUNT - 2, SolverConfig::PIN_COUNT);
+    constexpr uint64_t largestACr = (CodewordT::TOTAL_CODEWORDS + neitherFree) / 2;
+    ACR_BUFFER_SIZE = std::min<uint64_t>(largestACr * acrBufferMaxACrs, cuda::std::numeric_limits<uint32_t>::max());
+  }
+  thrust::device_vector<uint32_t> dACrBuffer(ACR_BUFFER_SIZE);
+  auto pdACrBuffer = thrust::raw_pointer_cast(dACrBuffer.data());
 
   int depth = 0;
   auto dRegionIDsEnd = dRegionIDs.end();  // The set of active games contracts as we go
