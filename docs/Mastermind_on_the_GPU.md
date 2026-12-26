@@ -459,20 +459,25 @@ This takes one instruction for every four colors, plus a few to total them up.
 This ends up being very efficient and, like the CPU version, far faster than any attempts to memoize results for reuse
 later.
 
-# Variable Sized Codewords
+# Storing Codewords
 
-A codeword up to 8 pins is encoded in a single 32-bit value, with each pin up to 15 colors represented by 4 bits. Color
-counts are pre-computed when forming the codewords and are encoded with 8 bits per count. For a 15 color game we need
-120 bits, so it's encoded into a 128-bit value. However, half the games we wish to play have 8 or fewer colors, wasting
-half of the color count memory.
+A codeword up to 8 pins is encoded in a single 32-bit value, with each pin up to 15 colors represented by 4 bits. The
+scoring function also needs color counts, which are encoded with 8 bits per count. For a 15 color game we need 120 bits,
+so they're packed into a 128-bit value, while games with 8 or fewer colors use a 64-bit value.
 
-The current implementation specializes the `Codeword` type based on game size, and uses 64-bit values for packed color
-counts on smaller game sizes. This is a significant win in terms of memory not only because of the obvious savings of 8
-bytes per codeword, but also due to alignment requirements on the type which resulted in much more waste. This yields
-better coalescing of global memory requests, increased useful data with each request, etc.
+Color counts can always be computed from the pins, so the GPU stores only the pins, as `CodewordPins`. Earlier versions
+stored the color counts with each codeword, as the CPU still does in `Codeword`. With the alignment requirements on the
+type that took 16 bytes per codeword for up to 8 colors and 32 bytes for more, vs. 4 bytes for just the pins. This
+yields better coalescing of global memory requests, increased useful data with each request, etc.
 
-Finally, by reducing the color counts by half the number of vector ops to compute all hits in the scoring function is
-also reduced by half for an extra time savings.
+Every thread in a block scores the same $\mathrm{PS}$, so there's no need for each of them to compute the color counts.
+Instead the block works through $\mathrm{PS}$ together, in chunks of 128 codewords. The threads split up the work of
+reading a chunk and computing its color counts, and leave the results in shared memory. Then each thread scores its own
+codeword against the whole chunk. This takes no more than 2.5KiB of the shared memory, which fits in the space left over
+by the subset sizes.
+
+Finally, the scoring function only reads the color counts a game needs. Fewer colors take fewer vector ops to compute
+all hits, for an extra time savings.
 
 # Processing Results
 

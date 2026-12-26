@@ -72,8 +72,8 @@ struct Counters {
 // and the color counts for a codeword always sum to p, the sum of the mins is p - sum(|s - g|) / 2. The sum of absolute
 // differences is always even.
 //
-// Note this is specialized based on the number of colors in the game. Up to 8 colors are packed into an uint64_t and
-// require fewer ops to reduce.
+// Note this is specialized based on the number of colors in the game. There are 4 colors in each word, and games with
+// fewer colors require fewer ops to reduce. Words past the last color are never read. PSChunk relies on this.
 //
 // Here's the asm for an early draft: https://godbolt.org/z/n1GE5P5GP The current code has a bunch of dependencies that
 // make a quick compiler explorer link hard.
@@ -86,28 +86,63 @@ __device__ uint scoreCodewords(const uint32_t secret, const uint4 secretColors, 
   uint r = ~((((v & 0x77777777u) + 0x77777777u) | v) | 0x77777777u);  // Yields 1 bit per matched pin
   uint b = __popc(r);
 
-  uint sad = __vsadu4(secretColors.z, guessColors.z);
-  sad += __vsadu4(secretColors.w, guessColors.w);
-  if constexpr (SolverConfig::CodewordT::isSize4()) {
-    sad += __vsadu4(secretColors.x, guessColors.x);
-    sad += __vsadu4(secretColors.y, guessColors.y);
-  } else {
-    static_assert(SolverConfig::CodewordT::isSize2());
-  }
+  uint sad = __vsadu4(secretColors.x, guessColors.x);
+  sad += __vsadu4(secretColors.y, guessColors.y);
+  if constexpr (SolverConfig::COLOR_COUNT > 8) sad += __vsadu4(secretColors.z, guessColors.z);
+  if constexpr (SolverConfig::COLOR_COUNT > 12) sad += __vsadu4(secretColors.w, guessColors.w);
   uint allHits = SolverConfig::PIN_COUNT - sad / 2;
 
   return ((b * (2 * SolverConfig::PIN_COUNT + 1 - b)) / 2) + allHits;
 }
 
-// Score all possible solutions against a given secret and compute subset sizes, which are the number of codewords per
-// score.
-template <typename SolverConfig, typename SubsetSizeT, typename CodewordT>
+// Color counts for a codeword, computed from its pins and split into 32-bit words for scoreCodewords().
+template <typename CodewordT>
+__device__ uint4 packedColorsCUDA(const CodewordT& codeword) {
+  auto cc = codeword.packedColors();
+  if constexpr (sizeof(cc) == 8) {
+    return {uint(cc), uint(cc >> 32), 0, 0};
+  } else {
+    return {uint(cc), uint(cc >> 32), uint(cc >> 64), uint(cc >> 96)};
+  }
+}
+
+// A piece of PS in shared memory, with color counts. Codewords in global memory are just pins, and every thread in a
+// block scores the same PS, so the block reads PS and builds the color counts once for all of its threads.
+//
+// Games with up to 12 colors don't use the last word of color counts, so the pins go there and one load gets it all.
+template <typename SolverConfig>
+struct PSChunk {
+  constexpr static uint32_t SIZE = 128;
+  constexpr static bool PINS_WITH_COLORS = SolverConfig::COLOR_COUNT <= 12;
+
+  uint4 colors[SIZE];
+  uint32_t pins[PINS_WITH_COLORS ? 1 : SIZE];  // Unused when the pins are with the colors
+
+  // Every thread in the block loads a share of the colors. nb: sync before scoring the chunk, and before loading the
+  // next one.
+  template <typename CodewordT>
+  __device__ void load(const CodewordT* __restrict__ ps, uint32_t length) {
+    for (uint32_t i = threadIdx.x; i < length; i += blockDim.x) {
+      uint4 c = packedColorsCUDA(ps[i]);
+      if constexpr (PINS_WITH_COLORS) {
+        c.w = ps[i].packedCodeword();
+      } else {
+        pins[i] = ps[i].packedCodeword();
+      }
+      colors[i] = c;
+    }
+  }
+};
+
+// Score a chunk of possible solutions against a given secret and add them to the subset sizes, which are the number of
+// codewords per score.
+template <typename SolverConfig, typename SubsetSizeT>
 __device__ void computeSubsetSizes(SubsetSizeT* __restrict__ subsetSizes, const uint32_t secret,
-                                   const uint4 secretColors, const CodewordT* __restrict__ regionIDsAsCodeword,
-                                   uint32_t regionStart, uint32_t regionLength) {
-  for (int64_t i = regionStart; i < regionStart + regionLength; i++) {
-    auto& ps = regionIDsAsCodeword[i];
-    uint score = scoreCodewords<SolverConfig>(secret, secretColors, ps.packedCodeword(), ps.packedColorsCUDA());
+                                   const uint4 secretColors, const PSChunk<SolverConfig>& chunk, uint32_t length) {
+  for (uint32_t i = 0; i < length; i++) {
+    uint4 psColors = chunk.colors[i];
+    uint32_t ps = PSChunk<SolverConfig>::PINS_WITH_COLORS ? psColors.w : chunk.pins[i];
+    uint score = scoreCodewords<SolverConfig>(secret, secretColors, ps, psColors);
     SolverConfig::ALGO::accumulateSubsetSize(subsetSizes[score]);
   }
 }
@@ -129,7 +164,7 @@ __device__ void computeSubsetSizesStaggered(SubsetSizeT* __restrict__ subsetSize
     for (auto k = i; k < ke; k++) {
       auto& ps = regionIDsAsCodeword[j++];
       if (j == ke) j = i;
-      uint score = scoreCodewords<SolverConfig>(secret, secretColors, ps.packedCodeword(), ps.packedColorsCUDA());
+      uint score = scoreCodewords<SolverConfig>(secret, secretColors, ps.packedCodeword(), packedColorsCUDA(ps));
       SolverConfig::ALGO::accumulateSubsetSize(subsetSizes[score]);
     }
   }
@@ -168,7 +203,7 @@ struct SubsettingAlgosKernelConfig {
   static constexpr uint8_t COLOR_COUNT = SolverConfig::COLOR_COUNT;
   static constexpr bool LOG = SolverConfig::LOG;
   using ALGO = typename SolverConfig::ALGO;
-  using CodewordT = typename SolverConfig::CodewordT;
+  using CodewordT = typename SolverConfig::CodewordT::PinsT;
   using IndexAndRankT = IndexAndRank<typename ALGO::RankT>;
 
   // Total scores = (PIN_COUNT * (PIN_COUNT + 3)) / 2, but +1 for imperfect packing.
@@ -185,13 +220,14 @@ struct SubsettingAlgosKernelConfig {
            sizeof(SubsetSizeOverrideT) == sizeof(typename SolverConfig::SubsetSizeT);
   }
 
+  static constexpr uint32_t SHARED_MEM_SIZE = 48 * 1024;  // Appears to be the limit on all modern CUDA devices
+
   // Max threads we could put in a group given how much shared memory space we need for packed subset counters.
   // This is rounded down to the prior power of two to satisfy the final reduction step.
   template <typename T>
   __host__ __device__ constexpr static uint32_t maxThreadsFromSubsetType() {
-    uint32_t sharedMemSize = 48 * 1024;  // Default on 8.6
     uint32_t sharedMemPerThread = sizeof(T) * TOTAL_PACKED_SCORES;
-    uint32_t threadsPerBlock = nextPowerOfTwo((sharedMemSize / sharedMemPerThread) / 2);
+    uint32_t threadsPerBlock = nextPowerOfTwo((SHARED_MEM_SIZE / sharedMemPerThread) / 2);
     return threadsPerBlock;
   }
 
@@ -261,7 +297,7 @@ struct SubsettingRegions {
 // guess.
 //
 // Finally, there's shared block memory for each thread with enough room for all the intermediate subset sizes,
-// reduction space, etc.
+// reduction space, etc., and for the chunk of possible solutions the whole block is scoring.
 //
 // One launch handles a batch of regions, one per blockIdx.y. Each region's blocks leave their best guesses in their own
 // row of perBlockSolutions.
@@ -272,6 +308,9 @@ __global__ void subsettingAlgosKernel(
     typename SubsettingAlgosKernelConfig::IndexAndRankT* __restrict__ perBlockSolutions,
     const uint32_t* __restrict__ acrBuffer, uint32_t acrLength) {
   __shared__ typename SubsettingAlgosKernelConfig::SharedMemLayout sharedMem;
+  using Chunk = PSChunk<typename SubsettingAlgosKernelConfig::SolverConfig>;
+  __shared__ Chunk chunk;
+  static_assert(sizeof(sharedMem) + sizeof(chunk) <= SubsettingAlgosKernelConfig::SHARED_MEM_SIZE);
 
   const uint32_t regionStart = regions.regions[blockIdx.y].start;
   const uint32_t regionLength = regions.regions[blockIdx.y].length;
@@ -295,18 +334,28 @@ __global__ void subsettingAlgosKernel(
     totalCodewords = acrLength;
   }
 
+  // The whole block works together on each chunk of PS. Extra threads in the last block score the first codeword to
+  // keep in step, but don't rank it.
+  if (tidGrid >= totalCodewords) {
+    acIndex = 0;
+  } else if (acr != nullptr) {
+    acIndex = acr[tidGrid];
+  }
+
+  auto subsetSizes = &sharedMem.subsetSizes[threadIdx.x * SubsettingAlgosKernelConfig::TOTAL_PACKED_SCORES];
+  for (int i = 0; i < SubsettingAlgosKernelConfig::TOTAL_PACKED_SCORES; i++) subsetSizes[i] = 0;
+
+  const uint32_t secret = allCodewords[acIndex].packedCodeword();
+  const uint4 secretColors = packedColorsCUDA(allCodewords[acIndex]);
+  for (uint32_t i = 0; i < regionLength; i += Chunk::SIZE) {
+    uint32_t chunkLength = min(Chunk::SIZE, regionLength - i);
+    chunk.load(&regionIDsAsCodeword[regionStart + i], chunkLength);
+    __syncthreads(); // Colors for this chunk loaded
+    computeSubsetSizes(subsetSizes, secret, secretColors, chunk, chunkLength);
+    __syncthreads(); // Ready to go around and load more colors again
+  }
+
   if (tidGrid < totalCodewords) {
-    if (acr != nullptr) {
-      acIndex = acr[tidGrid];
-    }
-
-    auto subsetSizes = &sharedMem.subsetSizes[threadIdx.x * SubsettingAlgosKernelConfig::TOTAL_PACKED_SCORES];
-    for (int i = 0; i < SubsettingAlgosKernelConfig::TOTAL_PACKED_SCORES; i++) subsetSizes[i] = 0;
-
-    computeSubsetSizes<SubsettingAlgosKernelConfig::SolverConfig>(subsetSizes, allCodewords[acIndex].packedCodeword(),
-                                                                  allCodewords[acIndex].packedColorsCUDA(),
-                                                                  regionIDsAsCodeword, regionStart, regionLength);
-
     auto possibleSolutionsCount = regionLength;
     isPossibleSolution = subsetSizes[SubsettingAlgosKernelConfig::TOTAL_PACKED_SCORES - 1] > 0;
 
@@ -404,7 +453,7 @@ struct FDOptKernelConfig {
   static constexpr uint8_t PIN_COUNT = SolverConfig::PIN_COUNT;
   static constexpr uint8_t COLOR_COUNT = SolverConfig::COLOR_COUNT;
   static constexpr bool LOG = SolverConfig::LOG;
-  using CodewordT = typename SolverConfig::CodewordT;
+  using CodewordT = typename SolverConfig::CodewordT::PinsT;
 
   // Total scores = (PIN_COUNT * (PIN_COUNT + 3)) / 2, but +1 for imperfect packing.
   static constexpr int TOTAL_PACKED_SCORES = ((PIN_COUNT * (PIN_COUNT + 3)) / 2) + 1;
@@ -450,13 +499,18 @@ __global__ void fullyDiscriminatingOpt(const CodewordT* __restrict__ regionIDsAs
   __shared__ typename FDOptKernelConfig::SharedMemLayout sharedMem;
   uint result = cuda::std::numeric_limits<uint>::max();
 
+  // These regions always fit in a single chunk
+  __shared__ PSChunk<SolverConfig> chunk;
+  static_assert(SolverConfig::TOTAL_PACKED_SCORES <= PSChunk<SolverConfig>::SIZE);
+  chunk.load(&regionIDsAsCodeword[regionStart], regionLength);
+  __syncthreads();
+
   for (uint idx = threadIdx.x; idx < regionLength; idx += blockDim.x) {
     auto subsetSizes = &sharedMem.subsetSizes[threadIdx.x * SolverConfig::TOTAL_PACKED_SCORES];
     for (int i = 0; i < SolverConfig::TOTAL_PACKED_SCORES; i++) subsetSizes[i] = 0;
 
-    computeSubsetSizes<SolverConfig>(subsetSizes, regionIDsAsCodeword[idx + regionStart].packedCodeword(),
-                                     regionIDsAsCodeword[idx + regionStart].packedColorsCUDA(), regionIDsAsCodeword,
-                                     regionStart, regionLength);
+    computeSubsetSizes(subsetSizes, regionIDsAsCodeword[idx + regionStart].packedCodeword(),
+                       packedColorsCUDA(regionIDsAsCodeword[idx + regionStart]), chunk, regionLength);
 
     uint32_t totalUsedSubsets = 0;
     for (int i = 0; i < SolverConfig::TOTAL_PACKED_SCORES; i++) {
@@ -504,8 +558,8 @@ __global__ void nextGuessTiny(const uint32_t* __restrict__ regionIDsAsIndex, uin
 // The Zero and Free colors of each ACr to build in one pass over AC, and where it goes in the ACr buffer. Passed to the
 // kernel by value.
 constexpr static uint32_t acrPerBuildLaunch = 2048;  // Largest power of two within the 32 KB kernel parameter limit
-constexpr static uint32_t acrBuildThreadsPerBlock = 256;  // Arbitrary: 64-256 give the same occupancy
-constexpr static uint32_t acrBufferMaxACrs = 128;         // ACr buffer size, in the game's largest ACr
+constexpr static uint32_t acrBuildThreadsPerBlock = 256;   // Arbitrary: 64-256 give the same occupancy
+constexpr static uint32_t acrBufferMaxACrs = 128;          // ACr buffer size, in the game's largest ACr
 constexpr static uint64_t acrBufferMaxBytes = 8ull << 30;  // Cap, so the biggest games still fit in GPU memory
 struct ACrBuildList {
   struct ACr {
@@ -547,7 +601,6 @@ __global__ void buildACr(const CodewordT* __restrict__ allCodewords, const __gri
 // until all games have been won. I've used Thrust to try to keep the bulk of it fairly simple.
 //
 // Note: this uses a lot of device memory right now. Need to figure out the max size game as is and go from there.
-//  - the pins of a packed codeword are 32bits. Could drop the colors and re-compute them as needed on-device.
 //  - could make a packed regionID w/ 6bit scores
 //  - region starts and lengths could be delta coded and variable size, etc.
 //
@@ -637,9 +690,9 @@ std::chrono::nanoseconds SolverCUDA<SolverConfig>::playAllGames(uint32_t packedI
                      [depth, pdAllCodewords, pdNextMoves, pdPlayedColors] __device__(RegionID & regionID) {
                        auto cwi = regionID.index;
                        uint8_t s = scoreCodewords<SolverConfig>(pdAllCodewords[cwi].packedCodeword(),
-                                                                pdAllCodewords[cwi].packedColorsCUDA(),
+                                                                packedColorsCUDA(pdAllCodewords[cwi]),
                                                                 pdAllCodewords[pdNextMoves[cwi]].packedCodeword(),
-                                                                pdAllCodewords[pdNextMoves[cwi]].packedColorsCUDA());
+                                                                packedColorsCUDA(pdAllCodewords[pdNextMoves[cwi]]));
                        regionID.append(s, depth);
 
                        if constexpr (applySymOpt) {

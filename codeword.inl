@@ -38,8 +38,8 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreSimpleLoops(const Codeword &guess) 
   uint8_t w = 0;
   uint64_t unusedColorCounts = 0;  // Room for 16 4-bit counters
 
-  uint32_t s = this->codeword;
-  uint32_t g = guess.codeword;
+  uint32_t s = this->packedCodeword();
+  uint32_t g = guess.packedCodeword();
   for (int i = 0; i < PIN_COUNT; i++) {
     if ((g & 0xFu) == (s & 0xFu)) {
       b++;
@@ -50,8 +50,8 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreSimpleLoops(const Codeword &guess) 
     g >>= 4u;
   }
 
-  s = this->codeword;
-  g = guess.codeword;
+  s = this->packedCodeword();
+  g = guess.packedCodeword();
   for (int i = 0; i < PIN_COUNT; i++) {
     if ((g & 0xFu) != (s & 0xFu) && (unusedColorCounts & (0xFlu << ((g & 0xFu) * 4))) > 0) {
       w++;
@@ -82,8 +82,8 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreSimpleLoops(const Codeword &guess) 
 template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
 Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingScalar(const Codeword &guess) const {
   constexpr static uint32_t unusedPinsMask = (uint32_t)(0xFFFFFFFFlu << (PIN_COUNT * 4u));
-  uint32_t v = this->codeword ^ guess.codeword;  // Matched pins are now 0.
-  v |= unusedPinsMask;                           // Ensure that any unused pin positions are non-zero.
+  uint32_t v = this->packedCodeword() ^ guess.packedCodeword();  // Matched pins are now 0.
+  v |= unusedPinsMask;                                           // Ensure that any unused pin positions are non-zero.
   uint32_t r = ~((((v & 0x77777777u) + 0x77777777u) | v) | 0x77777777u);  // Yields 1 bit per matched pin
   uint8_t b = __builtin_popcount(r);
 
@@ -116,8 +116,8 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingScalar(const Codeword &gues
 template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
 Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingAutoVec(const Codeword &guess) const {
   constexpr static uint32_t unusedPinsMask = (uint32_t)(0xFFFFFFFFlu << (PIN_COUNT * 4u));
-  uint32_t v = this->codeword ^ guess.codeword;  // Matched pins are now 0.
-  v |= unusedPinsMask;                           // Ensure that any unused pin positions are non-zero.
+  uint32_t v = this->packedCodeword() ^ guess.packedCodeword();  // Matched pins are now 0.
+  v |= unusedPinsMask;                                           // Ensure that any unused pin positions are non-zero.
   uint32_t r = ~((((v & 0x77777777u) + 0x77777777u) | v) | 0x77777777u);  // Yields 1 bit per matched pin
   uint8_t b = __builtin_popcount(r);
 
@@ -140,22 +140,15 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingAutoVec(const Codeword &gue
 template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
 Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingHandVec(const Codeword &guess) const {
   constexpr static uint32_t unusedPinsMask = (uint32_t)(0xFFFFFFFFlu << (PIN_COUNT * 4u));
-  uint32_t v = this->codeword ^ guess.codeword;  // Matched pins are now 0.
-  v |= unusedPinsMask;                           // Ensure that any unused pin positions are non-zero.
+  uint32_t v = this->packedCodeword() ^ guess.packedCodeword();  // Matched pins are now 0.
+  v |= unusedPinsMask;                                           // Ensure that any unused pin positions are non-zero.
   uint32_t r = ~((((v & 0x77777777u) + 0x77777777u) | v) | 0x77777777u);  // Yields 1 bit per matched pin
   uint8_t b = __builtin_popcount(r);
 
 #if defined(__x86_64__)
   // Load the 128-bit color counts into vector registers. Each one is 16 8-bit counters.
-  __m128i_u secretColorsVec, guessColorsVec;
-  if constexpr (isSize4()) {
-    secretColorsVec = _mm_loadu_si128((__m128i_u *)&this->colorCounts);
-    guessColorsVec = _mm_loadu_si128((__m128i_u *)&guess.colorCounts);
-  } else {
-    // CUDA builds have just 8 counters for up to 8 colors. Load only those, and zero the rest.
-    secretColorsVec = _mm_loadl_epi64((__m128i_u *)&this->colorCounts);
-    guessColorsVec = _mm_loadl_epi64((__m128i_u *)&guess.colorCounts);
-  }
+  __m128i_u secretColorsVec = _mm_loadu_si128((__m128i_u *)&this->colorCounts);
+  __m128i_u guessColorsVec = _mm_loadu_si128((__m128i_u *)&guess.colorCounts);
 
   // Find the minimum of each pair of 8-bit counters in one instruction.
   __m128i_u minColorsVec = _mm_min_epu8(secretColorsVec, guessColorsVec);
@@ -169,15 +162,8 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::scoreCountingHandVec(const Codeword &gue
 
 #if defined(__ARM_NEON)
   // Load the 128-bit color counts into vector registers. Each one is 16 8-bit counters.
-  uint8x16_t secretColorsVec, guessColorsVec;
-  if constexpr (isSize4()) {
-    secretColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&this->colorCounts));
-    guessColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&guess.colorCounts));
-  } else {
-    // CUDA builds have just 8 counters for up to 8 colors. Load only those, and zero the rest.
-    secretColorsVec = vcombine_u8(vld1_u8(reinterpret_cast<const unsigned char *>(&this->colorCounts)), vdup_n_u8(0));
-    guessColorsVec = vcombine_u8(vld1_u8(reinterpret_cast<const unsigned char *>(&guess.colorCounts)), vdup_n_u8(0));
-  }
+  uint8x16_t secretColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&this->colorCounts));
+  uint8x16_t guessColorsVec = vld1q_u8(reinterpret_cast<const unsigned char *>(&guess.colorCounts));
 
   // Find the minimum of each pair of 8-bit counters in one instruction.
   uint8x16_t minColorsVec = vminq_u8(secretColorsVec, guessColorsVec);
@@ -202,7 +188,7 @@ Score Codeword<PIN_COUNT, COLOR_COUNT>::score(const Codeword &guess) const {
 // figures out how many codewords there are, which is COLOR_COUNT ^ PIN_COUNT, then converts the base-10 number of each
 // codeword to it's base-COLOR_COUNT representation.
 template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
-vector<Codeword<PIN_COUNT, COLOR_COUNT>> &Codeword<PIN_COUNT, COLOR_COUNT>::getAllCodewords() {
+vector<CodewordPins<PIN_COUNT, COLOR_COUNT>> &CodewordPins<PIN_COUNT, COLOR_COUNT>::getAllCodewords() {
   if (allCodewords.empty()) {
     allCodewords.reserve(TOTAL_CODEWORDS);
 
@@ -223,10 +209,19 @@ vector<Codeword<PIN_COUNT, COLOR_COUNT>> &Codeword<PIN_COUNT, COLOR_COUNT>::getA
 }
 
 template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
+vector<Codeword<PIN_COUNT, COLOR_COUNT>> &Codeword<PIN_COUNT, COLOR_COUNT>::getAllCodewords() {
+  if (allCodewords.empty()) {
+    allCodewords.reserve(TOTAL_CODEWORDS);
+    for (auto cw : PinsT::getAllCodewords()) allCodewords.emplace_back(cw.packedCodeword());
+  }
+  return allCodewords;
+}
+
+template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
 std::ostream &Codeword<PIN_COUNT, COLOR_COUNT>::dump(std::ostream &stream) const {
   std::ios state(nullptr);
   state.copyfmt(stream);
-  stream << std::hex << std::setw(PIN_COUNT) << std::setfill('0') << codeword;
+  stream << std::hex << std::setw(PIN_COUNT) << std::setfill('0') << packedCodeword();
   // stream << " o:" << ordinal << " cc4:" << std::setw(16) << colorCounts4 << " cc8:" << std::setw(32) << (unsigned
   // long long)colorCounts;
   stream.copyfmt(state);
@@ -236,7 +231,7 @@ std::ostream &Codeword<PIN_COUNT, COLOR_COUNT>::dump(std::ostream &stream) const
 // Rather than actually transform codewords into their class representative, simply determine if a given word is in fact
 // that representative. It's always in the set already.
 template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
-bool Codeword<PIN_COUNT, COLOR_COUNT>::isClassRepresentative(uint32_t isZero, uint32_t isFree) const {
+bool CodewordPins<PIN_COUNT, COLOR_COUNT>::isClassRepresentative(uint32_t isZero, uint32_t isFree) const {
   // Any zero color beyond the first would be switched to the first, to be symmetric, so stop early if we find one.
   if (isZero != 0) {
     isZero = isZero & (isZero - 1);  // Strip out the first color

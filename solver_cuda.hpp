@@ -41,7 +41,7 @@
 
 template <typename SolverConfig_>
 class SolverCUDA : public Solver {
-  using CodewordT = typename SolverConfig_::CodewordT;
+  using CodewordT = typename SolverConfig_::CodewordT::PinsT;  // Just the pins on the GPU, here and in the kernels
   using RegionID = RegionID<unsigned __int128, SolverConfig_::TOTAL_PACKED_SCORES - 1>;
 
  public:

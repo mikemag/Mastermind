@@ -11,50 +11,32 @@
 #include "score.hpp"
 #include "utils.hpp"
 
-// Class to hold a codeword for the Mastermind game.
+// Class to hold just the pins of a codeword. These use less memory and bandwidth, and let us make the tradeoff between
+// extra CPU time to compute color counts vs. memory. Currently, the GPU uses only these while the CPU uses Codeword,
+// below, which adds colors and scoring methods.
 //
-// This is represented as a packed group of 4-bit digits, up to 8 digits. Colors are pre-computed and packed into 64 or
-// 128 bits for different versions of the scoring functions.
+// This is represented as a packed group of 4-bit digits, up to 8 digits. Colors are computed as needed, and packed into
+// 64 or 128 bits.
 template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
-class Codeword {
+class CodewordPins {
  public:
-#if defined(__CUDACC__)
   using CT = typename std::conditional<(COLOR_COUNT <= sizeof(uint64_t)), uint64_t, unsigned __int128>::type;
-#else
-  // TODO: improve the CPU version to handle smaller color counts
-  using CT = unsigned __int128;
-#endif
 
-  CUDA_HOST_AND_DEVICE constexpr Codeword() noexcept : codeword(0xFFFFFFFF), colorCounts(0) {}
+  CUDA_HOST_AND_DEVICE constexpr CodewordPins() noexcept : codeword(0xFFFFFFFF) {}
 
-  constexpr Codeword(uint32_t codeword) noexcept : codeword(codeword), colorCounts(computeColorCounts(codeword)) {}
+  constexpr CodewordPins(uint32_t codeword) noexcept : codeword(codeword) {}
 
   CUDA_HOST_AND_DEVICE bool isInvalid() const { return codeword == 0xFFFFFFFF; }
 
-  CUDA_HOST_AND_DEVICE bool operator==(const Codeword other) const { return codeword == other.codeword; }
+  CUDA_HOST_AND_DEVICE bool operator==(const CodewordPins other) const { return codeword == other.codeword; }
 
   CUDA_HOST_AND_DEVICE uint32_t packedCodeword() const { return codeword; }
-  CUDA_HOST_AND_DEVICE CT packedColors() const { return colorCounts; }
-#if defined(__CUDACC__)
-  CUDA_HOST_AND_DEVICE uint4 packedColorsCUDA() const {
-    if constexpr (isSize2()) {
-      return {0, 0, ccOverlay.z, ccOverlay.w};
-    } else {
-      static_assert(isSize4());
-      return {ccOverlay.x, ccOverlay.y, ccOverlay.z, ccOverlay.w};
-    }
-  }
-#endif
+  CUDA_HOST_AND_DEVICE CT packedColors() const { return computeColorCounts<CT>(codeword); }
 
   constexpr static uint64_t TOTAL_CODEWORDS = constPow<uint64_t>(COLOR_COUNT, PIN_COUNT);
-  constexpr static Score WINNING_SCORE = Score(PIN_COUNT, 0);  // "0x40" for a 4-pin game.
   constexpr static uint32_t ONE_PINS = 0x11111111u & ((1lu << PIN_COUNT * 4u) - 1);
 
-  Score score(const Codeword &guess) const;
-
-  static std::vector<Codeword> &getAllCodewords();
-
-  std::ostream &dump(std::ostream &stream) const;
+  static std::vector<CodewordPins> &getAllCodewords();
 
   constexpr static uint32_t computeOrdinal(uint32_t word) {
     uint32_t o = 0;
@@ -67,27 +49,71 @@ class Codeword {
     return o;
   }
 
-  CUDA_HOST_AND_DEVICE constexpr static bool isSize2() { return sizeof(CT) == 8; }
-  CUDA_HOST_AND_DEVICE constexpr static bool isSize4() { return sizeof(CT) == 16; }
-
   CUDA_HOST_AND_DEVICE bool isClassRepresentative(uint32_t isZero, uint32_t isFree) const;
 
+  // Compute color counts for a codeword, packed into a T. The 8-bit counters are needed for SSE/AVX vectorization, both
+  // auto and by-hand, and for SIMD on the GPU. https://godbolt.org/z/bfM86K
+  template <typename T>
+  CUDA_HOST_AND_DEVICE constexpr static T computeColorCounts(uint32_t word) {
+    T cc8 = 0;
+    for (int i = 0; i < PIN_COUNT; i++) {
+      cc8 += ((T)1) << (((word & 0xFu) - 1) * 8);
+      word >>= 4u;
+    }
+    return cc8;
+  }
+
  private:
-  struct UInt128Overlay {
-    unsigned int x, y, z, w;
-  };
-
-  struct UInt64Overlay {
-    unsigned int z, w;
-  };
-
-  using OT = typename std::conditional<std::is_same_v<CT, uint64_t>, UInt64Overlay, UInt128Overlay>::type;
-
-  union {
-    CT colorCounts;  // Room for 8 or 16 8-bit counters, depending on COLOR_COUNT
-    OT ccOverlay;
-  };
   uint32_t codeword;
+
+  // All codewords for the given pin and color counts.
+  static inline std::vector<CodewordPins> allCodewords;
+};
+
+// Class to hold a codeword with its colors.
+//
+// Colors are pre-computed and packed into 128 bits for different versions of the scoring functions.
+template <uint8_t PIN_COUNT, uint8_t COLOR_COUNT>
+class Codeword {
+ public:
+  using PinsT = CodewordPins<PIN_COUNT, COLOR_COUNT>;
+
+  // TODO: improve the CPU version to handle smaller color counts
+  using CT = unsigned __int128;
+
+  constexpr Codeword() noexcept : colorCounts(0) {}
+
+  // nb: count straight into 128 bits. Apple clang 21 miscompiles widening packedColors() when it vectorizes this. Fixed
+  // in LLVM 22, see https://github.com/llvm/llvm-project/issues/174046.
+  constexpr Codeword(uint32_t codeword) noexcept
+      : colorCounts(PinsT::template computeColorCounts<CT>(codeword)), pins(codeword) {}
+
+  bool isInvalid() const { return pins.isInvalid(); }
+
+  bool operator==(const Codeword other) const { return pins == other.pins; }
+
+  uint32_t packedCodeword() const { return pins.packedCodeword(); }
+  CT packedColors() const { return colorCounts; }
+
+  constexpr static uint64_t TOTAL_CODEWORDS = PinsT::TOTAL_CODEWORDS;
+  constexpr static Score WINNING_SCORE = Score(PIN_COUNT, 0);  // "0x40" for a 4-pin game.
+  constexpr static uint32_t ONE_PINS = PinsT::ONE_PINS;
+
+  Score score(const Codeword &guess) const;
+
+  static std::vector<Codeword> &getAllCodewords();
+
+  std::ostream &dump(std::ostream &stream) const;
+
+  constexpr static uint32_t computeOrdinal(uint32_t word) { return PinsT::computeOrdinal(word); }
+
+  bool isClassRepresentative(uint32_t isZero, uint32_t isFree) const {
+    return pins.isClassRepresentative(isZero, isFree);
+  }
+
+ private:
+  CT colorCounts;  // Room for 16 8-bit counters. nb: keep this first, scoring is slower with it after the pins.
+  PinsT pins;
 
   // All codewords for the given pin and color counts.
   static inline std::vector<Codeword> allCodewords;
@@ -98,26 +124,12 @@ class Codeword {
 #if defined(__x86_64__) || defined(__ARM_NEON)
   Score scoreCountingHandVec(const Codeword &guess) const;
 #endif
-
-  // Pre-compute color counts for all Codewords. The 8-bit counters are needed for SSE/AVX vectorization, both auto and
-  // by-hand. https://godbolt.org/z/bfM86K
-  constexpr static CT computeColorCounts(uint32_t word) {
-    CT cc8 = 0;
-    for (int i = 0; i < PIN_COUNT; i++) {
-      cc8 += ((CT)1) << (((word & 0xFu) - 1) * 8);
-      word >>= 4u;
-    }
-    return cc8;
-  }
 };
 
-#if defined(__CUDACC__)
-static_assert(sizeof(Codeword<4, 8>) == 16);
-static_assert(__alignof__(Codeword<4, 8>) == 8);
-#else
+static_assert(sizeof(CodewordPins<4, 8>) == 4);
+static_assert(sizeof(CodewordPins<4, 9>) == 4);
 static_assert(sizeof(Codeword<4, 8>) == 32);
 static_assert(__alignof__(Codeword<4, 8>) == 16);
-#endif
 static_assert(sizeof(Codeword<4, 9>) == 32);
 static_assert(__alignof__(Codeword<4, 9>) == 16);
 

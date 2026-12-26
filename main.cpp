@@ -81,7 +81,8 @@ static constexpr bool shouldTimestampResults = false;
 //   2: No used-codeword check, and less GPU memory used
 //   3: Faster scoring on the GPU via sum of differences with a real hardware SIMD instruction
 //   4: Searches launched from the host with no dynamic parallelism, and ACr built many at a time
-static constexpr int systemVersion = 4;
+//   5: Codewords on the GPU are just pins, with color counts built once per block
+static constexpr int systemVersion = 5;
 
 static constexpr auto statsFilenamePrefix = "mastermind_run_stats";
 static constexpr auto pinCountTag = "Pin Count";
@@ -124,8 +125,9 @@ void runUnitTests() {
     success &= (testSecret.score(Codeword<4, 10>(0x8866)) == Score(0, 3));
     success &= (testSecret.score(Codeword<4, 10>(0x8466)) == Score(0, 4));
 
-    // Color counts are stored differently for up to 8 colors in CUDA builds.
+    // Color counts are packed differently for up to 8 colors in CodewordPins.
     success &= (Codeword<4, 6>(0x6634).score(Codeword<4, 6>(0x6436)) == Score(2, 2));
+    success &= (CodewordPins<4, 6>(0x6634).packedColors() == Codeword<4, 6>(0x6634).packedColors());
 
     if (success) {
       printf("Tests pass\n\n");
@@ -291,7 +293,7 @@ void runSingleSolver(StatsRecorder& statsRecorder, json& validSolutions, uint32_
   statsRecorder.add("Elapsed (s)", elapsedS.count());
 
   // Grab a sample game to record and use as a test case. Random pick: whatever game is 42% into the list of all games.
-  auto& allCodewords = SolverConfig::CodewordT::getAllCodewords();
+  auto& allCodewords = SolverConfig::CodewordT::PinsT::getAllCodewords();
   auto guesses = solver.getGuessesForGame(allCodewords[allCodewords.size() * 0.42].packedCodeword());
   vector<string> sampleMoves;
   std::transform(guesses.begin(), guesses.end(), std::back_inserter(sampleMoves),
